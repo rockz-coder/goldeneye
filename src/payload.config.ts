@@ -8,6 +8,7 @@ import { Categories } from './collections/Categories'
 import { Media } from './collections/Media'
 import { Pages } from './collections/Pages'
 import { Posts } from './collections/Posts'
+import { Projects } from './collections/Projects'
 import { PropertyCategories } from './collections/PropertyCategories'
 import { PropertyTypes } from './collections/PropertyTypes'
 import { Users } from './collections/Users'
@@ -71,6 +72,7 @@ export default buildConfig({
     Categories,
     Users,
     // Goldeneye: "Properties" admin group
+    Projects,
     PropertyTypes,
     PropertyCategories,
   ],

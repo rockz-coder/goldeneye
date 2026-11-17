@@ -72,6 +72,7 @@ export interface Config {
     media: Media;
     categories: Category;
     users: User;
+    projects: Project;
     'property-types': PropertyType;
     'property-categories': PropertyCategory;
     redirects: Redirect;
@@ -96,6 +97,7 @@ export interface Config {
     media: MediaSelect<false> | MediaSelect<true>;
     categories: CategoriesSelect<false> | CategoriesSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
+    projects: ProjectsSelect<false> | ProjectsSelect<true>;
     'property-types': PropertyTypesSelect<false> | PropertyTypesSelect<true>;
     'property-categories': PropertyCategoriesSelect<false> | PropertyCategoriesSelect<true>;
     redirects: RedirectsSelect<false> | RedirectsSelect<true>;
@@ -778,6 +780,79 @@ export interface Form {
   createdAt: string;
 }
 /**
+ * All Properties. Search by title or location; use Filters to filter by property type.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "projects".
+ */
+export interface Project {
+  id: number;
+  title: string;
+  /**
+   * Hero background and listing card image.
+   */
+  featuredImage?: (number | null) | Media;
+  /**
+   * The page template. It also decides which chips the plot builder shows.
+   */
+  propertyType: number | PropertyType;
+  location?: string | null;
+  startingPrice?: string | null;
+  plotSizes?: string | null;
+  plotHandover?: string | null;
+  /**
+   * Small labels above the title, e.g. "RAJUK-approved layout".
+   */
+  heroBadges?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  secondSection?: {
+    title?: string | null;
+    text?: string | null;
+    /**
+     * Small fact boxes, e.g. "Land area — 42 bigha".
+     */
+    facts?:
+      | {
+          label: string;
+          value: string;
+          id?: string | null;
+        }[]
+      | null;
+    amenities?:
+      | {
+          text: string;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  propertySection?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  /**
+   * When enabled, the slug will auto-generate from the title field on save and autosave.
+   */
+  generateSlug?: boolean | null;
+  slug: string;
+  totalCount?: number | null;
+  availableCount?: number | null;
+  reservedCount?: number | null;
+  soldCount?: number | null;
+  minPrice?: number | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
  * Templates for the single property page. Add, reorder or hide sections. Use "Duplicate" to make a variant.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1309,6 +1384,10 @@ export interface PayloadLockedDocument {
         value: number | User;
       } | null)
     | ({
+        relationTo: 'projects';
+        value: number | Project;
+      } | null)
+    | ({
         relationTo: 'property-types';
         value: number | PropertyType;
       } | null)
@@ -1681,6 +1760,55 @@ export interface UsersSelect<T extends boolean = true> {
         createdAt?: T;
         expiresAt?: T;
       };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "projects_select".
+ */
+export interface ProjectsSelect<T extends boolean = true> {
+  title?: T;
+  featuredImage?: T;
+  propertyType?: T;
+  location?: T;
+  startingPrice?: T;
+  plotSizes?: T;
+  plotHandover?: T;
+  heroBadges?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  secondSection?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        facts?:
+          | T
+          | {
+              label?: T;
+              value?: T;
+              id?: T;
+            };
+        amenities?:
+          | T
+          | {
+              text?: T;
+              id?: T;
+            };
+      };
+  propertySection?: T;
+  generateSlug?: T;
+  slug?: T;
+  totalCount?: T;
+  availableCount?: T;
+  reservedCount?: T;
+  soldCount?: T;
+  minPrice?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

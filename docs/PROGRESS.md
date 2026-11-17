@@ -4,7 +4,7 @@
 |---|---|---|---|
 | 1 | Setup: Next.js 16 + Payload (website template) + PostgreSQL, en/bn localization, Header + Footer from the design | Done | `phase-1` |
 | 2 | Property Categories + Property Types (templates) with section blocks | Done | `phase-2` |
-| 3 | Properties collection + Property Section (plot grid) builder | Not started | |
+| 3 | Properties collection + Property Section (plot grid) builder | Done | `phase-3` |
 | 3b | Front end: single property page sections before "Master plan" | Not started | |
 | 4 | Section overrides, resolver, demo seed, admin guide | Not started | |
 
@@ -46,3 +46,31 @@ Not checked by Claude: the admin screens themselves (no admin user existed yet).
 - Category size is in sq ft; price in Taka (plain numbers).
 - A few extra helpful fields beyond the brief: hotspot marker letter, brochure button text, gallery video title/text/cover, location "Get directions" link, paperwork document file + eyebrow, payment-plan label/highlight + note, why-buy trust numbers, hold-plot button text.
 - Construction progress and Related projects use short database table names (`progress`, `related`) because of Postgres' 63-character name limit.
+
+## Phase 3 — Properties and the Property Section builder
+
+**Built**
+- **Properties** collection (`projects`, `src/collections/Projects/`), in the Properties group. Drafts on (Save Draft / Publish).
+  - List ("All Properties"): featured image, title, property type, location, starting price, total plots, available plots, status. Search by title or location; filter by property type with the Filters button.
+  - Tabs: **Details**, **Property Section**, **Page sections (overrides)** (placeholder note, Phase 4).
+  - Details: title, featured image, Property Type (buttons), location, starting price, plot sizes, plot handover, hero badges (extra, optional), Second section (title, text, key facts (extra, optional), amenities).
+  - Sidebar: slug (from the English title; a Bangla edit keeps it), plot counts (automatic, read-only).
+- **Property Type buttons** (`src/components/admin/PropertyTypeButtons`): one-select buttons. Changing to another base type while the builder has boxes asks first, then clears boxes and roads (tabs/rows are kept).
+- **Property Section builder** (`src/components/admin/PropertySectionBuilder`, uses `@dnd-kit/core`):
+  - Tabs (add / rename / prefix / move left-right / remove). Rows 1–6, columns 1–6, add/remove row, "Make this row a road" (Land only).
+  - Chips on the right (loaded by base type) + Road chip for Land. Drag a chip into a cell, or click **+** to fill the next empty cell. Drag boxes to move or swap.
+  - Box shows number (A-01…), title, status colour, blue dot = customized, gold diamond = corner premium. Edit panel stores only filled-in values (title and facing in English + Bangla); "Reset to category defaults".
+  - Summary: total, available, reserved, sold, lowest available price.
+- Shared logic for admin + future front end: `src/lib/property/section.ts` (types, `numberCells`, `resolveCell`, `countSection`, `validateSection`, `formatTaka`).
+- Server checks on save (`validatePropertySection.ts`): data shape, rows/columns 1–6, cells = columns, roads only for Land, boxes must use existing categories of the same base type.
+- `beforeChange` hook fills `totalCount`, `availableCount`, `reservedCount`, `soldCount`, `minPrice`.
+- New package: `@dnd-kit/core` (allowed in the brief).
+
+**Checked**
+- Data script (then deleted): numbering skips roads/empty and restarts per tab, prefix "A-03"; edited box keeps its own price/title; counts; save + reload keeps the layout; Bangla title keeps the slug; flat + road rejected; land chip in a flat property rejected; cells ≠ columns rejected.
+- In the browser (temporary test login, approved by the owner, then deleted): add tab, + buttons, drag chip into cell, move box, road cell, road row, edit box (price, corner, status), Block B numbering, Save Draft, reload, Publish, list columns, base-type change confirm (Cancel keeps, OK clears), Flat shows no Road chip; Phase 2 category form (Road/Corner hide for Flat).
+
+**Notes**
+- `minPrice` = lowest price of the **available** boxes (empty when none are available).
+- Tab names are plain text (not translated); box title and facing overrides have English + Bangla.
+- With the US-region Neon database, show/hide of fields and saving take a few seconds.

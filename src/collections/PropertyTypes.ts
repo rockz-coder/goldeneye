@@ -6,7 +6,7 @@ import { anyone } from '../access/anyone'
 import { authenticated } from '../access/authenticated'
 import { propertySectionBlocks, propertySectionSlugs } from '../blocks/property'
 import { PROPERTIES_GROUP, baseTypeOptions } from '../lib/property/constants'
-import { toSlug } from '../utilities/slugify'
+import { englishSlugify } from '../utilities/slugify'
 
 /**
  * Goldeneye: Property Types = page templates for the single property page.
@@ -72,7 +72,7 @@ export const PropertyTypes: CollectionConfig<'property-types'> = {
     },
     slugField({
       position: 'sidebar',
-      slugify: ({ valueToSlugify }) => toSlug(valueToSlugify),
+      slugify: englishSlugify,
       overrides: (field) => {
         // Make the slug unique for duplicates: "land-standard" → "land-standard-copy"
         const slug = field.fields.find((f) => 'name' in f && f.name === 'slug')

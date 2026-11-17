@@ -28,10 +28,11 @@
       border-color: var(--ge-fg);
     }
 
+    // Selected: strong inverted look (plain buttons, e.g. Property Type)
     &.is-selected {
-      background: var(--ge-bg);
-      color: var(--ge-fg);
-      border-color: var(--ge-fg);
+      background: var(--theme-elevation-900);
+      color: var(--theme-elevation-0);
+      border-color: var(--theme-elevation-900);
     }
 
     &:disabled {
@@ -39,7 +40,14 @@
       opacity: 0.6;
     }
 
-    // Plot status colours (same as the website design)
+    // Plot status colours (same as the website design); selected = coloured fill
+    &--available.is-selected,
+    &--reserved.is-selected,
+    &--sold.is-selected {
+      background: var(--ge-fg);
+      color: #fff;
+      border-color: var(--ge-fg);
+    }
     &--available {
       --ge-fg: #1f6b4a;
       --ge-bg: #e3f1e9;
