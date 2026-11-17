@@ -23,3 +23,6 @@ node_modules/
 
 # Design files and prompts (never commit)
 project-sources/
+
+# TypeScript build cache
+tsconfig.tsbuildinfo

@@ -72,6 +72,8 @@ export interface Config {
     media: Media;
     categories: Category;
     users: User;
+    'property-types': PropertyType;
+    'property-categories': PropertyCategory;
     redirects: Redirect;
     forms: Form;
     'form-submissions': FormSubmission;
@@ -94,6 +96,8 @@ export interface Config {
     media: MediaSelect<false> | MediaSelect<true>;
     categories: CategoriesSelect<false> | CategoriesSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
+    'property-types': PropertyTypesSelect<false> | PropertyTypesSelect<true>;
+    'property-categories': PropertyCategoriesSelect<false> | PropertyCategoriesSelect<true>;
     redirects: RedirectsSelect<false> | RedirectsSelect<true>;
     forms: FormsSelect<false> | FormsSelect<true>;
     'form-submissions': FormSubmissionsSelect<false> | FormSubmissionsSelect<true>;
@@ -774,6 +778,327 @@ export interface Form {
   createdAt: string;
 }
 /**
+ * Templates for the single property page. Add, reorder or hide sections. Use "Duplicate" to make a variant.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "property-types".
+ */
+export interface PropertyType {
+  id: number;
+  title: string;
+  /**
+   * Decides which category chips the plot builder shows. The Road chip is only for Land.
+   */
+  baseType: 'land' | 'flat' | 'hotel';
+  /**
+   * These come after "Pick your plot" and "Price & instalments" on the page. Drag to reorder. Untick "Show this section" to hide one.
+   */
+  sections?:
+    | (
+        | MasterPlanBlock
+        | PlotLayoutsBlock
+        | GalleryBlock
+        | ConstructionProgressBlock
+        | LocationBlock
+        | PaperworkBlock
+        | PaymentPlansBlock
+        | WhyBuyBlock
+        | HoldPlotBlock
+        | FaqBlock
+        | RelatedProjectsBlock
+      )[]
+    | null;
+  /**
+   * When enabled, the slug will auto-generate from the title field on save and autosave.
+   */
+  generateSlug?: boolean | null;
+  slug: string;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "MasterPlanBlock".
+ */
+export interface MasterPlanBlock {
+  enabled?: boolean | null;
+  heading?: string | null;
+  image?: (number | null) | Media;
+  caption?: string | null;
+  /**
+   * X and Y are percentages from the top-left corner of the image (0–100).
+   */
+  hotspots?:
+    | {
+        marker?: string | null;
+        label: string;
+        x: number;
+        y: number;
+        note?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  brochure?: (number | null) | Media;
+  brochureLabel?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'masterPlan';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "PlotLayoutsBlock".
+ */
+export interface PlotLayoutsBlock {
+  enabled?: boolean | null;
+  heading?: string | null;
+  items?:
+    | {
+        tabLabel: string;
+        title?: string | null;
+        size?: string | null;
+        image?: (number | null) | Media;
+        notes?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'plotLayouts';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "GalleryBlock".
+ */
+export interface GalleryBlock {
+  enabled?: boolean | null;
+  heading?: string | null;
+  images?:
+    | {
+        image: number | Media;
+        caption?: string | null;
+        category?: ('aerial' | 'exterior' | 'interior' | 'construction' | 'handover' | 'other') | null;
+        id?: string | null;
+      }[]
+    | null;
+  videoTitle?: string | null;
+  videoText?: string | null;
+  videoUrl?: string | null;
+  tourUrl?: string | null;
+  videoPoster?: (number | null) | Media;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'gallery';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ConstructionProgressBlock".
+ */
+export interface ConstructionProgressBlock {
+  enabled?: boolean | null;
+  heading?: string | null;
+  overallPercent?: number | null;
+  statusNote?: string | null;
+  stages?:
+    | {
+        title: string;
+        status: 'done' | 'inProgress' | 'upcoming';
+        date?: string | null;
+        text?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  updates?:
+    | {
+        date: string;
+        text?: string | null;
+        photos?: (number | Media)[] | null;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'constructionProgress';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "LocationBlock".
+ */
+export interface LocationBlock {
+  enabled?: boolean | null;
+  heading?: string | null;
+  address?: string | null;
+  latitude?: number | null;
+  longitude?: number | null;
+  directionsUrl?: string | null;
+  /**
+   * Shown when the live map is not available.
+   */
+  mapImage?: (number | null) | Media;
+  nearbyPlaces?:
+    | {
+        name: string;
+        distance?: string | null;
+        note?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'location';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "PaperworkBlock".
+ */
+export interface PaperworkBlock {
+  enabled?: boolean | null;
+  heading?: string | null;
+  eyebrow?: string | null;
+  items?:
+    | {
+        title: string;
+        description?: string | null;
+        status: 'verified' | 'inProcess' | 'notAvailable';
+        file?: (number | null) | Media;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'paperwork';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "PaymentPlansBlock".
+ */
+export interface PaymentPlansBlock {
+  enabled?: boolean | null;
+  heading?: string | null;
+  plans?:
+    | {
+        label?: string | null;
+        title: string;
+        highlighted?: boolean | null;
+        months?: number | null;
+        bookingPercent?: number | null;
+        adjustment?: ('none' | 'discount' | 'extra') | null;
+        adjustmentPercent?: number | null;
+        description?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  note?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'paymentPlans';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "WhyBuyBlock".
+ */
+export interface WhyBuyBlock {
+  enabled?: boolean | null;
+  heading?: string | null;
+  points?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  testimonial?: {
+    label?: string | null;
+    quote?: string | null;
+    name?: string | null;
+    role?: string | null;
+  };
+  stats?:
+    | {
+        value: string;
+        label: string;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'whyBuy';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "HoldPlotBlock".
+ */
+export interface HoldPlotBlock {
+  enabled?: boolean | null;
+  heading?: string | null;
+  text?: string | null;
+  holdHours?: number | null;
+  buttonLabel?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'holdPlot';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "FaqBlock".
+ */
+export interface FaqBlock {
+  enabled?: boolean | null;
+  heading?: string | null;
+  items?:
+    | {
+        question: string;
+        answer: string;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'faq';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "RelatedProjectsBlock".
+ */
+export interface RelatedProjectsBlock {
+  enabled?: boolean | null;
+  heading?: string | null;
+  /**
+   * The properties are picked automatically on the website.
+   */
+  count?: number | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'relatedProjects';
+}
+/**
+ * The chips you drag into the plot grid of a property. Each chip holds the default size, price and status of a box.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "property-categories".
+ */
+export interface PropertyCategory {
+  id: number;
+  /**
+   * Land categories can have a road width and a corner premium.
+   */
+  baseType: 'land' | 'flat' | 'hotel';
+  title: string;
+  /**
+   * Short text on the chip. If empty, the title is used.
+   */
+  chipLabel?: string | null;
+  /**
+   * Default status of a box made from this chip (each box can change it).
+   */
+  status: 'available' | 'reserved' | 'sold';
+  sizeSq?: number | null;
+  facing?: string | null;
+  price?: number | null;
+  roadFt?: number | null;
+  cornerPremium?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "redirects".
  */
@@ -982,6 +1307,14 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'users';
         value: number | User;
+      } | null)
+    | ({
+        relationTo: 'property-types';
+        value: number | PropertyType;
+      } | null)
+    | ({
+        relationTo: 'property-categories';
+        value: number | PropertyCategory;
       } | null)
     | ({
         relationTo: 'redirects';
@@ -1348,6 +1681,285 @@ export interface UsersSelect<T extends boolean = true> {
         createdAt?: T;
         expiresAt?: T;
       };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "property-types_select".
+ */
+export interface PropertyTypesSelect<T extends boolean = true> {
+  title?: T;
+  baseType?: T;
+  sections?:
+    | T
+    | {
+        masterPlan?: T | MasterPlanBlockSelect<T>;
+        plotLayouts?: T | PlotLayoutsBlockSelect<T>;
+        gallery?: T | GalleryBlockSelect<T>;
+        constructionProgress?: T | ConstructionProgressBlockSelect<T>;
+        location?: T | LocationBlockSelect<T>;
+        paperwork?: T | PaperworkBlockSelect<T>;
+        paymentPlans?: T | PaymentPlansBlockSelect<T>;
+        whyBuy?: T | WhyBuyBlockSelect<T>;
+        holdPlot?: T | HoldPlotBlockSelect<T>;
+        faq?: T | FaqBlockSelect<T>;
+        relatedProjects?: T | RelatedProjectsBlockSelect<T>;
+      };
+  generateSlug?: T;
+  slug?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "MasterPlanBlock_select".
+ */
+export interface MasterPlanBlockSelect<T extends boolean = true> {
+  enabled?: T;
+  heading?: T;
+  image?: T;
+  caption?: T;
+  hotspots?:
+    | T
+    | {
+        marker?: T;
+        label?: T;
+        x?: T;
+        y?: T;
+        note?: T;
+        id?: T;
+      };
+  brochure?: T;
+  brochureLabel?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "PlotLayoutsBlock_select".
+ */
+export interface PlotLayoutsBlockSelect<T extends boolean = true> {
+  enabled?: T;
+  heading?: T;
+  items?:
+    | T
+    | {
+        tabLabel?: T;
+        title?: T;
+        size?: T;
+        image?: T;
+        notes?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "GalleryBlock_select".
+ */
+export interface GalleryBlockSelect<T extends boolean = true> {
+  enabled?: T;
+  heading?: T;
+  images?:
+    | T
+    | {
+        image?: T;
+        caption?: T;
+        category?: T;
+        id?: T;
+      };
+  videoTitle?: T;
+  videoText?: T;
+  videoUrl?: T;
+  tourUrl?: T;
+  videoPoster?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ConstructionProgressBlock_select".
+ */
+export interface ConstructionProgressBlockSelect<T extends boolean = true> {
+  enabled?: T;
+  heading?: T;
+  overallPercent?: T;
+  statusNote?: T;
+  stages?:
+    | T
+    | {
+        title?: T;
+        status?: T;
+        date?: T;
+        text?: T;
+        id?: T;
+      };
+  updates?:
+    | T
+    | {
+        date?: T;
+        text?: T;
+        photos?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "LocationBlock_select".
+ */
+export interface LocationBlockSelect<T extends boolean = true> {
+  enabled?: T;
+  heading?: T;
+  address?: T;
+  latitude?: T;
+  longitude?: T;
+  directionsUrl?: T;
+  mapImage?: T;
+  nearbyPlaces?:
+    | T
+    | {
+        name?: T;
+        distance?: T;
+        note?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "PaperworkBlock_select".
+ */
+export interface PaperworkBlockSelect<T extends boolean = true> {
+  enabled?: T;
+  heading?: T;
+  eyebrow?: T;
+  items?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        status?: T;
+        file?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "PaymentPlansBlock_select".
+ */
+export interface PaymentPlansBlockSelect<T extends boolean = true> {
+  enabled?: T;
+  heading?: T;
+  plans?:
+    | T
+    | {
+        label?: T;
+        title?: T;
+        highlighted?: T;
+        months?: T;
+        bookingPercent?: T;
+        adjustment?: T;
+        adjustmentPercent?: T;
+        description?: T;
+        id?: T;
+      };
+  note?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "WhyBuyBlock_select".
+ */
+export interface WhyBuyBlockSelect<T extends boolean = true> {
+  enabled?: T;
+  heading?: T;
+  points?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  testimonial?:
+    | T
+    | {
+        label?: T;
+        quote?: T;
+        name?: T;
+        role?: T;
+      };
+  stats?:
+    | T
+    | {
+        value?: T;
+        label?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "HoldPlotBlock_select".
+ */
+export interface HoldPlotBlockSelect<T extends boolean = true> {
+  enabled?: T;
+  heading?: T;
+  text?: T;
+  holdHours?: T;
+  buttonLabel?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "FaqBlock_select".
+ */
+export interface FaqBlockSelect<T extends boolean = true> {
+  enabled?: T;
+  heading?: T;
+  items?:
+    | T
+    | {
+        question?: T;
+        answer?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "RelatedProjectsBlock_select".
+ */
+export interface RelatedProjectsBlockSelect<T extends boolean = true> {
+  enabled?: T;
+  heading?: T;
+  count?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "property-categories_select".
+ */
+export interface PropertyCategoriesSelect<T extends boolean = true> {
+  baseType?: T;
+  title?: T;
+  chipLabel?: T;
+  status?: T;
+  sizeSq?: T;
+  facing?: T;
+  price?: T;
+  roadFt?: T;
+  cornerPremium?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

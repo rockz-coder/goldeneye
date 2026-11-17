@@ -8,6 +8,8 @@ import { Categories } from './collections/Categories'
 import { Media } from './collections/Media'
 import { Pages } from './collections/Pages'
 import { Posts } from './collections/Posts'
+import { PropertyCategories } from './collections/PropertyCategories'
+import { PropertyTypes } from './collections/PropertyTypes'
 import { Users } from './collections/Users'
 import { Footer } from './Footer/config'
 import { Header } from './Header/config'
@@ -62,7 +64,16 @@ export default buildConfig({
       connectionString: process.env.DATABASE_URL || '',
     },
   }),
-  collections: [Pages, Posts, Media, Categories, Users],
+  collections: [
+    Pages,
+    Posts,
+    Media,
+    Categories,
+    Users,
+    // Goldeneye: "Properties" admin group
+    PropertyTypes,
+    PropertyCategories,
+  ],
   // Goldeneye: two content languages. English is the default; empty Bangla fields fall back to English.
   localization: {
     locales: [

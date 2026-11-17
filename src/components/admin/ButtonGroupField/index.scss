@@ -1,0 +1,56 @@
+// Goldeneye: button-style single select (used for plot status)
+.ge-button-group {
+  margin-bottom: var(--base);
+
+  &__buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  &__button {
+    --ge-fg: var(--theme-elevation-800);
+    --ge-bg: var(--theme-elevation-100);
+    padding: 8px 18px;
+    border-radius: 999px;
+    border: 1px solid var(--theme-elevation-200);
+    background: transparent;
+    color: var(--theme-elevation-800);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+      background-color 0.2s,
+      color 0.2s,
+      border-color 0.2s;
+
+    &:hover:not(:disabled) {
+      border-color: var(--ge-fg);
+    }
+
+    &.is-selected {
+      background: var(--ge-bg);
+      color: var(--ge-fg);
+      border-color: var(--ge-fg);
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+
+    // Plot status colours (same as the website design)
+    &--available {
+      --ge-fg: #1f6b4a;
+      --ge-bg: #e3f1e9;
+    }
+    &--reserved {
+      --ge-fg: #8f4e10;
+      --ge-bg: #f8ead9;
+    }
+    &--sold {
+      --ge-fg: #4a4e5c;
+      --ge-bg: #e6e6ea;
+    }
+  }
+}
