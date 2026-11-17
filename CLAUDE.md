@@ -1,0 +1,25 @@
+# Goldeneye Developers Limited — website
+
+Next.js 16 + Payload CMS 3 + PostgreSQL (Neon). Real estate, Dhaka. Built from the Payload **website** template.
+
+## Rules
+- Work in phases (see `docs/PROGRESS.md`). After each phase: stop, commit, tag `phase-N`, wait for "go on".
+- Report in short, easy English: what was built, where to click in the admin, what was assumed. The owner is a WordPress developer.
+- **Keep everything from the default template** (Pages, Posts, Media, Categories, Users, Header/Footer, plugins, folder layout). Only ADD. Mark Goldeneye changes inside template files with a `// Goldeneye:` comment.
+- **No extra packages** without asking. Allowed: `@dnd-kit/core`, `@dnd-kit/sortable`, `@dnd-kit/utilities` (Phase 3 builder).
+- Single website. No multi-site, no `SITE_ID`.
+- Localization: `en` (default) and `bn`, fallback to `en`. All human-readable text fields `localized: true`. Numbers, images, status and codes are not localized.
+- TypeScript. After changing collections/fields/admin components run `npm run generate:types` and `npm run generate:importmap`; `npm run build` must pass, `npm run lint` must have no errors.
+- Windows, npm. Node `^22.23.5 || ^24.22.3` (Payload requirement).
+- `project-sources/` = design files and prompts. Git-ignored. Read only for ideas, never commit.
+- Git: commit + tag each phase on `main`. **Never push unless the owner asks.** Never commit `.env`.
+- Env var names come from the template: `DATABASE_URL`, `PAYLOAD_SECRET`, `NEXT_PUBLIC_SERVER_URL`, `CRON_SECRET`, `PREVIEW_SECRET`.
+
+## Scope decisions (owner)
+- Front end: Header + Footer from the design (Phase 1). Later, after Phase 3, the single property page sections **before** "Master plan" (hero, stats strip, overview + amenities, Pick your plot, Price & instalments). Nothing else on the front end yet.
+- "Status" = plot status on Property Categories / builder boxes only (Available / Reserved / Sold). Properties only have Draft / Published.
+- Property "Plot Sizes" is a localized text field. Builder override title is stored as `{ en, bn }`.
+
+## Design
+- Tokens live in `src/app/(frontend)/globals.css` (`--color-ge-*`, classes `ge-disp`, `ge-btn`, `ge-wrap`, …).
+- Fonts: Bricolage Grotesque (display), Instrument Sans (body), Hind Siliguri (Bangla) via `next/font/google`.
