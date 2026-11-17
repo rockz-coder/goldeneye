@@ -5,7 +5,7 @@
 | 1 | Setup: Next.js 16 + Payload (website template) + PostgreSQL, en/bn localization, Header + Footer from the design | Done | `phase-1` |
 | 2 | Property Categories + Property Types (templates) with section blocks | Done | `phase-2` |
 | 3 | Properties collection + Property Section (plot grid) builder | Done | `phase-3` |
-| 3b | Front end: single property page sections before "Master plan" | Not started | |
+| 3b | Front end: single property page sections before "Master plan" | Done | `phase-3b` |
 | 4 | Section overrides, resolver, demo seed, admin guide | Not started | |
 
 ## Phase 1 — Setup
@@ -74,3 +74,25 @@ Not checked by Claude: the admin screens themselves (no admin user existed yet).
 - `minPrice` = lowest price of the **available** boxes (empty when none are available).
 - Tab names are plain text (not translated); box title and facing overrides have English + Bangla.
 - With the US-region Neon database, show/hide of fields and saving take a few seconds.
+
+## Phase 3b — Property page, top sections (front end)
+
+**Built** — page at `/projects/<slug>` (`src/app/(frontend)/projects/[slug]/page.tsx`), components in `src/components/property/`:
+- **Hero**: featured image (slow zoom), breadcrumb, hero badges (1st gold, 2nd white, rest glass), big title, location, "Explore plots" / "Request a callback".
+- **Key facts bar** overlapping the hero: starting price (text after " / " is shown small), plot sizes, availability (available of total + bar), plot handover. Empty items are hidden.
+- **Sticky "On this page" bar**: Overview, Plots, Calculator (only sections that exist); the section in view is underlined gold.
+- **Overview**: title, text, key facts grid, amenity pills.
+- **Pick your plot**: block tabs, size filter (from the chips used in the block; others dim), plot grid exactly as built in the admin (road cells striped, road rows as a ROAD bar, empty cells as gaps), sold plots not clickable, legend, selected-plot card (number, title, status, size in katha + sq ft for land, facing, road, price, booking money).
+- **Price & instalments**: corner premium checkbox (land), down payment 20–60%, period 6–48 months, monthly instalment, total, booking, down payment, balance.
+- **Side card** "Interested in a plot?": sold/left bar, Call / WhatsApp (from Header contact), site-visit link. The callback form comes later.
+- Server data loader `src/lib/property/pageData.ts` resolves every box (own values → category values) and numbers them with the shared `numberCells`.
+- Admin **Preview** button on Properties (drafts too). Pages refresh on publish; all property pages refresh when a category or template changes.
+- Fixed labels in `src/components/property/strings.ts` (ready for a Bangla copy later).
+
+**Rules used (from the design)**
+- Corner plot = price + 10%. Booking = 10%. 1 katha = 720 sq ft. (`src/lib/property/constants.ts`)
+- The front end shows English content only for now.
+
+**Checked in the browser** with TEST data: hero, facts bar, nav, overview, grid (Block A/B, roads, corner marks), picking plots, size filter, sold disabled, an edited box (own title/price), calculator maths (24 months: ৳3,93,750 like the design; with corner + 40% + 48 months: ৳1,54,688), phone width (no sideways scroll). `npm run build` pre-renders published property pages.
+
+**Not built yet on this page**: Master plan and all later sections, gallery, callback / hold forms, wishlist / share / compare buttons, Bangla version.

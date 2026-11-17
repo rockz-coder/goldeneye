@@ -3,6 +3,10 @@ import type { CollectionConfig } from 'payload'
 import { anyone } from '../access/anyone'
 import { authenticated } from '../access/authenticated'
 import {
+  revalidateAllProjects,
+  revalidateAllProjectsDelete,
+} from './Projects/hooks/revalidateProject'
+import {
   PROPERTIES_GROUP,
   ROAD_BASE_TYPE,
   baseTypeOptions,
@@ -143,6 +147,8 @@ export const PropertyCategories: CollectionConfig<'property-categories'> = {
     },
   ],
   hooks: {
+    afterChange: [revalidateAllProjects],
+    afterDelete: [revalidateAllProjectsDelete],
     beforeChange: [
       // Road and corner only make sense for Land: clear them for other base types.
       ({ data }) => {

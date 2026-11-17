@@ -337,3 +337,37 @@ html[data-theme='light'] {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Goldeneye: hero image slow zoom-out and title rise (design: .kb / .ln) */
+@keyframes ge-kb {
+  from {
+    transform: scale(1.14);
+  }
+  to {
+    transform: scale(1.02);
+  }
+}
+@keyframes ge-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@layer components {
+  .ge-kb {
+    animation: ge-kb 2.6s var(--ease-ge) both;
+  }
+  .ge-rise {
+    animation: ge-rise 0.85s var(--ease-ge) both;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ge-kb,
+  .ge-rise {
+    animation: none !important;
+  }
+}

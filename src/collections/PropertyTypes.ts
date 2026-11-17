@@ -4,6 +4,10 @@ import { slugField } from 'payload'
 
 import { anyone } from '../access/anyone'
 import { authenticated } from '../access/authenticated'
+import {
+  revalidateAllProjects,
+  revalidateAllProjectsDelete,
+} from './Projects/hooks/revalidateProject'
 import { propertySectionBlocks, propertySectionSlugs } from '../blocks/property'
 import { PROPERTIES_GROUP, baseTypeOptions } from '../lib/property/constants'
 import { englishSlugify } from '../utilities/slugify'
@@ -88,4 +92,8 @@ export const PropertyTypes: CollectionConfig<'property-types'> = {
       },
     }),
   ],
+  hooks: {
+    afterChange: [revalidateAllProjects],
+    afterDelete: [revalidateAllProjectsDelete],
+  },
 }

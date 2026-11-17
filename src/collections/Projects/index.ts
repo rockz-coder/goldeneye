@@ -7,6 +7,8 @@ import { authenticatedOrPublished } from '../../access/authenticatedOrPublished'
 import { PROPERTIES_GROUP } from '../../lib/property/constants'
 import { englishSlugify } from '../../utilities/slugify'
 import { computeSectionCounts } from './hooks/computeSectionCounts'
+import { revalidateProject, revalidateProjectDelete } from './hooks/revalidateProject'
+import { generatePreviewPath } from '../../utilities/generatePreviewPath'
 import { validatePropertySection } from './validatePropertySection'
 
 /**
@@ -41,6 +43,9 @@ export const Projects: CollectionConfig<'projects'> = {
       '_status',
     ],
     listSearchableFields: ['title', 'location'],
+    // "Preview" button: opens the property page (drafts included) on the website
+    preview: (data, { req }) =>
+      generatePreviewPath({ collection: 'projects', slug: data?.slug as string, req }),
     description:
       'All Properties. Search by title or location; use Filters to filter by property type.',
   },
@@ -304,5 +309,7 @@ export const Projects: CollectionConfig<'projects'> = {
   ],
   hooks: {
     beforeChange: [computeSectionCounts],
+    afterChange: [revalidateProject],
+    afterDelete: [revalidateProjectDelete],
   },
 }

@@ -26,3 +26,12 @@ export const ROAD_BASE_TYPE: BaseType = 'land'
 
 /** Admin sidebar group that holds Properties, Property Types and Property Categories. */
 export const PROPERTIES_GROUP = 'Properties'
+
+/** A corner plot costs this much more (design: "Corner (+10%)"). */
+export const CORNER_PREMIUM_RATE = 0.1
+
+/** Booking money share used by the price calculator (design: 10% at signing). */
+export const BOOKING_RATE = 0.1
+
+/** 1 katha = 720 sq ft (used to show land sizes in katha). */
+export const SQFT_PER_KATHA = 720
