@@ -113,10 +113,20 @@ Links with a filter: `/projects?type=land`, `/projects?type=flat`, `/projects?ty
 
 The **Contact form + offices** block uses a form from **Forms** (the seed makes "Contact message"). Messages arrive in **Form Submissions**. For a real map: Google Maps → Share → Embed a map → copy only the link inside `src="…"` into the office's map field.
 
+## 7d. The Home page
+
+**Pages → Home** (slug must stay `home`: that is the website's front page). It is built from blocks like any page:
+- **Big hero with search**: background image, heading, text. Under "Search bar" add the **Locations** and **Budgets** shown in the lists (a budget is a highest price in ৳). The Project list fills itself with your published Properties. Under "Now building" pick a property for the small card.
+- **Properties slider**: leave "Pick properties" empty to show the newest ones, or pick them in your own order.
+- **Master plan teaser** and **Construction tracker** show data from the chosen properties (edit the Master plan / Construction progress sections there).
+- **Video banner**: paste a YouTube link to get the play button.
+- **Enquiry form (site visit)**: uses the form "Site visit request" from **Forms**. A text field named `date` shows the next 7 days as buttons; a required tick box must be ticked. The "Link name" (`visit`) lets buttons jump to the form with `#visit`.
+- **Latest news** shows your newest Posts (hidden while there are none).
+
 ## 8. Demo content
 
 `npm run seed` adds demo data: Land / Flat / Hotel templates (all sections filled), 7 categories, three properties — "Goldeneye Green Valley" (Land, with its own Gallery), "Goldeneye Riviera" (Flat) and "Goldeneye Bay Suites" (Hotel) — plus 6 images whose alt text starts with "Demo ·". It also creates the three forms above (not demo; keep them).
 
-It also makes the demo pages **/about** and **/contact** and the form "Contact message" (not demo).
+It also makes the demo pages **Home**, **/about** and **/contact** and the forms "Contact message" and "Site visit request" (not demo).
 
 To remove it: in each list (Properties, Property Types, Property Categories, Pages) click **Filters → Demo content → is true**, select all, **Delete**. Delete the properties first, then the templates and categories. In **Media**, delete the images whose alt text starts with "Demo ·".

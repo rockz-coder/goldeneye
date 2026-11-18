@@ -1,13 +1,16 @@
 import type { Block } from 'payload'
 
 import {
+  BUTTON_LOOKS,
   backgroundField,
+  buttonsField,
   eyebrowField,
   headingField,
   plainText,
   simpleLink,
   textField,
 } from './fields'
+import { goldeneyeHomeBlocks } from './home'
 
 /*
  * Goldeneye: reusable page blocks (Pages → Content → Add Block).
@@ -224,6 +227,7 @@ export const GeAccordionBlock: Block = {
   labels: { singular: 'List with heading (open / close)', plural: 'Lists with heading' },
   fields: [
     headingField('What we hold to'),
+    textField('intro', 'Text under the heading (optional)', undefined, 2),
     {
       type: 'row',
       fields: [
@@ -272,6 +276,7 @@ export const GeStatsBlock: Block = {
       options: [
         { label: 'White band, big numbers', value: 'light' },
         { label: 'Navy band, gold numbers', value: 'dark' },
+        { label: 'Navy band, very big white numbers', value: 'big' },
       ],
     },
     {
@@ -379,6 +384,7 @@ export const GeStepsBlock: Block = {
   fields: [
     headingField('How we build, from land to keys'),
     textField('text', 'Text next to the heading (optional)', undefined, 2),
+    simpleLink('link', 'Link next to the heading (optional)'),
     {
       type: 'row',
       fields: [
@@ -391,6 +397,8 @@ export const GeStepsBlock: Block = {
           options: [
             { label: 'Columns on a line (01, 02 …)', value: 'line' },
             { label: 'White cards (1, 2 …)', value: 'cards' },
+            { label: 'Big gold numbers in columns (01 …)', value: 'ledger' },
+            { label: 'Journey: round numbers on a line', value: 'journey' },
           ],
         },
         { ...backgroundField('grey'), admin: { width: '50%' } },
@@ -419,6 +427,27 @@ export const GeFeaturePanelBlock: Block = {
   fields: [
     eyebrowField('Quality & safety'),
     headingField('Engineered for Dhaka’s ground, not a brochure.'),
+    {
+      name: 'features',
+      type: 'array',
+      label: 'Features in a grid (optional, instead of the list)',
+      maxRows: 8,
+      admin: { initCollapsed: true },
+      fields: [
+        plainText('title', 'Title (gold)', { required: true }),
+        {
+          name: 'text',
+          type: 'textarea',
+          label: 'Text',
+          localized: true,
+          admin: { rows: 2 },
+        },
+      ],
+    },
+    buttonsField(),
+    plainText('imageBadge', 'Small label on the image (optional)', {
+      placeholder: 'Buyers in 23 countries',
+    }),
     {
       name: 'rows',
       type: 'array',
@@ -647,6 +676,37 @@ export const GeImageTextBlock: Block = {
       ],
     },
     simpleLink('link', 'Button (optional)'),
+    {
+      name: 'checklist',
+      type: 'array',
+      label: 'Ticked list (optional)',
+      maxRows: 8,
+      admin: { initCollapsed: true },
+      fields: [plainText('text', 'Text', { required: true })],
+    },
+    {
+      type: 'collapsible',
+      label: 'Second image + badge (optional)',
+      admin: { initCollapsed: true },
+      fields: [
+        {
+          name: 'image2',
+          type: 'upload',
+          relationTo: 'media',
+          label: 'Small image over the corner of the big image',
+        },
+        {
+          type: 'row',
+          fields: [
+            plainText('badgeValue', 'Badge number', { width: '30%', placeholder: '40%' }),
+            plainText('badgeText', 'Badge text', {
+              width: '70%',
+              placeholder: 'of every site kept as open, planted ground',
+            }),
+          ],
+        },
+      ],
+    },
   ],
 }
 
@@ -665,7 +725,15 @@ export const GeCtaBandBlock: Block = {
         { label: 'Gold box', value: 'gold' },
         { label: 'Navy box', value: 'navy' },
         { label: 'No box (on the page)', value: 'plain' },
+        { label: 'Full-width navy band with image', value: 'banner' },
       ],
+    },
+    {
+      name: 'image',
+      type: 'upload',
+      relationTo: 'media',
+      label: 'Image (navy band only)',
+      admin: { condition: (_, s) => s?.style === 'banner' },
     },
     eyebrowField(),
     headingField('Build the next five with us.'),
@@ -694,11 +762,7 @@ export const GeCtaBandBlock: Block = {
               label: 'Look',
               defaultValue: 'solid',
               admin: { width: '25%' },
-              options: [
-                { label: 'Navy', value: 'solid' },
-                { label: 'Outline', value: 'outline' },
-                { label: 'Gold', value: 'gold' },
-              ],
+              options: BUTTON_LOOKS,
             },
           ],
         },
@@ -871,4 +935,5 @@ export const goldeneyePageBlocks: Block[] = [
   GePortfolioBlock,
   GeRecognitionBlock,
   GeCtaBandBlock,
+  ...goldeneyeHomeBlocks,
 ]

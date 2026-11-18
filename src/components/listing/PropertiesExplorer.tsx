@@ -107,9 +107,12 @@ export const PropertiesExplorer: React.FC<Props> = ({
     const params = new URLSearchParams(window.location.search)
     const type = params.get('type')
     const q = params.get('q') || ''
+    // ?max=15000000 (budget from the home page search)
+    const maxNum = Number(params.get('max'))
+    const maxPrice = Number.isFinite(maxNum) && maxNum > 0 ? maxNum : null
     /* eslint-disable react-hooks/set-state-in-effect -- read browser-only values once */
-    if (isBaseType(type) || q)
-      setF((prev) => ({ ...prev, type: isBaseType(type) ? type : null, q }))
+    if (isBaseType(type) || q || maxPrice)
+      setF((prev) => ({ ...prev, type: isBaseType(type) ? type : null, q, maxPrice }))
     setRecent(readRecent())
     /* eslint-enable react-hooks/set-state-in-effect */
   }, [])

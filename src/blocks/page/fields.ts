@@ -84,3 +84,44 @@ export const simpleLink = (name = 'link', label = 'Button'): Field => ({
     },
   ],
 })
+
+/** Button looks used by every "Buttons" list. */
+export const BUTTON_LOOKS = [
+  { label: 'Navy', value: 'solid' },
+  { label: 'Outline', value: 'outline' },
+  { label: 'Gold', value: 'gold' },
+  { label: 'White', value: 'white' },
+  { label: 'Green (WhatsApp)', value: 'green' },
+]
+
+/** A list of buttons: text + link + look. */
+export const buttonsField = (name = 'buttons', label = 'Buttons'): Field => ({
+  name,
+  type: 'array',
+  label,
+  maxRows: 4,
+  admin: { initCollapsed: true },
+  fields: [
+    {
+      type: 'row',
+      fields: [
+        plainText('label', 'Text', { required: true, width: '35%' }),
+        {
+          name: 'url',
+          type: 'text',
+          label: 'Link',
+          required: true,
+          admin: { width: '40%', placeholder: '/contact, #visit or https://…' },
+        },
+        {
+          name: 'style',
+          type: 'select',
+          label: 'Look',
+          defaultValue: 'solid',
+          admin: { width: '25%' },
+          options: BUTTON_LOOKS,
+        },
+      ],
+    },
+  ],
+})

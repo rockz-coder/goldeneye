@@ -9,7 +9,6 @@ import {
   type Office,
   PortfolioGrid,
   type PortfolioItem,
-  type SimpleFormField,
   TimelineBlock,
 } from './ClientBlocks'
 import {
@@ -26,6 +25,21 @@ import {
   StepsBlock,
   TeamBlock,
 } from './ServerBlocks'
+import {
+  BentoBlock,
+  CompareBlock,
+  EmiBlock,
+  HomeHeroBlock,
+  MarqueeBlock,
+  MasterPlanTeaserBlock,
+  NewsBlock,
+  ProjectsBlock,
+  TestimonialsBlock,
+  TrackerBlock,
+  VideoBannerBlock,
+  VisitFormBlock,
+  toFormFields,
+} from './home/HomeBlocks'
 import { asMedia } from './text'
 
 /* Goldeneye: renders one of our full-width page blocks (slug starts with "ge"). */
@@ -51,33 +65,6 @@ const getPropertyTitles = cache(async () => {
   })
   return res.docs.map((d) => d.title).filter(Boolean)
 })
-
-const FIELD_TYPES = ['text', 'email', 'textarea', 'select', 'number']
-
-const toFormFields = (form: Form): SimpleFormField[] =>
-  (form.fields || [])
-    .filter((f) => FIELD_TYPES.includes(f.blockType) && 'name' in f && f.name)
-    .map((f) => {
-      const field = f as {
-        blockType: string
-        name: string
-        label?: string | null
-        required?: boolean | null
-        defaultValue?: unknown
-        options?: { label: string; value: string }[] | null
-      }
-      return {
-        blockType: field.blockType,
-        name: field.name,
-        label: field.label ?? null,
-        required: field.required ?? false,
-        defaultValue:
-          typeof field.defaultValue === 'string' || typeof field.defaultValue === 'number'
-            ? String(field.defaultValue)
-            : null,
-        options: field.options?.map((o) => ({ label: o.label, value: o.value })) ?? null,
-      }
-    })
 
 const toPortfolio = (
   items: Extract<GeBlock, { blockType: 'gePortfolio' }>['items'],
@@ -163,6 +150,30 @@ export const RenderGoldeneyeBlock: React.FC<{ block: GeBlock }> = async ({ block
         />
       )
     }
+    case 'geHomeHero':
+      return <HomeHeroBlock {...block} />
+    case 'geProjects':
+      return <ProjectsBlock {...block} />
+    case 'geBento':
+      return <BentoBlock {...block} />
+    case 'geMasterPlan':
+      return <MasterPlanTeaserBlock {...block} />
+    case 'geVideo':
+      return <VideoBannerBlock {...block} />
+    case 'geTracker':
+      return <TrackerBlock {...block} />
+    case 'geEmi':
+      return <EmiBlock {...block} />
+    case 'geCompare':
+      return <CompareBlock {...block} />
+    case 'geTestimonials':
+      return <TestimonialsBlock {...block} />
+    case 'geMarquee':
+      return <MarqueeBlock {...block} />
+    case 'geVisitForm':
+      return <VisitFormBlock {...block} />
+    case 'geNews':
+      return <NewsBlock {...block} />
     default:
       return null
   }

@@ -188,8 +188,20 @@ Not checked by Claude in the browser: the admin Properties list (no admin login)
 - **Pages** now have the **Demo content** mark (sidebar), like the other collections.
 - **Seed**: the form **Contact message** (name, phone, email, project, interest, best time, message — not demo) and two demo pages **/about** and **/contact** (English + Bangla) filled from the designs. If you already have your own page at /about or /contact, the seed leaves it alone.
 
+## Phase 9 — Home page
+
+**Built**
+- **12 new reusable page blocks** (`src/blocks/page/home.ts`, website `src/components/pageBlocks/home`), all usable on any page:
+  - **Big hero with search**: background image, heading, text, a small "Now building" card (pick a property: its photo and construction percent are shown) and a search bar with **Location, Project and Budget** (no size, no Apartment / Plot / Commercial tabs — owner). Search → `/projects?q=…&max=…`, or straight to the chosen project.
+  - **Properties slider**: the same cards as the Properties page, 5 by default (or picked ones), drag left / right with the mouse, swipe on phones, arrow buttons, optional All / Land / Flat / Hotel buttons.
+  - **Tiles (amenities)**, **Master plan teaser** (pick a property: its master plan image, hotspots and live plot numbers), **Video banner** (YouTube plays in a pop-up), **Construction tracker** (pick properties: percent ring, stages, latest photos from their Construction progress section), **EMI calculator**, **Comparison table**, **Testimonials**, **Moving text strip**, **Enquiry form (site visit)**, **Latest news** (newest Posts; hidden when there are none).
+- **Existing blocks got new looks**: Steps (big gold numbers / journey with round numbers, link next to the heading), Numbers (very big white numbers), Dark panel (features grid, buttons, image label), Image with text (second image, badge, ticked list), List with heading (text under the heading), Call-to-action band (full-width navy band with image). New button looks: White and Green (WhatsApp).
+- **Enquiry form** = Form Builder form **"Site visit request"** (name, phone, email, project, visit type, date buttons for the next 7 days, time, consent tick box). Messages go to **Form Submissions**, so staff can call the visitor. The contact page form now uses the same form code.
+- `/projects` also reads `?max=` (budget from the home search).
+- **Seed**: demo **Home** page (slug `home` = the website's `/`), English + Bangla, and the "Site visit request" form.
+
 ## Not built yet (plan the next steps)
-- **Front end**: home page, the Bangla front end and language switch, other pages (Services, NRB desk, Careers …) — they can be built from the page blocks.
+- **Front end**: the Bangla front end and language switch; header over the home hero (transparent header); floating WhatsApp / back-to-top buttons; other pages (Services, NRB desk, Careers …) — they can be built from the page blocks.
 - **Forms and leads**: newsletter, site-visit booking, email notifications for the property forms (needs an email service).
 - **Email** (no email adapter yet), **analytics**, **maps**, **payments**.
 - **Wishlist, share, compare** buttons and the listing map view from the design (removed for now by the owner).

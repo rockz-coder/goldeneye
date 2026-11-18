@@ -391,3 +391,35 @@ html[data-theme='light'] {
     animation: none !important;
   }
 }
+
+/* Goldeneye: moving text strip (home awards / partners) — design: .marq */
+@keyframes ge-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+@layer components {
+  .ge-marquee {
+    display: flex;
+    width: max-content;
+    animation: ge-marquee 40s linear infinite;
+  }
+  .ge-marquee:hover {
+    animation-play-state: paused;
+  }
+  /* sliders: scroll without a visible scrollbar */
+  .ge-noscroll {
+    scrollbar-width: none;
+  }
+  .ge-noscroll::-webkit-scrollbar {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ge-marquee {
+    animation: none !important;
+  }
+}

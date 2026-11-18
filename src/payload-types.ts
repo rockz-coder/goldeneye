@@ -232,6 +232,18 @@ export interface Page {
     | GePortfolioBlock
     | GeRecognitionBlock
     | GeCtaBandBlock
+    | GeHomeHeroBlock
+    | GeProjectsBlock
+    | GeBentoBlock
+    | GeMasterPlanBlock
+    | GeVideoBlock
+    | GeTrackerBlock
+    | GeEmiBlock
+    | GeCompareBlock
+    | GeTestimonialsBlock
+    | GeMarqueeBlock
+    | GeVisitFormBlock
+    | GeNewsBlock
   )[];
   meta?: {
     title?: string | null;
@@ -962,6 +974,10 @@ export interface GeAccordionBlock {
    * New line = new line on the website. Put a word between *stars* to colour it gold, e.g. "earning one word: *trust.*"
    */
   heading?: string | null;
+  /**
+   * Put words between **two stars** to make them bold.
+   */
+  intro?: string | null;
   numbered?: boolean | null;
   openFirst?: boolean | null;
   background?: ('paper' | 'white') | null;
@@ -984,7 +1000,7 @@ export interface GeAccordionBlock {
  * via the `definition` "GeStatsBlock".
  */
 export interface GeStatsBlock {
-  style?: ('light' | 'dark') | null;
+  style?: ('light' | 'dark' | 'big') | null;
   items?:
     | {
         value: string;
@@ -1043,7 +1059,11 @@ export interface GeStepsBlock {
    * Put words between **two stars** to make them bold.
    */
   text?: string | null;
-  style?: ('line' | 'cards') | null;
+  link?: {
+    label?: string | null;
+    url?: string | null;
+  };
+  style?: ('line' | 'cards' | 'ledger' | 'journey') | null;
   background?: ('paper' | 'white' | 'grey') | null;
   steps?:
     | {
@@ -1069,6 +1089,22 @@ export interface GeFeaturePanelBlock {
    * New line = new line on the website. Put a word between *stars* to colour it gold, e.g. "earning one word: *trust.*"
    */
   heading?: string | null;
+  features?:
+    | {
+        title: string;
+        text?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  buttons?:
+    | {
+        label: string;
+        url: string;
+        style?: ('solid' | 'outline' | 'gold' | 'white' | 'green') | null;
+        id?: string | null;
+      }[]
+    | null;
+  imageBadge?: string | null;
   rows?:
     | {
         label: string;
@@ -1109,6 +1145,15 @@ export interface GeImageTextBlock {
     label?: string | null;
     url?: string | null;
   };
+  checklist?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  image2?: (number | null) | Media;
+  badgeValue?: string | null;
+  badgeText?: string | null;
   id?: string | null;
   blockName?: string | null;
   blockType: 'geImageText';
@@ -1667,7 +1712,8 @@ export interface GeRecognitionBlock {
  * via the `definition` "GeCtaBandBlock".
  */
 export interface GeCtaBandBlock {
-  style?: ('gold' | 'navy' | 'plain') | null;
+  style?: ('gold' | 'navy' | 'plain' | 'banner') | null;
+  image?: (number | null) | Media;
   eyebrow?: string | null;
   /**
    * New line = new line on the website. Put a word between *stars* to colour it gold, e.g. "earning one word: *trust.*"
@@ -1681,13 +1727,327 @@ export interface GeCtaBandBlock {
     | {
         label: string;
         url: string;
-        style?: ('solid' | 'outline' | 'gold') | null;
+        style?: ('solid' | 'outline' | 'gold' | 'white' | 'green') | null;
         id?: string | null;
       }[]
     | null;
   id?: string | null;
   blockName?: string | null;
   blockType: 'geCtaBand';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "GeHomeHeroBlock".
+ */
+export interface GeHomeHeroBlock {
+  image: number | Media;
+  eyebrow?: string | null;
+  /**
+   * New line = new line on the website. Put a word between *stars* to colour it gold, e.g. "earning one word: *trust.*"
+   */
+  heading: string;
+  /**
+   * Put words between **two stars** to make them bold.
+   */
+  text?: string | null;
+  showSearch?: boolean | null;
+  /**
+   * The visitor’s choice is searched in the property title, location and card label.
+   */
+  locations?:
+    | {
+        label: string;
+        id?: string | null;
+      }[]
+    | null;
+  budgets?:
+    | {
+        label: string;
+        max: number;
+        id?: string | null;
+      }[]
+    | null;
+  searchLabel?: string | null;
+  featured?: (number | null) | Project;
+  featuredLabel?: string | null;
+  featuredNote?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'geHomeHero';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "GeProjectsBlock".
+ */
+export interface GeProjectsBlock {
+  eyebrow?: string | null;
+  /**
+   * New line = new line on the website. Put a word between *stars* to colour it gold, e.g. "earning one word: *trust.*"
+   */
+  heading?: string | null;
+  link?: {
+    label?: string | null;
+    url?: string | null;
+  };
+  count?: number | null;
+  showTypeFilter?: boolean | null;
+  /**
+   * Empty = the newest published properties. Same cards as the Properties page.
+   */
+  properties?: (number | Project)[] | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'geProjects';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "GeBentoBlock".
+ */
+export interface GeBentoBlock {
+  /**
+   * New line = new line on the website. Put a word between *stars* to colour it gold, e.g. "earning one word: *trust.*"
+   */
+  heading?: string | null;
+  /**
+   * Put words between **two stars** to make them bold.
+   */
+  text?: string | null;
+  /**
+   * A tile with an image shows the image with the text on it.
+   */
+  tiles?:
+    | {
+        title: string;
+        size?: ('normal' | 'wide' | 'tall' | 'big') | null;
+        color?: ('white' | 'sand' | 'navy') | null;
+        text?: string | null;
+        image?: (number | null) | Media;
+        icon?: ('dumbbell' | 'shield' | 'bolt' | 'car' | 'home' | 'child' | 'tree' | 'water' | 'wifi' | 'lift') | null;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'geBento';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "GeMasterPlanBlock".
+ */
+export interface GeMasterPlanBlock {
+  /**
+   * Its Master plan image and hotspots, and its live plot numbers, are shown. Edit them on the property / template.
+   */
+  property: number | Project;
+  eyebrow?: string | null;
+  /**
+   * New line = new line on the website. Put a word between *stars* to colour it gold, e.g. "earning one word: *trust.*"
+   */
+  heading?: string | null;
+  /**
+   * Put words between **two stars** to make them bold.
+   */
+  text?: string | null;
+  extraLabel?: string | null;
+  extraValue?: string | null;
+  buttons?:
+    | {
+        label: string;
+        url: string;
+        style?: ('solid' | 'outline' | 'gold' | 'white' | 'green') | null;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'geMasterPlan';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "GeVideoBlock".
+ */
+export interface GeVideoBlock {
+  image: number | Media;
+  /**
+   * YouTube links play in a pop-up; other links open in a new tab.
+   */
+  videoUrl?: string | null;
+  eyebrow?: string | null;
+  /**
+   * New line = new line on the website. Put a word between *stars* to colour it gold, e.g. "earning one word: *trust.*"
+   */
+  heading?: string | null;
+  chips?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  link?: {
+    label?: string | null;
+    url?: string | null;
+  };
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'geVideo';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "GeTrackerBlock".
+ */
+export interface GeTrackerBlock {
+  eyebrow?: string | null;
+  /**
+   * New line = new line on the website. Put a word between *stars* to colour it gold, e.g. "earning one word: *trust.*"
+   */
+  heading?: string | null;
+  /**
+   * Their "Construction progress" section is shown (percent, stages, latest photos). Properties without it are skipped.
+   */
+  properties: (number | Project)[];
+  note?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'geTracker';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "GeEmiBlock".
+ */
+export interface GeEmiBlock {
+  eyebrow?: string | null;
+  /**
+   * New line = new line on the website. Put a word between *stars* to colour it gold, e.g. "earning one word: *trust.*"
+   */
+  heading?: string | null;
+  price?: number | null;
+  down?: number | null;
+  years?: number | null;
+  rate?: number | null;
+  note?: string | null;
+  link?: {
+    label?: string | null;
+    url?: string | null;
+  };
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'geEmi';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "GeCompareBlock".
+ */
+export interface GeCompareBlock {
+  eyebrow?: string | null;
+  /**
+   * New line = new line on the website. Put a word between *stars* to colour it gold, e.g. "earning one word: *trust.*"
+   */
+  heading?: string | null;
+  /**
+   * Put words between **two stars** to make them bold.
+   */
+  text?: string | null;
+  colA?: string | null;
+  colB?: string | null;
+  rows?:
+    | {
+        label: string;
+        a?: string | null;
+        b?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'geCompare';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "GeTestimonialsBlock".
+ */
+export interface GeTestimonialsBlock {
+  heading?: string | null;
+  items?:
+    | {
+        quote: string;
+        name: string;
+        meta?: string | null;
+        photo?: (number | null) | Media;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'geTestimonials';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "GeMarqueeBlock".
+ */
+export interface GeMarqueeBlock {
+  items?:
+    | {
+        text: string;
+        star?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'geMarquee';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "GeVisitFormBlock".
+ */
+export interface GeVisitFormBlock {
+  /**
+   * Messages arrive in Form Submissions. Special field names: "property" = list of Properties, "date" = the next days as buttons, a required checkbox = consent.
+   */
+  form: number | Form;
+  anchor?: string | null;
+  eyebrow?: string | null;
+  /**
+   * New line = new line on the website. Put a word between *stars* to colour it gold, e.g. "earning one word: *trust.*"
+   */
+  heading?: string | null;
+  points?:
+    | {
+        title: string;
+        text?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  phoneLabel?: string | null;
+  phone?: string | null;
+  phoneNote?: string | null;
+  submitLabel?: string | null;
+  successTitle?: string | null;
+  successText?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'geVisitForm';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "GeNewsBlock".
+ */
+export interface GeNewsBlock {
+  /**
+   * New line = new line on the website. Put a word between *stars* to colour it gold, e.g. "earning one word: *trust.*"
+   */
+  heading?: string | null;
+  link?: {
+    label?: string | null;
+    url?: string | null;
+  };
+  /**
+   * The newest published Posts. Hidden when there are no posts.
+   */
+  count?: number | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'geNews';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -2028,6 +2388,18 @@ export interface PagesSelect<T extends boolean = true> {
         gePortfolio?: T | GePortfolioBlockSelect<T>;
         geRecognition?: T | GeRecognitionBlockSelect<T>;
         geCtaBand?: T | GeCtaBandBlockSelect<T>;
+        geHomeHero?: T | GeHomeHeroBlockSelect<T>;
+        geProjects?: T | GeProjectsBlockSelect<T>;
+        geBento?: T | GeBentoBlockSelect<T>;
+        geMasterPlan?: T | GeMasterPlanBlockSelect<T>;
+        geVideo?: T | GeVideoBlockSelect<T>;
+        geTracker?: T | GeTrackerBlockSelect<T>;
+        geEmi?: T | GeEmiBlockSelect<T>;
+        geCompare?: T | GeCompareBlockSelect<T>;
+        geTestimonials?: T | GeTestimonialsBlockSelect<T>;
+        geMarquee?: T | GeMarqueeBlockSelect<T>;
+        geVisitForm?: T | GeVisitFormBlockSelect<T>;
+        geNews?: T | GeNewsBlockSelect<T>;
       };
   meta?:
     | T
@@ -2246,6 +2618,7 @@ export interface GeCardsBlockSelect<T extends boolean = true> {
  */
 export interface GeAccordionBlockSelect<T extends boolean = true> {
   heading?: T;
+  intro?: T;
   numbered?: T;
   openFirst?: T;
   background?: T;
@@ -2311,6 +2684,12 @@ export interface GeTeamBlockSelect<T extends boolean = true> {
 export interface GeStepsBlockSelect<T extends boolean = true> {
   heading?: T;
   text?: T;
+  link?:
+    | T
+    | {
+        label?: T;
+        url?: T;
+      };
   style?: T;
   background?: T;
   steps?:
@@ -2330,6 +2709,22 @@ export interface GeStepsBlockSelect<T extends boolean = true> {
 export interface GeFeaturePanelBlockSelect<T extends boolean = true> {
   eyebrow?: T;
   heading?: T;
+  features?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        id?: T;
+      };
+  buttons?:
+    | T
+    | {
+        label?: T;
+        url?: T;
+        style?: T;
+        id?: T;
+      };
+  imageBadge?: T;
   rows?:
     | T
     | {
@@ -2365,6 +2760,15 @@ export interface GeImageTextBlockSelect<T extends boolean = true> {
         label?: T;
         url?: T;
       };
+  checklist?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  image2?: T;
+  badgeValue?: T;
+  badgeText?: T;
   id?: T;
   blockName?: T;
 }
@@ -2427,6 +2831,7 @@ export interface GeRecognitionBlockSelect<T extends boolean = true> {
  */
 export interface GeCtaBandBlockSelect<T extends boolean = true> {
   style?: T;
+  image?: T;
   eyebrow?: T;
   heading?: T;
   text?: T;
@@ -2438,6 +2843,250 @@ export interface GeCtaBandBlockSelect<T extends boolean = true> {
         style?: T;
         id?: T;
       };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "GeHomeHeroBlock_select".
+ */
+export interface GeHomeHeroBlockSelect<T extends boolean = true> {
+  image?: T;
+  eyebrow?: T;
+  heading?: T;
+  text?: T;
+  showSearch?: T;
+  locations?:
+    | T
+    | {
+        label?: T;
+        id?: T;
+      };
+  budgets?:
+    | T
+    | {
+        label?: T;
+        max?: T;
+        id?: T;
+      };
+  searchLabel?: T;
+  featured?: T;
+  featuredLabel?: T;
+  featuredNote?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "GeProjectsBlock_select".
+ */
+export interface GeProjectsBlockSelect<T extends boolean = true> {
+  eyebrow?: T;
+  heading?: T;
+  link?:
+    | T
+    | {
+        label?: T;
+        url?: T;
+      };
+  count?: T;
+  showTypeFilter?: T;
+  properties?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "GeBentoBlock_select".
+ */
+export interface GeBentoBlockSelect<T extends boolean = true> {
+  heading?: T;
+  text?: T;
+  tiles?:
+    | T
+    | {
+        title?: T;
+        size?: T;
+        color?: T;
+        text?: T;
+        image?: T;
+        icon?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "GeMasterPlanBlock_select".
+ */
+export interface GeMasterPlanBlockSelect<T extends boolean = true> {
+  property?: T;
+  eyebrow?: T;
+  heading?: T;
+  text?: T;
+  extraLabel?: T;
+  extraValue?: T;
+  buttons?:
+    | T
+    | {
+        label?: T;
+        url?: T;
+        style?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "GeVideoBlock_select".
+ */
+export interface GeVideoBlockSelect<T extends boolean = true> {
+  image?: T;
+  videoUrl?: T;
+  eyebrow?: T;
+  heading?: T;
+  chips?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  link?:
+    | T
+    | {
+        label?: T;
+        url?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "GeTrackerBlock_select".
+ */
+export interface GeTrackerBlockSelect<T extends boolean = true> {
+  eyebrow?: T;
+  heading?: T;
+  properties?: T;
+  note?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "GeEmiBlock_select".
+ */
+export interface GeEmiBlockSelect<T extends boolean = true> {
+  eyebrow?: T;
+  heading?: T;
+  price?: T;
+  down?: T;
+  years?: T;
+  rate?: T;
+  note?: T;
+  link?:
+    | T
+    | {
+        label?: T;
+        url?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "GeCompareBlock_select".
+ */
+export interface GeCompareBlockSelect<T extends boolean = true> {
+  eyebrow?: T;
+  heading?: T;
+  text?: T;
+  colA?: T;
+  colB?: T;
+  rows?:
+    | T
+    | {
+        label?: T;
+        a?: T;
+        b?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "GeTestimonialsBlock_select".
+ */
+export interface GeTestimonialsBlockSelect<T extends boolean = true> {
+  heading?: T;
+  items?:
+    | T
+    | {
+        quote?: T;
+        name?: T;
+        meta?: T;
+        photo?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "GeMarqueeBlock_select".
+ */
+export interface GeMarqueeBlockSelect<T extends boolean = true> {
+  items?:
+    | T
+    | {
+        text?: T;
+        star?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "GeVisitFormBlock_select".
+ */
+export interface GeVisitFormBlockSelect<T extends boolean = true> {
+  form?: T;
+  anchor?: T;
+  eyebrow?: T;
+  heading?: T;
+  points?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        id?: T;
+      };
+  phoneLabel?: T;
+  phone?: T;
+  phoneNote?: T;
+  submitLabel?: T;
+  successTitle?: T;
+  successText?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "GeNewsBlock_select".
+ */
+export interface GeNewsBlockSelect<T extends boolean = true> {
+  heading?: T;
+  link?:
+    | T
+    | {
+        label?: T;
+        url?: T;
+      };
+  count?: T;
   id?: T;
   blockName?: T;
 }

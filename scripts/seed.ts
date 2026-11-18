@@ -28,6 +28,7 @@ import {
   greenValleyGallery,
   rivieraDetails,
 } from './seed-data'
+import { VISIT_FORM_TITLE, homePage, visitForm } from './seed-home'
 import { CONTACT_FORM_TITLE, aboutPage, contactForm, contactPage } from './seed-pages'
 
 type Locale = 'en' | 'bn'
@@ -318,7 +319,7 @@ const run = async () => {
   console.log('Goldeneye demo seed')
 
   // 0. Forms for the property page + contact page (created once, never overwritten)
-  for (const form of [...leadForms, contactForm]) {
+  for (const form of [...leadForms, contactForm, visitForm]) {
     const found = await payload.find({
       collection: 'forms',
       where: { title: { equals: form.title } },
@@ -338,7 +339,7 @@ const run = async () => {
       context,
     })
   }
-  log(`forms: ${[...leadForms, contactForm].map((f) => f.title).join(', ')}`)
+  log(`forms: ${[...leadForms, contactForm, visitForm].map((f) => f.title).join(', ')}`)
 
   // 1. Images (design photos from .seed-images/ if present, else template images)
   const images = {} as Record<ImageKey, number>
@@ -606,7 +607,17 @@ const run = async () => {
     limit: 1,
     depth: 0,
   })
+  const visitFormDoc = await payload.find({
+    collection: 'forms',
+    where: { title: { equals: VISIT_FORM_TITLE } },
+    limit: 1,
+    depth: 0,
+  })
   const pageTrees = [
+    homePage(
+      { greenValley: greenValley.id, riviera: riviera.id, bay: bay.id },
+      (visitFormDoc.docs[0]?.id as number) ?? null,
+    ),
     aboutPage({ greenValley: greenValley.id, riviera: riviera.id, bay: bay.id }),
     contactPage((contactFormDoc.docs[0]?.id as number) ?? null),
   ]
