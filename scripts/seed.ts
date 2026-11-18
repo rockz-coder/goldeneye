@@ -21,6 +21,7 @@ import {
   type L,
   baySuitesDetails,
   demoCategories,
+  demoGalleryTags,
   demoImages,
   demoTypes,
   greenValleyDetails,
@@ -31,7 +32,42 @@ import {
 type Locale = 'en' | 'bn'
 type Doc = Record<string, unknown> & { id: number }
 type Cell = Record<string, unknown>
-type Refs = { images: Record<ImageKey, number>; cats: Partial<Record<CategoryKey, number>> }
+type Refs = {
+  images: Record<ImageKey, number>
+  cats: Partial<Record<CategoryKey, number>>
+  tags: Record<string, number>
+  pdf: number | null
+}
+
+const DEMO_PDF_ALT = 'Demo · sample document (PDF)'
+
+/** A tiny one-page PDF (used for the paperwork “View” buttons in the demo). */
+const makeDemoPdf = (): Buffer => {
+  const text = 'Goldeneye demo document - replace it with the real PDF in the admin.'
+  const objects = [
+    '<< /Type /Catalog /Pages 2 0 R >>',
+    '<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
+    '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>',
+    null,
+    '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>',
+  ]
+  const stream = 'BT /F1 16 Tf 60 760 Td (' + text + ') Tj ET'
+  const NL = String.fromCharCode(10)
+  objects[3] =
+    '<< /Length ' + stream.length + ' >>' + NL + 'stream' + NL + stream + NL + 'endstream'
+  let out = '%PDF-1.4' + NL
+  const offsets: number[] = []
+  objects.forEach((body, i) => {
+    offsets.push(out.length)
+    out += i + 1 + ' 0 obj' + NL + body + NL + 'endobj' + NL
+  })
+  const xref = out.length
+  out += 'xref' + NL + '0 ' + (objects.length + 1) + NL + '0000000000 65535 f ' + NL
+  for (const o of offsets) out += String(o).padStart(10, '0') + ' 00000 n ' + NL
+  out += 'trailer' + NL + '<< /Size ' + (objects.length + 1) + ' /Root 1 0 R >>' + NL
+  out += 'startxref' + NL + xref + NL + '%%EOF'
+  return Buffer.from(out, 'latin1')
+}
 
 const context = { disableRevalidate: true } // no website cache to refresh from a script
 const DESIGN_IMAGES = path.resolve(process.cwd(), '.seed-images')
@@ -49,6 +85,8 @@ const forLocale = (value: unknown, locale: Locale, refs: Refs): unknown => {
   if (isL(value)) return value[locale]
   if (has(value, '__img')) return refs.images[(value as { __img: ImageKey }).__img]
   if (has(value, '__cat')) return refs.cats[(value as { __cat: CategoryKey }).__cat] ?? null
+  if (has(value, '__tag')) return refs.tags[(value as { __tag: string }).__tag] ?? null
+  if (has(value, '__pdf')) return refs.pdf
   if (Array.isArray(value)) return value.map((v) => forLocale(v, locale, refs))
   if (value && typeof value === 'object')
     return Object.fromEntries(
@@ -338,9 +376,49 @@ const run = async () => {
     `images: ${Object.keys(images).length}${fs.existsSync(DESIGN_IMAGES) ? ' (design photos)' : ' (template photos)'}`,
   )
 
+  // 1b. Demo PDF for the paperwork View buttons
+  let pdf: number | null = null
+  const foundPdf = await payload.find({
+    collection: 'media',
+    where: { alt: { equals: DEMO_PDF_ALT } },
+    limit: 1,
+    depth: 0,
+  })
+  if (foundPdf.docs[0]) pdf = foundPdf.docs[0].id as number
+  else {
+    const data = makeDemoPdf()
+    const doc = await payload.create({
+      collection: 'media',
+      data: { alt: DEMO_PDF_ALT },
+      file: { data, mimetype: 'application/pdf', name: 'demo-document.pdf', size: data.length },
+      context,
+    })
+    pdf = doc.id as number
+  }
+  log('demo PDF: ready')
+
+  // 1c. Gallery tags
+  const tags: Record<string, number> = {}
+  for (const { key, ...tree } of demoGalleryTags) {
+    const doc = await upsert(
+      payload,
+      'gallery-tags',
+      { title: { equals: tree.title.en } },
+      tree as never,
+      {
+        images,
+        cats: {},
+        tags: {},
+        pdf: null,
+      },
+    )
+    tags[key] = doc.id
+  }
+  log(`gallery tags: ${Object.keys(tags).length}`)
+
   // 2. Property Categories
   const cats: Partial<Record<CategoryKey, number>> = {}
-  const refs: Refs = { images, cats }
+  const refs: Refs = { images, cats, tags, pdf }
   for (const { key, ...tree } of demoCategories) {
     const doc = await upsert(
       payload,
@@ -461,7 +539,7 @@ const run = async () => {
   log(`property: Goldeneye Bay Suites (id ${bay.id}) — Hotel`)
 
   // 5. Remove demo images from older seed runs that are no longer used
-  const keep = new Set<string>(Object.values(demoImages).map((d) => d.alt))
+  const keep = new Set<string>([...Object.values(demoImages).map((d) => d.alt), DEMO_PDF_ALT])
   const old = await payload.find({
     collection: 'media',
     where: { alt: { like: 'Demo ·' } },

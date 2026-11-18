@@ -22,7 +22,7 @@ export const PaperworkBlock: Block = {
         {
           name: 'checklist',
           type: 'upload',
-          label: 'Buyer checklist file (optional)',
+          label: 'Checklist PDF (shows the gold button)',
           relationTo: 'media',
           admin: { width: '50%' },
         },
@@ -90,7 +90,11 @@ export const PaperworkBlock: Block = {
         {
           name: 'file',
           type: 'upload',
-          label: 'Document file (optional, for the "View" link)',
+          label: 'PDF / file for the “View” button',
+          admin: {
+            description:
+              'Upload a PDF (or image). Visitors click “View” to open it in the browser or download it. No file = no View button.',
+          },
           relationTo: 'media',
         },
       ],

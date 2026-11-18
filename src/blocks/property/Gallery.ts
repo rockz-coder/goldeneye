@@ -41,12 +41,20 @@ export const GalleryBlock: Block = {
               admin: { width: '60%' },
             },
             {
+              // Goldeneye: tags are managed in Properties → Gallery Tags (create / rename / delete)
+              name: 'tag',
+              type: 'relationship',
+              label: 'Tag',
+              relationTo: 'gallery-tags',
+              admin: { width: '20%' },
+            },
+            {
+              // Old fixed tag list (before Gallery Tags existed). Hidden; kept so no data is lost.
               name: 'category',
               type: 'select',
-              label: 'Category tag',
-              defaultValue: 'exterior',
+              label: 'Old category tag',
               options: galleryCategoryOptions,
-              admin: { width: '20%' },
+              admin: { hidden: true },
             },
             {
               name: 'size',

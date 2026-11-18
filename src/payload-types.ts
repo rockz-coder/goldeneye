@@ -75,6 +75,7 @@ export interface Config {
     projects: Project;
     'property-types': PropertyType;
     'property-categories': PropertyCategory;
+    'gallery-tags': GalleryTag;
     redirects: Redirect;
     forms: Form;
     'form-submissions': FormSubmission;
@@ -100,6 +101,7 @@ export interface Config {
     projects: ProjectsSelect<false> | ProjectsSelect<true>;
     'property-types': PropertyTypesSelect<false> | PropertyTypesSelect<true>;
     'property-categories': PropertyCategoriesSelect<false> | PropertyCategoriesSelect<true>;
+    'gallery-tags': GalleryTagsSelect<false> | GalleryTagsSelect<true>;
     redirects: RedirectsSelect<false> | RedirectsSelect<true>;
     forms: FormsSelect<false> | FormsSelect<true>;
     'form-submissions': FormSubmissionsSelect<false> | FormSubmissionsSelect<true>;
@@ -1024,6 +1026,7 @@ export interface GalleryBlock {
     | {
         image: number | Media;
         caption?: string | null;
+        tag?: (number | null) | GalleryTag;
         category?: ('aerial' | 'exterior' | 'interior' | 'construction' | 'handover' | 'other') | null;
         size?: ('normal' | 'wide' | 'large') | null;
         id?: string | null;
@@ -1037,6 +1040,26 @@ export interface GalleryBlock {
   id?: string | null;
   blockName?: string | null;
   blockType: 'gallery';
+}
+/**
+ * The filter buttons above a property gallery. Rename one and every gallery shows the new name.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "gallery-tags".
+ */
+export interface GalleryTag {
+  id: number;
+  title: string;
+  /**
+   * Lower numbers come first.
+   */
+  sortOrder?: number | null;
+  /**
+   * Created by "npm run seed". Safe to delete.
+   */
+  demo?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1111,6 +1134,9 @@ export interface PaperworkBlock {
         title: string;
         description?: string | null;
         status: 'verified' | 'inProcess' | 'notAvailable';
+        /**
+         * Upload a PDF (or image). Visitors click “View” to open it in the browser or download it. No file = no View button.
+         */
         file?: (number | null) | Media;
         id?: string | null;
       }[]
@@ -1442,6 +1468,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'property-categories';
         value: number | PropertyCategory;
+      } | null)
+    | ({
+        relationTo: 'gallery-tags';
+        value: number | GalleryTag;
       } | null)
     | ({
         relationTo: 'redirects';
@@ -1938,6 +1968,7 @@ export interface GalleryBlockSelect<T extends boolean = true> {
     | {
         image?: T;
         caption?: T;
+        tag?: T;
         category?: T;
         size?: T;
         id?: T;
@@ -2163,6 +2194,17 @@ export interface PropertyCategoriesSelect<T extends boolean = true> {
   price?: T;
   roadFt?: T;
   cornerPremium?: T;
+  demo?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "gallery-tags_select".
+ */
+export interface GalleryTagsSelect<T extends boolean = true> {
+  title?: T;
+  sortOrder?: T;
   demo?: T;
   updatedAt?: T;
   createdAt?: T;

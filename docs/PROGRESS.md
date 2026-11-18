@@ -8,6 +8,7 @@
 | 3b | Front end: single property page sections before "Master plan" | Done | `phase-3b` |
 | 4 | Section overrides, resolver, demo seed, admin guide | Done | `phase-4` |
 | 5 | Full property page, forms, complete templates, admin list | Done | `phase-5` |
+| 6 | Admin redesign, hotspot dragging, gallery tags, paperwork PDFs | Done | `phase-6` |
 
 ## Phase 1 — Setup
 
@@ -140,6 +141,22 @@ Not checked by Claude in the browser: the new admin tab itself (no admin login f
 
 **Checked in the browser**: all sections on the three demo pages, the nav, the fact grid, picking a plot → enquiry message and "Hold A-03" follow it, phone validation, all three forms saved (201) and their thank-you messages (the TEST submissions were deleted), phone layout (no sideways scroll, bottom bar), `npm run build` pre-renders the 3 pages.
 Not checked by Claude in the browser: the admin Properties list (no admin login) — please look at it.
+
+## Phase 6 — Admin redesign, hotspots, gallery tags, paperwork PDFs
+
+**Built**
+- **Admin redesign** (design: `project-sources` A1–A4), same menu items, only regrouped:
+  - Light theme (paper background, navy text/buttons, gold accents), brand fonts, white rounded cards for the edit screen and lists, pill-style tabs. Colours live in `src/app/(payload)/goldeneye-admin.scss` (imported by the template's `custom.scss`).
+  - **Sidebar** `src/components/admin/Nav`: navy, logo, groups Overview · Properties · Leads · Content · Blog · Website · Settings, counts on "All properties" and "Form submissions", current page highlighted, user box with Log out. Keeps Payload's own mobile toggle.
+  - **Dashboard** `src/components/admin/Dashboard`: greeting, 5 stat cards (new leads today, all leads, properties published, reserved units, units available), leads by property (30 days), leads by form, newest leads table, inventory by property, drafts + recent changes, quick actions. All real data.
+  - **Login**: navy story panel + "Sign in" form (logo via `graphics.Logo`).
+  - Payload rule: under 1440 px wide the sidebar starts closed (drawer); wider screens show it open.
+  - The template's "Seed your database" welcome block is no longer shown on the dashboard (it would delete content). The config line is kept.
+- **Hotspot dragging** `src/components/admin/HotspotEditor`: in the Master plan section, a preview of the image with the hotspots; drag a dot and its X % / Y % fill in.
+- **Gallery Tags** (`gallery-tags`, Properties group): create / rename (en + bn) / delete / order the gallery filter buttons. Each gallery photo has a **Tag** field. The old fixed list is hidden but kept (no data lost); the website falls back to it for old photos.
+- **Paperwork**: the file field is now called "PDF / file for the View button" with a help text; the website shows an underlined **View** for every document with a file. The seed adds a small demo PDF to all demo documents and checklists.
+
+**Checked in the browser** (temporary login, approved, deleted after): login screen, sidebar, dashboard, Properties list, property edit screen, Gallery Tags list, dragging a hotspot (X/Y updated). Website: gallery buttons from tags, 6 View buttons + checklist, the PDF opens (application/pdf). `npm run build` passes.
 
 ## Not built yet (plan the next steps)
 - **Front end**: home page, property listing page (/projects), the Bangla front end and language switch.

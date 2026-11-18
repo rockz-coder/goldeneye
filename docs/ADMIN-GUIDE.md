@@ -72,6 +72,12 @@ Rules:
 - Untick **Show this section** in your own section to hide it on this property only.
 - A section the template hides cannot be shown by a property.
 
+## 5b. Master plan hotspots, gallery tags and document PDFs
+
+- **Hotspots**: open a template (or a property's own Master plan) → Master plan section. Under the image you see a preview with the dots. **Drag a dot** to move it — its X % and Y % fill in. Use **Add Hotspot** in the list below for a new one (it starts in the middle, dashed), then drag it. Save.
+- **Gallery tags**: Properties → **Gallery tags**. Create a tag (English + Bangla name), rename it, change its **Order**, or delete it. In a Gallery section, pick the tag for each photo. The website shows one filter button per tag used.
+- **Document PDFs (View buttons)**: in the Paperwork section, each document has "PDF / file for the View button". Upload the PDF there; the website shows **View** and opens it in the browser. The "Checklist PDF" field shows the gold checklist button.
+
 ## 6. Leads from the property page
 
 Visitors can send three forms on a property page:

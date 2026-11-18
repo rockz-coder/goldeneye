@@ -18,6 +18,8 @@ Next.js 16 + Payload CMS 3 + PostgreSQL (Neon). Real estate, Dhaka. Built from t
 ## Scope decisions (owner)
 - Front end built so far: Header + Footer (Phase 1) and the complete single property page `/projects/<slug>` (Phases 3b + 5), with the enquiry / hold / brochure forms (Form Builder → Form Submissions). Home, listing and Bangla front end not built yet.
 - Interactive property sections are client components: pass `baseType`, never the labels object (it contains functions).
+- Admin look: light theme in `src/app/(payload)/goldeneye-admin.scss`; custom sidebar `src/components/admin/Nav` (menu groups are defined there — add new collections to it); custom dashboard view `src/components/admin/Dashboard`.
+- Schema changes in dev: never drop and add a column/table in the same push (drizzle asks an interactive question and the dev server hangs). Add new fields; hide old ones (e.g. Gallery `category`).
 - Demo data: `npm run seed` (marked "Demo content"). Never touch the owner's own documents; prefix temporary test data with TEST and delete it.
 - Page sections: `resolveSections()` in `src/lib/resolveSections.ts`; plot grid logic in `src/lib/property/section.ts`.
 - Block `dbName` must include the parent table (e.g. ``dbName: ({ tableName }) => `${tableName}_blocks_progress` ``) because blocks are shared between collections.

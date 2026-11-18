@@ -8,6 +8,7 @@ import { Categories } from './collections/Categories'
 import { Media } from './collections/Media'
 import { Pages } from './collections/Pages'
 import { Posts } from './collections/Posts'
+import { GalleryTags } from './collections/GalleryTags'
 import { Projects } from './collections/Projects'
 import { PropertyCategories } from './collections/PropertyCategories'
 import { PropertyTypes } from './collections/PropertyTypes'
@@ -26,10 +27,29 @@ export default buildConfig({
     components: {
       // The `BeforeLogin` component renders a message that you see while logging into your admin panel.
       // Feel free to delete this at any time. Simply remove the line below.
-      beforeLogin: ['@/components/BeforeLogin'],
+      // Goldeneye: "Sign in" heading (design A1) instead of the template's welcome text
+      beforeLogin: ['@/components/admin/Brand#LoginHeading'],
       // The `BeforeDashboard` component renders the 'welcome' block that you see after logging into your admin panel.
       // Feel free to delete this at any time. Simply remove the line below.
+      // Goldeneye: not shown any more — our own dashboard replaces the default one (views.dashboard below).
       beforeDashboard: ['@/components/BeforeDashboard'],
+      // Goldeneye: admin redesign (project-sources A1–A4)
+      Nav: '@/components/admin/Nav#GoldeneyeNav',
+      graphics: {
+        Logo: '@/components/admin/Brand#AdminLogo',
+        Icon: '@/components/admin/Brand#AdminIcon',
+      },
+      providers: ['@/components/admin/AdminFonts#AdminFonts'],
+      views: {
+        dashboard: {
+          Component: '@/components/admin/Dashboard#GoldeneyeDashboard',
+        },
+      },
+    },
+    // Goldeneye: the admin design is a light theme
+    theme: 'light',
+    meta: {
+      titleSuffix: '· Goldeneye admin',
     },
     importMap: {
       baseDir: path.resolve(dirname),
@@ -75,6 +95,7 @@ export default buildConfig({
     Projects,
     PropertyTypes,
     PropertyCategories,
+    GalleryTags,
   ],
   // Goldeneye: two content languages. English is the default; empty Bangla fields fall back to English.
   localization: {

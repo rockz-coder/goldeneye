@@ -39,6 +39,19 @@ export type ImageKey = keyof typeof demoImages
 
 type Img = { __img: ImageKey }
 export const img = (key: ImageKey): Img => ({ __img: key })
+/** A reference to a demo gallery tag, replaced by its id when seeding. */
+export const tagRef = (key: string) => ({ __tag: key })
+/** The demo PDF (used for paperwork View buttons and checklists). */
+export const demoPdf = { __pdf: true }
+
+export const demoGalleryTags = [
+  { key: 'aerial', title: l('Aerial', 'আকাশ থেকে'), sortOrder: 10 },
+  { key: 'exterior', title: l('Exterior', 'বাইরের দৃশ্য'), sortOrder: 20 },
+  { key: 'interior', title: l('Interior', 'ভেতরের দৃশ্য'), sortOrder: 30 },
+  { key: 'construction', title: l('Construction', 'নির্মাণ'), sortOrder: 40 },
+  { key: 'handover', title: l('Handover', 'হস্তান্তর'), sortOrder: 50 },
+] as const
+
 /** A reference to a demo category, replaced by its id when seeding. */
 export const catRef = (key: string) => ({ __cat: key })
 
@@ -138,29 +151,38 @@ const paperworkItems = (kind: 'land' | 'flat' | 'hotel') => [
         : l('RAJUK building approval', 'রাজউক ভবন নকশা অনুমোদন'),
     description: l('Ref [____]', 'রেফ [____]'),
     status: 'verified',
+    file: demoPdf,
   },
-  { title: l('CS · SA · RS · BS khatian', 'সিএস · এসএ · আরএস · বিএস খতিয়ান'), status: 'verified' },
+  {
+    title: l('CS · SA · RS · BS khatian', 'সিএস · এসএ · আরএস · বিএস খতিয়ান'),
+    status: 'verified',
+    file: demoPdf,
+  },
   {
     title: l('25-year title chain', '২৫ বছরের মালিকানা ধারাবাহিকতা'),
     description: l('Verified by [Law firm]', '[আইন প্রতিষ্ঠান] কর্তৃক যাচাইকৃত'),
     status: 'verified',
+    file: demoPdf,
   },
-  { title: l('Mutation & DCR', 'নামজারি ও ডিসিআর'), status: 'verified' },
+  { title: l('Mutation & DCR', 'নামজারি ও ডিসিআর'), status: 'verified', file: demoPdf },
   kind === 'land'
     ? {
         title: l('Soil test report', 'মাটি পরীক্ষার রিপোর্ট'),
         description: l('All 6 blocks', '৬টি ব্লকেরই'),
         status: 'verified',
+        file: demoPdf,
       }
     : {
         title: l('Structural design (BNBC)', 'কাঠামোগত নকশা (বিএনবিসি)'),
         description: l('Signed by the structural engineer', 'কাঠামো প্রকৌশলীর স্বাক্ষরসহ'),
         status: 'verified',
+        file: demoPdf,
       },
   {
     title: l('Non-encumbrance certificate', 'দায়মুক্তি সনদ'),
     description: l('No liens or loans', 'কোনো দায় বা ঋণ নেই'),
     status: 'verified',
+    file: demoPdf,
   },
 ]
 
@@ -319,37 +341,37 @@ export const landSections = [
       {
         image: img('aerial'),
         caption: l('Aerial view of plots and roads', 'প্লট ও রাস্তার আকাশ থেকে দৃশ্য'),
-        category: 'aerial',
+        tag: tagRef('aerial'),
         size: 'large',
       },
       {
         image: img('masterplan'),
         caption: l('Master plan rendering', 'মাস্টার প্ল্যানের রেন্ডারিং'),
-        category: 'aerial',
+        tag: tagRef('aerial'),
         size: 'normal',
       },
       {
         image: img('towers'),
         caption: l('Lake park concept', 'লেক পার্কের ধারণাচিত্র'),
-        category: 'exterior',
+        tag: tagRef('exterior'),
         size: 'normal',
       },
       {
         image: img('villa'),
         caption: l('Sample villa built on a 10 katha plot', '১০ কাঠা প্লটে নির্মিত নমুনা ভিলা'),
-        category: 'exterior',
+        tag: tagRef('exterior'),
         size: 'normal',
       },
       {
         image: img('interior'),
         caption: l('Sample villa interior', 'নমুনা ভিলার ভেতর'),
-        category: 'interior',
+        tag: tagRef('interior'),
         size: 'wide',
       },
       {
         image: img('aerial'),
         caption: l('Demarcated plots ready for handover', 'হস্তান্তরের জন্য প্রস্তুত সীমানা চিহ্নিত প্লট'),
-        category: 'handover',
+        tag: tagRef('handover'),
         size: 'normal',
       },
     ],
@@ -449,6 +471,7 @@ export const landSections = [
     enabled: true,
     heading: l('The paperwork, out in the open.', 'সব কাগজপত্র, খোলামেলা।'),
     eyebrow: l('Specifications & legal', 'স্পেসিফিকেশন ও আইনি'),
+    checklist: demoPdf,
     checklistLabel: l('Buyer’s checklist (PDF)', 'ক্রেতার চেকলিস্ট (পিডিএফ)'),
     items: paperworkItems('land'),
   },
@@ -645,25 +668,25 @@ export const flatSections = [
       {
         image: img('towers'),
         caption: l('Towers beside the lake', 'লেকের পাশে টাওয়ার'),
-        category: 'exterior',
+        tag: tagRef('exterior'),
         size: 'large',
       },
       {
         image: img('interior'),
         caption: l('Living room (sample)', 'লিভিং রুম (নমুনা)'),
-        category: 'interior',
+        tag: tagRef('interior'),
         size: 'normal',
       },
       {
         image: img('tower'),
         caption: l('Evening view', 'সন্ধ্যার দৃশ্য'),
-        category: 'exterior',
+        tag: tagRef('exterior'),
         size: 'normal',
       },
       {
         image: img('aerial'),
         caption: l('Site from above', 'উপর থেকে সাইট'),
-        category: 'aerial',
+        tag: tagRef('aerial'),
         size: 'wide',
       },
     ],
@@ -742,6 +765,7 @@ export const flatSections = [
     enabled: true,
     heading: l('The paperwork, out in the open.', 'সব কাগজপত্র, খোলামেলা।'),
     eyebrow: l('Specifications & legal', 'স্পেসিফিকেশন ও আইনি'),
+    checklist: demoPdf,
     checklistLabel: l('Buyer’s checklist (PDF)', 'ক্রেতার চেকলিস্ট (পিডিএফ)'),
     items: paperworkItems('flat'),
   },
@@ -926,25 +950,25 @@ export const hotelSections = [
       {
         image: img('tower'),
         caption: l('Hotel tower at sunset', 'সূর্যাস্তে হোটেল টাওয়ার'),
-        category: 'exterior',
+        tag: tagRef('exterior'),
         size: 'large',
       },
       {
         image: img('interior'),
         caption: l('Suite interior (sample)', 'স্যুটের ভেতর (নমুনা)'),
-        category: 'interior',
+        tag: tagRef('interior'),
         size: 'normal',
       },
       {
         image: img('villa'),
         caption: l('Pool deck at night', 'রাতের পুল ডেক'),
-        category: 'exterior',
+        tag: tagRef('exterior'),
         size: 'normal',
       },
       {
         image: img('aerial'),
         caption: l('Site from above', 'উপর থেকে সাইট'),
-        category: 'aerial',
+        tag: tagRef('aerial'),
         size: 'wide',
       },
     ],
@@ -1017,6 +1041,7 @@ export const hotelSections = [
     enabled: true,
     heading: l('The paperwork, out in the open.', 'সব কাগজপত্র, খোলামেলা।'),
     eyebrow: l('Specifications & legal', 'স্পেসিফিকেশন ও আইনি'),
+    checklist: demoPdf,
     checklistLabel: l('Investor checklist (PDF)', 'বিনিয়োগকারীর চেকলিস্ট (পিডিএফ)'),
     items: paperworkItems('hotel'),
   },
@@ -1174,43 +1199,43 @@ export const greenValleyGallery = {
     {
       image: img('aerial'),
       caption: l('Green Valley from above', 'উপর থেকে গ্রিন ভ্যালি'),
-      category: 'aerial',
+      tag: tagRef('aerial'),
       size: 'large',
     },
     {
       image: img('masterplan'),
       caption: l('Master plan rendering', 'মাস্টার প্ল্যানের রেন্ডারিং'),
-      category: 'aerial',
+      tag: tagRef('aerial'),
       size: 'normal',
     },
     {
       image: img('aerial'),
       caption: l('Road paving, Oct 2026', 'রাস্তা পাকা, অক্টোবর ২০২৬'),
-      category: 'construction',
+      tag: tagRef('construction'),
       size: 'normal',
     },
     {
       image: img('towers'),
       caption: l('Lake park concept', 'লেক পার্কের ধারণাচিত্র'),
-      category: 'exterior',
+      tag: tagRef('exterior'),
       size: 'normal',
     },
     {
       image: img('villa'),
       caption: l('Sample villa on a 10 katha plot', '১০ কাঠা প্লটে নমুনা ভিলা'),
-      category: 'exterior',
+      tag: tagRef('exterior'),
       size: 'normal',
     },
     {
       image: img('interior'),
       caption: l('Sample villa interior', 'নমুনা ভিলার ভেতর'),
-      category: 'interior',
+      tag: tagRef('interior'),
       size: 'wide',
     },
     {
       image: img('aerial'),
       caption: l('Demarcated plots ready for handover', 'হস্তান্তরের জন্য প্রস্তুত প্লট'),
-      category: 'handover',
+      tag: tagRef('handover'),
       size: 'normal',
     },
   ],

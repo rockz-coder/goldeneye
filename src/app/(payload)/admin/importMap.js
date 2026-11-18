@@ -23,6 +23,7 @@ import { ProjectTitleCell as ProjectTitleCell_0ab8f253dc84dbdc0d6859e015d4ed90 }
 import { PropertyTypeButtons as PropertyTypeButtons_f1571e3bd5c8477cad392129e1f0f481 } from '@/components/admin/PropertyTypeButtons'
 import { PropertySectionBuilder as PropertySectionBuilder_b1c2fbe6f71e9d6251a6bcc26a1da169 } from '@/components/admin/PropertySectionBuilder'
 import { ResolvedSections as ResolvedSections_5b2f125c8da0d27dcb2756ecaf5200c1 } from '@/components/admin/ResolvedSections'
+import { HotspotEditor as HotspotEditor_339b1ef70b756eeaf84adf1b38ceaad5 } from '@/components/admin/HotspotEditor'
 import { SectionRowLabel as SectionRowLabel_76f6ffac4c9b5e6b3dc508ff293e95b2 } from '@/components/admin/SectionRowLabel'
 import { ProjectActionsCell as ProjectActionsCell_0ab8f253dc84dbdc0d6859e015d4ed90 } from '@/components/admin/ProjectListCells'
 import { ButtonGroupField as ButtonGroupField_4a3e89460e7fb8f238835ed4487cfea4 } from '@/components/admin/ButtonGroupField'
@@ -31,8 +32,13 @@ import { ReindexButton as ReindexButton_aead06e4cbf6b2620c5c51c9ab283634 } from 
 import { FolderTypeField as FolderTypeField_2b8867833a34864a02ddf429b0728a40 } from '@payloadcms/next/client'
 import { RowLabel as RowLabel_ec255a65fa6fa8d1faeb09cf35284224 } from '@/Header/RowLabel'
 import { RowLabel as RowLabel_1f6ff6ff633e3695d348f4f3c58f1466 } from '@/Footer/RowLabel'
+import { GoldeneyeNav as GoldeneyeNav_a9d4b87e0306b3ddfe97926a52a69591 } from '@/components/admin/Nav'
+import { AdminIcon as AdminIcon_066c562e10ad4e70ff0de1a39f9b91f6 } from '@/components/admin/Brand'
+import { AdminLogo as AdminLogo_066c562e10ad4e70ff0de1a39f9b91f6 } from '@/components/admin/Brand'
 import { default as default_1a7510af427896d367a49dbf838d2de6 } from '@/components/BeforeDashboard'
-import { default as default_8a7ab0eb7ab5c511aba12e68480bfe5e } from '@/components/BeforeLogin'
+import { LoginHeading as LoginHeading_066c562e10ad4e70ff0de1a39f9b91f6 } from '@/components/admin/Brand'
+import { AdminFonts as AdminFonts_4cb30b7174cd76ed71439990c466bbfc } from '@/components/admin/AdminFonts'
+import { GoldeneyeDashboard as GoldeneyeDashboard_0e7b23c75ea046975e1784ba01f82886 } from '@/components/admin/Dashboard'
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
 
 /** @type import('payload').ImportMap */
@@ -62,6 +68,7 @@ export const importMap = {
   "@/components/admin/PropertyTypeButtons#PropertyTypeButtons": PropertyTypeButtons_f1571e3bd5c8477cad392129e1f0f481,
   "@/components/admin/PropertySectionBuilder#PropertySectionBuilder": PropertySectionBuilder_b1c2fbe6f71e9d6251a6bcc26a1da169,
   "@/components/admin/ResolvedSections#ResolvedSections": ResolvedSections_5b2f125c8da0d27dcb2756ecaf5200c1,
+  "@/components/admin/HotspotEditor#HotspotEditor": HotspotEditor_339b1ef70b756eeaf84adf1b38ceaad5,
   "@/components/admin/SectionRowLabel#SectionRowLabel": SectionRowLabel_76f6ffac4c9b5e6b3dc508ff293e95b2,
   "@/components/admin/ProjectListCells#ProjectActionsCell": ProjectActionsCell_0ab8f253dc84dbdc0d6859e015d4ed90,
   "@/components/admin/ButtonGroupField#ButtonGroupField": ButtonGroupField_4a3e89460e7fb8f238835ed4487cfea4,
@@ -70,7 +77,12 @@ export const importMap = {
   "@payloadcms/next/client#FolderTypeField": FolderTypeField_2b8867833a34864a02ddf429b0728a40,
   "@/Header/RowLabel#RowLabel": RowLabel_ec255a65fa6fa8d1faeb09cf35284224,
   "@/Footer/RowLabel#RowLabel": RowLabel_1f6ff6ff633e3695d348f4f3c58f1466,
+  "@/components/admin/Nav#GoldeneyeNav": GoldeneyeNav_a9d4b87e0306b3ddfe97926a52a69591,
+  "@/components/admin/Brand#AdminIcon": AdminIcon_066c562e10ad4e70ff0de1a39f9b91f6,
+  "@/components/admin/Brand#AdminLogo": AdminLogo_066c562e10ad4e70ff0de1a39f9b91f6,
   "@/components/BeforeDashboard#default": default_1a7510af427896d367a49dbf838d2de6,
-  "@/components/BeforeLogin#default": default_8a7ab0eb7ab5c511aba12e68480bfe5e,
+  "@/components/admin/Brand#LoginHeading": LoginHeading_066c562e10ad4e70ff0de1a39f9b91f6,
+  "@/components/admin/AdminFonts#AdminFonts": AdminFonts_4cb30b7174cd76ed71439990c466bbfc,
+  "@/components/admin/Dashboard#GoldeneyeDashboard": GoldeneyeDashboard_0e7b23c75ea046975e1784ba01f82886,
   "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1
 }

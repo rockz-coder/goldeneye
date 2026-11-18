@@ -295,7 +295,7 @@ export const PaperworkSection: React.FC<{ block: PaperworkBlock; t: PropertyStri
               {file && (
                 <a
                   aria-label={`${t.view} ${item.title}`}
-                  className="text-[13.5px] font-semibold text-ge-gold-soft"
+                  className="text-[13.5px] font-semibold text-ge-gold-soft underline underline-offset-4 hover:text-white"
                   href={mediaURL(file)}
                   rel="noopener noreferrer"
                   target="_blank"

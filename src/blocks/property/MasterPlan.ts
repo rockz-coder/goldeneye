@@ -23,6 +23,16 @@ export const MasterPlanBlock: Block = {
       admin: { placeholder: 'Green Valley master plan with six blocks around a central lake' },
     },
     {
+      // Image preview: drag the dots to set each hotspot's X / Y
+      name: 'hotspotEditor',
+      type: 'ui',
+      admin: {
+        components: {
+          Field: '@/components/admin/HotspotEditor#HotspotEditor',
+        },
+      },
+    },
+    {
       name: 'hotspots',
       type: 'array',
       label: 'Hotspots (points on the image)',

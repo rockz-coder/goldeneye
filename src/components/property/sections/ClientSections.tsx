@@ -416,7 +416,19 @@ export const GallerySection: React.FC<{ block: GalleryBlock; baseType: BaseType 
   const photos = useMemo(
     () =>
       (block.images || [])
-        .map((p) => ({ ...p, media: asMedia(p.image) }))
+        .map((p) => {
+          // Tag from Properties → Gallery Tags; older photos fall back to the old fixed list
+          const tag = p.tag && typeof p.tag === 'object' ? p.tag : null
+          const key = tag ? `tag-${tag.id}` : p.category ? `old-${p.category}` : ''
+          const label = tag ? tag.title : p.category ? CATEGORY_LABEL[p.category] || p.category : ''
+          return {
+            ...p,
+            media: asMedia(p.image),
+            tagKey: key,
+            tagLabel: label,
+            tagOrder: tag?.sortOrder ?? 999,
+          }
+        })
         .filter((p): p is typeof p & { media: MediaType } => Boolean(p.media)),
     [block.images],
   )
@@ -425,8 +437,16 @@ export const GallerySection: React.FC<{ block: GalleryBlock; baseType: BaseType 
   const close = useCallback(() => setOpen(-1), [setOpen])
   useModal(open >= 0, close)
 
-  const categories = [...new Set(photos.map((p) => p.category || 'other'))]
-  const visible = photos.filter((p) => !filter || (p.category || 'other') === filter)
+  // Filter buttons: one per tag used in this gallery, in the tag order
+  const categories = [
+    ...new Map(
+      [...photos]
+        .filter((p) => p.tagKey)
+        .sort((a, b) => a.tagOrder - b.tagOrder)
+        .map((p) => [p.tagKey, p.tagLabel] as const),
+    ).entries(),
+  ]
+  const visible = photos.filter((p) => !filter || p.tagKey === filter)
   const poster = asMedia(block.videoPoster) || photos[0]?.media || null
   const hasVideo = Boolean(block.videoUrl || block.tourUrl)
 
@@ -451,7 +471,7 @@ export const GallerySection: React.FC<{ block: GalleryBlock; baseType: BaseType 
         </h2>
         {categories.length > 1 && (
           <div aria-label="Category" className="flex flex-wrap gap-1.5" role="group">
-            {[null, ...categories].map((c) => (
+            {[[null, t.all] as const, ...categories].map(([c, label]) => (
               <button
                 aria-pressed={filter === c}
                 className={cn(
@@ -464,7 +484,7 @@ export const GallerySection: React.FC<{ block: GalleryBlock; baseType: BaseType 
                 onClick={() => setFilter(c)}
                 type="button"
               >
-                {c ? CATEGORY_LABEL[c] || c : t.all}
+                {label}
               </button>
             ))}
           </div>
@@ -490,9 +510,9 @@ export const GallerySection: React.FC<{ block: GalleryBlock; baseType: BaseType 
                 resource={p.media}
                 size="(max-width: 860px) 50vw, 400px"
               />
-              {p.category && (
+              {p.tagLabel && (
                 <span className="absolute bottom-2.5 left-2.5 rounded-full bg-[rgba(13,19,48,.7)] px-2.5 py-1 text-xs font-semibold text-white">
-                  {CATEGORY_LABEL[p.category] || p.category}
+                  {p.tagLabel}
                 </span>
               )}
             </button>
