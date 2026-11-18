@@ -7,6 +7,9 @@ import { CallToAction } from '../../blocks/CallToAction/config'
 import { Content } from '../../blocks/Content/config'
 import { FormBlock } from '../../blocks/Form/config'
 import { MediaBlock } from '../../blocks/MediaBlock/config'
+// Goldeneye: reusable full-width page blocks (About, Contact, …) + demo flag
+import { goldeneyePageBlocks } from '../../blocks/page'
+import { demoField } from '../../fields/demoField'
 import { hero } from '@/heros/config'
 import { slugField } from 'payload'
 import { populatePublishedAt } from '../../hooks/populatePublishedAt'
@@ -72,7 +75,8 @@ export const Pages: CollectionConfig<'pages'> = {
             {
               name: 'layout',
               type: 'blocks',
-              blocks: [CallToAction, Content, MediaBlock, Archive, FormBlock],
+              // Goldeneye: our page blocks are added after the template's own blocks
+              blocks: [CallToAction, Content, MediaBlock, Archive, FormBlock, ...goldeneyePageBlocks],
               required: true,
               admin: {
                 initCollapsed: true,
@@ -118,6 +122,7 @@ export const Pages: CollectionConfig<'pages'> = {
       },
     },
     slugField(),
+    demoField, // Goldeneye: marks pages made by `npm run seed`
   ],
   hooks: {
     afterChange: [revalidatePage],

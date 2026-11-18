@@ -14,7 +14,8 @@ import { Page, Post } from '@/payload-types'
 import { getServerSideURL } from '@/utilities/getURL'
 
 const generateTitle: GenerateTitle<Post | Page> = ({ doc }) => {
-  return doc?.title ? `${doc.title} | Payload Website Template` : 'Payload Website Template'
+  // Goldeneye: site name instead of the template's name
+  return doc?.title ? `${doc.title} | Goldeneye Developers Limited` : 'Goldeneye Developers Limited'
 }
 
 const generateURL: GenerateURL<Post | Page> = ({ doc }) => {

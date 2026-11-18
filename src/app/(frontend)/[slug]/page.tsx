@@ -65,9 +65,14 @@ export default async function Page({ params: paramsPromise }: Args) {
   }
 
   const { hero, layout } = page
+  // Goldeneye: a page made only of our blocks gets the site look (cream background, no extra padding)
+  const goldeneyeOnly =
+    hero?.type === 'none' &&
+    layout.length > 0 &&
+    layout.every((b) => typeof b.blockType === 'string' && b.blockType.startsWith('ge'))
 
   return (
-    <article className="pt-16 pb-24">
+    <article className={goldeneyeOnly ? 'bg-ge-paper font-body text-ge-ink' : 'pt-16 pb-24'}>
       <PageClient />
       {/* Allows redirects for valid pages too */}
       <PayloadRedirects disableNotFound url={url} />

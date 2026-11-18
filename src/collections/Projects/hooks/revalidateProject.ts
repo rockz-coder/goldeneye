@@ -15,6 +15,8 @@ export const revalidateProject: CollectionAfterChangeHook<Project> = ({
   // The All properties page lists every published property
   if (doc._status === 'published' || previousDoc?._status === 'published') {
     revalidatePath('/projects')
+    // Pages can show properties (Portfolio block, contact form property list)
+    revalidatePath('/[slug]', 'page')
   }
   if (doc._status === 'published' && doc.slug) {
     payload.logger.info(`Revalidating property at /projects/${doc.slug}`)

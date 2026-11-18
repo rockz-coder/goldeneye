@@ -16,7 +16,7 @@ Next.js 16 + Payload CMS 3 + PostgreSQL (Neon). Real estate, Dhaka. Built from t
 - Env var names come from the template: `DATABASE_URL`, `PAYLOAD_SECRET`, `NEXT_PUBLIC_SERVER_URL`, `CRON_SECRET`, `PREVIEW_SECRET`.
 
 ## Scope decisions (owner)
-- Front end built so far: Header + Footer (Phase 1), the complete single property page `/projects/<slug>` (Phases 3b + 5) with the enquiry / hold / brochure forms (Form Builder → Form Submissions), and the All properties page `/projects` (Phase 7, texts in global `properties-page`, data in `src/lib/property/listingData.ts`). Home and Bangla front end not built yet.
+- Front end built so far: Header + Footer (Phase 1), the complete single property page `/projects/<slug>` (Phases 3b + 5) with the enquiry / hold / brochure forms (Form Builder → Form Submissions), and the All properties page `/projects` (Phase 7, texts in global `properties-page`, data in `src/lib/property/listingData.ts`). Phase 8: reusable page blocks (slugs `ge…`, config `src/blocks/page`, front `src/components/pageBlocks`, rendered full width by `RenderBlocks`) and demo pages /about + /contact. Home and Bangla front end not built yet.
 - Interactive property sections are client components: pass `baseType`, never the labels object (it contains functions).
 - Admin look: light theme in `src/app/(payload)/goldeneye-admin.scss`; custom sidebar `src/components/admin/Nav` (menu groups are defined there — add new collections to it); custom dashboard view `src/components/admin/Dashboard`.
 - Schema changes in dev: never drop and add a column/table in the same push (drizzle asks an interactive question and the dev server hangs). Add new fields; hide old ones (e.g. Gallery `category`).

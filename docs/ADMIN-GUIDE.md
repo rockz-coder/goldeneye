@@ -103,8 +103,20 @@ Texts of the page: **Website → Properties page** (heading, trust numbers, bott
 
 Links with a filter: `/projects?type=land`, `/projects?type=flat`, `/projects?type=hotel`, `/projects?q=Purbachal` (useful for the bottom links or menus).
 
+## 7c. Pages made of blocks (About, Contact, …)
+
+**Pages → About us** (or Contact, or **Create New**):
+1. **Hero tab**: set **Type** to **None** (the Page hero block replaces it).
+2. **Content tab** → **Add Block** → pick a block (Page hero, Timeline, Team, Contact form + offices, …). Drag blocks to change the order.
+3. Writing tips: in headings a new line is a new line and `*word*` is gold; in texts `**word**` is bold and an empty line starts a new paragraph.
+4. **SEO tab**: title + description for Google. **Publish**.
+
+The **Contact form + offices** block uses a form from **Forms** (the seed makes "Contact message"). Messages arrive in **Form Submissions**. For a real map: Google Maps → Share → Embed a map → copy only the link inside `src="…"` into the office's map field.
+
 ## 8. Demo content
 
 `npm run seed` adds demo data: Land / Flat / Hotel templates (all sections filled), 7 categories, three properties — "Goldeneye Green Valley" (Land, with its own Gallery), "Goldeneye Riviera" (Flat) and "Goldeneye Bay Suites" (Hotel) — plus 6 images whose alt text starts with "Demo ·". It also creates the three forms above (not demo; keep them).
 
-To remove it: in each list (Properties, Property Types, Property Categories) click **Filters → Demo content → is true**, select all, **Delete**. Delete the properties first, then the templates and categories. In **Media**, delete the images whose alt text starts with "Demo ·".
+It also makes the demo pages **/about** and **/contact** and the form "Contact message" (not demo).
+
+To remove it: in each list (Properties, Property Types, Property Categories, Pages) click **Filters → Demo content → is true**, select all, **Delete**. Delete the properties first, then the templates and categories. In **Media**, delete the images whose alt text starts with "Demo ·".

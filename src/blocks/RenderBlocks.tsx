@@ -7,6 +7,8 @@ import { CallToActionBlock } from '@/blocks/CallToAction/Component'
 import { ContentBlock } from '@/blocks/Content/Component'
 import { FormBlock } from '@/blocks/Form/Component'
 import { MediaBlock } from '@/blocks/MediaBlock/Component'
+// Goldeneye: full-width page blocks (About, Contact, …)
+import { RenderGoldeneyeBlock, isGoldeneyeBlock } from '@/components/pageBlocks'
 
 const blockComponents = {
   archive: ArchiveBlock,
@@ -29,8 +31,13 @@ export const RenderBlocks: React.FC<{
         {blocks.map((block, index) => {
           const { blockType } = block
 
+          // Goldeneye: our blocks are full width and bring their own spacing
+          if (isGoldeneyeBlock(block)) {
+            return <RenderGoldeneyeBlock block={block} key={block.id || index} />
+          }
+
           if (blockType && blockType in blockComponents) {
-            const Block = blockComponents[blockType]
+            const Block = blockComponents[blockType as keyof typeof blockComponents] // Goldeneye: cast (ge blocks are handled above)
 
             if (Block) {
               return (

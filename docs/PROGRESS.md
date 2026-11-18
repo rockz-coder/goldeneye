@@ -175,8 +175,21 @@ Not checked by Claude in the browser: the admin Properties list (no admin login)
   - Prices, availability and bedrooms are read live from the plot grid + categories, so a category price change shows without re-saving properties. The page refreshes when a property, category, template or the page texts are saved.
 - Removed on purpose (owner): sort, map view, save search, wishlist, compare, quick view, image slider, RAJUK-only switch, facing / project / area / amenities filters.
 
+## Phase 8 — About and Contact pages (reusable page blocks)
+
+**Built**
+- **15 reusable page blocks** for **Pages → Content → Add Block** (after the template's own blocks). Each works on any page. Settings: `src/blocks/page/index.ts`; website: `src/components/pageBlocks`.
+  - **Page hero**: breadcrumb, big heading, text; with a big image + small image (About look) or without images (Contact look).
+  - **Contact cards**: coloured cards (Call / WhatsApp / Email / Visit) + an optional bottom bar on phones.
+  - **Contact form + offices**: any Form Builder form, with office tabs, map (Google Maps embed link or a drawn map), hours, phone, Get directions. Short selects show as buttons; "Morning (10am – 1pm)" gives a second line; a text field named `property` becomes a list of your Properties. After sending: "Reference GE-00012".
+  - **Department contacts** (navy), **Timeline** (navy, click a year), **Statement cards** (Vision / Mission), **List with heading** (open / close — values or FAQ, numbered or not), **Numbers** (white or navy band), **Team** (leader quote + members, bio on hover, initials when no photo), **Steps** (line or cards), **Dark panel with list** (+ image), **Image with text** (+ small numbers, button), **Portfolio** (pick Properties or type older projects; All / Completed / Ongoing / Upcoming filter), **Awards, partners & press**, **Call-to-action band** (gold, navy or plain, any buttons).
+  - Headings: a new line = new line; `*word*` = gold word. Texts: `**word**` = bold; an empty line = new paragraph.
+- A page made only of these blocks with Hero type **None** gets the site look (cream background, full-width sections).
+- **Pages** now have the **Demo content** mark (sidebar), like the other collections.
+- **Seed**: the form **Contact message** (name, phone, email, project, interest, best time, message — not demo) and two demo pages **/about** and **/contact** (English + Bangla) filled from the designs. If you already have your own page at /about or /contact, the seed leaves it alone.
+
 ## Not built yet (plan the next steps)
-- **Front end**: home page, the Bangla front end and language switch.
+- **Front end**: home page, the Bangla front end and language switch, other pages (Services, NRB desk, Careers …) — they can be built from the page blocks.
 - **Forms and leads**: newsletter, site-visit booking, email notifications for the property forms (needs an email service).
 - **Email** (no email adapter yet), **analytics**, **maps**, **payments**.
 - **Wishlist, share, compare** buttons and the listing map view from the design (removed for now by the owner).

@@ -28,6 +28,7 @@ import {
   greenValleyGallery,
   rivieraDetails,
 } from './seed-data'
+import { CONTACT_FORM_TITLE, aboutPage, contactForm, contactPage } from './seed-pages'
 
 type Locale = 'en' | 'bn'
 type Doc = Record<string, unknown> & { id: number }
@@ -316,8 +317,8 @@ const run = async () => {
   const log = (msg: string) => console.log(`  ${msg}`)
   console.log('Goldeneye demo seed')
 
-  // 0. Forms for the property page (created once, never overwritten)
-  for (const form of leadForms) {
+  // 0. Forms for the property page + contact page (created once, never overwritten)
+  for (const form of [...leadForms, contactForm]) {
     const found = await payload.find({
       collection: 'forms',
       where: { title: { equals: form.title } },
@@ -337,7 +338,7 @@ const run = async () => {
       context,
     })
   }
-  log(`forms: ${leadForms.map((f) => f.title).join(', ')}`)
+  log(`forms: ${[...leadForms, contactForm].map((f) => f.title).join(', ')}`)
 
   // 1. Images (design photos from .seed-images/ if present, else template images)
   const images = {} as Record<ImageKey, number>
@@ -568,12 +569,13 @@ const run = async () => {
         trust: (saved.trust || []).map((row, i) => ({
           id: row.id,
           value: row.value,
-          text: [
-            'রাজউক অনুমোদিত প্রকল্প, প্রতিটি লিস্টিংয়ে অনুমোদন নম্বর',
-            'প্রকল্প চুক্তির তারিখে বা তার আগে হস্তান্তর',
-            'কোনো গোপন খরচ নেই — প্রাইস শিটে সব খরচ লেখা',
-            'ফিটিংসে ওয়ারেন্টি, কাঠামোতে ১০ বছর',
-          ][i] || row.text,
+          text:
+            [
+              'রাজউক অনুমোদিত প্রকল্প, প্রতিটি লিস্টিংয়ে অনুমোদন নম্বর',
+              'প্রকল্প চুক্তির তারিখে বা তার আগে হস্তান্তর',
+              'কোনো গোপন খরচ নেই — প্রাইস শিটে সব খরচ লেখা',
+              'ফিটিংসে ওয়ারেন্টি, কাঠামোতে ১০ বছর',
+            ][i] || row.text,
         })),
         seoHeading: 'ঢাকায় অ্যাপার্টমেন্ট ও জমি বিক্রয়',
         seoLinks: (saved.seoLinks || []).map((row, i) => ({
@@ -595,6 +597,40 @@ const run = async () => {
     log('properties page texts: filled (English + Bangla)')
   } else {
     log('properties page texts: already saved by someone — not changed')
+  }
+
+  // 4c. About + Contact pages (Pages collection, made of the reusable page blocks)
+  const contactFormDoc = await payload.find({
+    collection: 'forms',
+    where: { title: { equals: CONTACT_FORM_TITLE } },
+    limit: 1,
+    depth: 0,
+  })
+  const pageTrees = [
+    aboutPage({ greenValley: greenValley.id, riviera: riviera.id, bay: bay.id }),
+    contactPage((contactFormDoc.docs[0]?.id as number) ?? null),
+  ]
+  for (const { slug, ...tree } of pageTrees) {
+    const own = await payload.find({
+      collection: 'pages',
+      where: { and: [{ slug: { equals: slug } }, { demo: { not_equals: true } }] },
+      limit: 1,
+      depth: 0,
+      draft: true,
+    })
+    if (own.docs[0]) {
+      log(`page /${slug}: you already have your own page with this address — not changed`)
+      continue
+    }
+    const page = await upsert(
+      payload,
+      'pages',
+      { slug: { equals: slug } },
+      { ...tree, slug } as never,
+      { images, cats: {}, tags: {}, pdf: null },
+      { _status: 'published', publishedAt: new Date().toISOString() },
+    )
+    log(`page: /${slug} (id ${page.id})`)
   }
 
   // 5. Remove demo images from older seed runs that are no longer used

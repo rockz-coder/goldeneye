@@ -1,0 +1,924 @@
+import Link from 'next/link'
+import React from 'react'
+
+import { Media } from '@/components/Media'
+import type {
+  GeAccordionBlock,
+  GeCardsBlock,
+  GeContactCardsBlock,
+  GeCtaBandBlock,
+  GeDesksBlock,
+  GeFeaturePanelBlock,
+  GeHeroBlock,
+  GeImageTextBlock,
+  GeRecognitionBlock,
+  GeStatsBlock,
+  GeStepsBlock,
+  GeTeamBlock,
+} from '@/payload-types'
+import { cn } from '@/utilities/ui'
+
+import { BG, Eyebrow, HeadingText, Paragraphs, asMedia, h2Big, isExternal } from './text'
+
+/* Goldeneye: full-width page blocks (server components). Design: About + Contact. */
+
+const ext = (url?: string | null) =>
+  isExternal(url) ? { target: '_blank', rel: 'noopener noreferrer' } : {}
+
+const Arrow = () => (
+  <svg
+    aria-hidden="true"
+    className="ge-arr"
+    fill="none"
+    height="16"
+    stroke="currentColor"
+    strokeWidth="2.2"
+    viewBox="0 0 24 24"
+    width="16"
+  >
+    <path d="M5 12h14m-6-6 6 6-6 6" />
+  </svg>
+)
+
+/* ------------------------------ Page hero ------------------------------ */
+
+export const HeroBlock: React.FC<GeHeroBlock> = ({
+  breadcrumb,
+  heading,
+  text,
+  image,
+  sideImage,
+}) => {
+  const main = asMedia(image)
+  const side = asMedia(sideImage)
+  const crumb = breadcrumb ? (
+    <nav aria-label="Breadcrumb" className="text-[13.5px] text-ge-muted">
+      <Link className="text-ge-muted no-underline hover:underline" href="/">
+        Home
+      </Link>{' '}
+      /{' '}
+      <span aria-current="page" className="font-semibold text-ge-ink">
+        {breadcrumb}
+      </span>
+    </nav>
+  ) : null
+  // leading last: the class merger drops it when a text size comes after it
+  const h1 = 'ge-disp m-0 font-semibold text-[52px] sm:text-[72px] lg:text-[112px] leading-[.9]'
+
+  if (!main) {
+    // Contact layout: heading left, text right
+    return (
+      <section className="ge-wrap pb-12 pt-10 md:pb-[56px] md:pt-14">
+        {crumb}
+        <div className="mt-6 flex flex-wrap items-end justify-between gap-8">
+          <h1 className={h1}>
+            <HeadingText text={heading} />
+          </h1>
+          {text && (
+            <div className="max-w-[380px] text-[17px] leading-[1.6] text-ge-muted">
+              <Paragraphs text={text} />
+            </div>
+          )}
+        </div>
+      </section>
+    )
+  }
+
+  // About layout: big heading, big image, text + small image
+  return (
+    <section className="ge-wrap pb-16 pt-10 md:pb-24 md:pt-14">
+      {crumb}
+      <h1 className={cn(h1, 'mt-7 max-w-[1180px] lg:text-[120px] leading-[.9]')}>
+        <HeadingText text={heading} />
+      </h1>
+      <div className="mt-10 flex flex-wrap items-end gap-6 md:mt-14">
+        <div className="ge-zoom relative h-[320px] flex-[3_1_560px] overflow-hidden rounded-[28px] bg-ge-navy md:h-[520px]">
+          <Media
+            fill
+            imgClassName="object-cover object-[center_40%]"
+            priority
+            resource={main}
+            size="(max-width: 860px) 100vw, 66vw"
+          />
+        </div>
+        <div className="flex flex-[1_1_320px] flex-col gap-[22px] pb-2">
+          {text && (
+            <div className="text-[19px] leading-[1.65]">
+              <Paragraphs text={text} />
+            </div>
+          )}
+          {side && (
+            <div className="ge-zoom relative h-[220px] overflow-hidden rounded-[22px] bg-ge-navy">
+              <Media
+                fill
+                imgClassName="object-cover"
+                resource={side}
+                size="(max-width: 860px) 100vw, 33vw"
+              />
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+/* ------------------------------ Contact cards ------------------------------ */
+
+const CARD_STYLE: Record<string, { box: string; label: string; icon: string }> = {
+  navy: { box: 'bg-ge-ink text-white', label: 'text-[#C7C5BD]', icon: '#C9A35C' },
+  green: { box: 'bg-ge-ok text-white', label: 'text-[#CDEBD9]', icon: 'currentColor' },
+  white: {
+    box: 'border border-ge-line bg-white text-ge-ink',
+    label: 'text-ge-muted',
+    icon: '#7A5A1F',
+  },
+  sand: { box: 'bg-ge-gold-soft text-ge-ink', label: 'text-[#3B3A33]', icon: '#0D1330' },
+}
+
+const ICONS: Record<string, React.ReactNode> = {
+  phone: (
+    <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z" />
+  ),
+  whatsapp: <path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z" />,
+  email: (
+    <>
+      <rect height="16" rx="2" width="20" x="2" y="4" />
+      <path d="m22 6-10 7L2 6" />
+    </>
+  ),
+  calendar: (
+    <>
+      <rect height="18" rx="2" width="18" x="3" y="4" />
+      <path d="M16 2v4M8 2v4M3 10h18" />
+    </>
+  ),
+  pin: (
+    <>
+      <path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z" />
+      <circle cx="12" cy="10" r="2.5" />
+    </>
+  ),
+}
+
+export const ContactCardsBlock: React.FC<GeContactCardsBlock> = ({ cards, mobileBar }) => {
+  const list = cards || []
+  if (!list.length) return null
+  const bar = list.filter((c) => c.barLabel).slice(0, 3)
+  return (
+    <section className="ge-wrap pb-16 md:pb-[72px]">
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(min(240px,100%),1fr))] gap-3.5">
+        {list.map((card, i) => {
+          const s = CARD_STYLE[card.style || 'navy'] || CARD_STYLE.navy
+          const long = (card.value || '').length > 18
+          return (
+            <a
+              className={cn(
+                'ge-lift flex min-h-[190px] flex-col gap-7 rounded-[22px] p-[26px] no-underline',
+                s.box,
+              )}
+              href={card.url}
+              key={card.id || i}
+              {...ext(card.url)}
+            >
+              <svg
+                aria-hidden="true"
+                fill="none"
+                height="28"
+                stroke={s.icon}
+                strokeWidth="1.8"
+                viewBox="0 0 24 24"
+                width="28"
+              >
+                {ICONS[card.icon || 'phone']}
+              </svg>
+              <span className="mt-auto">
+                <span className={cn('block text-sm', s.label)}>{card.label}</span>
+                <span
+                  className={cn(
+                    'ge-disp block break-words font-semibold tabular-nums',
+                    long ? 'text-[22px]' : 'text-[26px]',
+                  )}
+                >
+                  {card.value}
+                </span>
+              </span>
+            </a>
+          )
+        })}
+      </div>
+      {mobileBar && bar.length > 0 && (
+        <>
+          <div aria-hidden="true" className="h-20 md:hidden" />
+          <nav
+            aria-label="Quick actions"
+            className="fixed inset-x-3 bottom-3 z-50 flex gap-2 rounded-[22px] bg-ge-ink p-2 md:hidden"
+          >
+            {bar.map((card, i) => (
+              <a
+                className={cn(
+                  'grid h-12 flex-1 place-items-center rounded-2xl text-sm font-semibold no-underline',
+                  card.style === 'green'
+                    ? 'bg-ge-ok text-white'
+                    : card.style === 'sand' || i === bar.length - 1
+                      ? 'flex-[1.4] bg-ge-gold font-bold text-ge-ink'
+                      : 'border border-white/20 text-white',
+                )}
+                href={card.url}
+                key={card.id || i}
+                {...ext(card.url)}
+              >
+                {card.barLabel}
+              </a>
+            ))}
+          </nav>
+        </>
+      )}
+    </section>
+  )
+}
+
+/* ------------------------------ Department contacts ------------------------------ */
+
+const tel = (phone: string) => phone.replace(/[^\d+]/g, '')
+const wa = (phone: string) => `https://wa.me/${phone.replace(/\D/g, '')}`
+
+export const DesksBlock: React.FC<GeDesksBlock> = ({ heading, desks }) => {
+  const list = desks || []
+  if (!list.length) return null
+  return (
+    <section className="bg-ge-ink text-white">
+      <div className="ge-wrap py-20 md:py-[104px]">
+        {heading && (
+          <h2 className={cn(h2Big, 'mb-10 md:text-[52px]')}>
+            <HeadingText goldClass="text-ge-gold" text={heading} />
+          </h2>
+        )}
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(220px,100%),1fr))] border-t border-white/15">
+          {list.map((d, i) => (
+            <div
+              className="border-b border-white/10 py-[26px] pr-6 md:border-b-0 md:border-r md:pl-6 md:first:pl-0 md:last:border-r-0"
+              key={d.id || i}
+            >
+              <p className="ge-disp m-0 text-[22px] font-semibold">{d.name}</p>
+              {d.text && <p className="m-0 mb-3.5 mt-1.5 text-sm text-[#C7C5BD]">{d.text}</p>}
+              {d.phone && (
+                <a
+                  className="block tabular-nums text-ge-gold-soft no-underline hover:underline"
+                  href={d.whatsapp ? wa(d.phone) : `tel:${tel(d.phone)}`}
+                  {...(d.whatsapp ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                >
+                  {d.whatsapp ? `WhatsApp ${d.phone}` : d.phone}
+                </a>
+              )}
+              {d.email && (
+                <a
+                  className="mt-1 block break-all text-sm text-ge-gold-soft no-underline hover:underline"
+                  href={`mailto:${d.email}`}
+                >
+                  {d.email}
+                </a>
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+/* ------------------------------ Statement cards ------------------------------ */
+
+const STATEMENT: Record<string, { box: string; label: string }> = {
+  sand: { box: 'bg-ge-gold-soft', label: 'text-ge-ink' },
+  white: { box: 'border border-ge-line bg-white', label: 'text-ge-gold-ink' },
+  navy: { box: 'bg-ge-ink text-white', label: 'text-ge-gold' },
+}
+
+export const CardsBlock: React.FC<GeCardsBlock> = ({ cards }) => {
+  const list = cards || []
+  if (!list.length) return null
+  return (
+    <section className="ge-wrap pt-16 md:pt-[120px]">
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(min(380px,100%),1fr))] gap-6">
+        {list.map((c, i) => {
+          const s = STATEMENT[c.style || 'sand'] || STATEMENT.sand
+          return (
+            <div
+              className={cn(
+                'flex min-h-[280px] flex-col gap-[18px] rounded-[28px] p-8 md:min-h-[340px] md:p-11',
+                s.box,
+              )}
+              key={c.id || i}
+            >
+              <p className={cn('m-0 text-xs font-bold uppercase tracking-[.16em]', s.label)}>
+                {c.label}
+              </p>
+              <p className="ge-disp m-0 mt-auto text-[28px] font-semibold leading-[1.08] md:text-[38px]">
+                {c.text}
+              </p>
+            </div>
+          )
+        })}
+      </div>
+    </section>
+  )
+}
+
+/* ------------------------------ List with heading (open / close) ------------------------------ */
+
+export const AccordionBlock: React.FC<GeAccordionBlock> = ({
+  heading,
+  items,
+  numbered,
+  openFirst,
+  background,
+}) => {
+  const list = items || []
+  if (!list.length) return null
+  const white = background === 'white'
+  return (
+    <section className={cn(BG[background || 'paper'])}>
+      <div
+        className={cn(
+          'ge-wrap flex flex-wrap gap-12',
+          white ? 'py-20 md:py-[104px]' : 'py-16 md:py-[72px]',
+        )}
+      >
+        {heading && (
+          <h2 className="ge-disp m-0 flex-[1_1_280px] text-[36px] font-semibold leading-none md:text-[44px]">
+            <HeadingText text={heading} />
+          </h2>
+        )}
+        <div className="flex-[2_1_560px] border-t border-ge-ink">
+          {list.map((item, i) => (
+            <details
+              className="group border-b border-ge-line"
+              key={item.id || i}
+              open={openFirst !== false && i === 0}
+            >
+              <summary
+                className={cn(
+                  'flex cursor-pointer list-none items-baseline gap-6 [&::-webkit-details-marker]:hidden',
+                  numbered ? 'py-6' : 'py-[22px]',
+                )}
+              >
+                {numbered && (
+                  <span className="ge-disp text-lg font-semibold tabular-nums text-ge-gold-ink">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                )}
+                <span
+                  className={cn(
+                    'flex-1',
+                    numbered
+                      ? 'ge-disp text-[24px] font-semibold md:text-[30px]'
+                      : 'text-lg font-semibold',
+                  )}
+                >
+                  {item.title}
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="text-[26px] text-ge-gold-ink transition-transform duration-300 group-open:rotate-45"
+                >
+                  +
+                </span>
+              </summary>
+              {item.text && (
+                <div
+                  className={cn(
+                    'max-w-[560px] pb-6 leading-[1.7] text-ge-muted',
+                    numbered && 'ml-[46px] -mt-3 text-base',
+                  )}
+                >
+                  <Paragraphs text={item.text} />
+                </div>
+              )}
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+/* ------------------------------ Numbers ------------------------------ */
+
+export const StatsBlock: React.FC<GeStatsBlock> = ({ items, style }) => {
+  const list = items || []
+  if (!list.length) return null
+  const dark = style === 'dark'
+  return (
+    <section
+      aria-label="Numbers"
+      className={dark ? 'bg-ge-ink text-white' : 'border-y border-ge-line bg-white'}
+    >
+      <div
+        className={cn(
+          'ge-wrap grid gap-8',
+          dark
+            ? 'grid-cols-[repeat(auto-fit,minmax(220px,1fr))] py-14'
+            : 'grid-cols-[repeat(auto-fit,minmax(min(200px,100%),1fr))] py-14 md:py-[72px]',
+        )}
+      >
+        {list.map((s, i) => (
+          <div key={s.id || i}>
+            <p
+              className={cn(
+                'ge-disp m-0 tabular-nums',
+                dark
+                  ? 'text-[44px] font-semibold text-ge-gold'
+                  : 'text-[64px] font-medium leading-[.9] md:text-[84px]',
+              )}
+            >
+              {s.value}
+              {s.suffix && <span className="text-ge-gold">{s.suffix}</span>}
+            </p>
+            <p className={cn('m-0', dark ? 'mt-1 text-[#C7C5BD]' : 'mt-3 text-ge-muted')}>
+              {s.label}
+            </p>
+          </div>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+/* ------------------------------ Team ------------------------------ */
+
+const initials = (name?: string | null) =>
+  (name || '')
+    .replace(/^(Engr|Ar|Adv|Dr|Mr|Mrs|Ms)\.\s*/i, '')
+    .split(/\s+/)
+    .filter(Boolean)
+    .map((w) => w[0])
+    .filter((c) => /[A-Za-zঀ-৿]/.test(c))
+    .slice(0, 2)
+    .join('')
+    .toUpperCase()
+
+/** Full class names (Tailwind only sees whole words) for 1–6 team members on large screens. */
+const TEAM_COLS: Record<number, string> = {
+  1: 'md:grid-cols-1 lg:grid-cols-1 max-w-[320px]',
+  2: 'md:grid-cols-2 lg:grid-cols-2',
+  3: 'lg:grid-cols-3',
+  4: 'lg:grid-cols-4',
+  5: 'lg:grid-cols-5',
+  6: 'lg:grid-cols-6',
+}
+
+const TILE = [
+  { bg: 'bg-ge-gold-soft', fg: 'text-ge-gold-ink' },
+  { bg: 'bg-ge-navy', fg: 'text-ge-gold' },
+  { bg: 'bg-ge-paper-2', fg: 'text-ge-ink' },
+]
+
+export const TeamBlock: React.FC<GeTeamBlock> = ({ eyebrow, leader, members }) => {
+  const people = members || []
+  const hasLeader = Boolean(leader?.name || leader?.quote)
+  if (!hasLeader && !people.length) return null
+  const photo = asMedia(leader?.photo)
+  return (
+    <section aria-label={eyebrow || 'Team'} className="ge-wrap py-16 md:py-[120px]">
+      <Eyebrow text={eyebrow} />
+      {hasLeader && (
+        <div className="flex flex-wrap items-center gap-10 md:gap-14">
+          <figure className="relative m-0 grid aspect-[4/5] w-full max-w-[480px] flex-[1_1_380px] place-items-center overflow-hidden rounded-[28px] bg-ge-navy">
+            {photo ? (
+              <Media
+                fill
+                imgClassName="object-cover"
+                resource={photo}
+                size="(max-width: 860px) 100vw, 480px"
+              />
+            ) : (
+              <span
+                aria-hidden="true"
+                className="ge-disp text-[140px] font-semibold text-ge-navy-2 md:text-[180px]"
+              >
+                {initials(leader?.name)}
+              </span>
+            )}
+          </figure>
+          <div className="flex flex-[1_1_520px] flex-col gap-6">
+            {leader?.quote && (
+              <h2 className="ge-disp m-0 text-[32px] font-semibold leading-[1.04] md:text-[48px]">
+                “{leader.quote}”
+              </h2>
+            )}
+            {leader?.text && (
+              <div className="text-[17px] leading-[1.75] text-ge-muted">
+                <Paragraphs text={leader.text} />
+              </div>
+            )}
+            {(leader?.name || leader?.role) && (
+              <div className="mt-2 flex items-center gap-5">
+                {leader?.signature !== false && (
+                  <svg aria-hidden="true" height="56" viewBox="0 0 160 56" width="160">
+                    <path
+                      d="M6 40c10-22 22-30 26-24s-8 26-2 24 14-28 22-26-6 22 2 22 10-14 16-14 2 12 8 12 12-18 20-18 4 16 12 14 16-10 22-12 10 4 16 2"
+                      fill="none"
+                      stroke="#0D1330"
+                      strokeLinecap="round"
+                      strokeWidth="2.2"
+                    />
+                  </svg>
+                )}
+                <div>
+                  <p className="m-0 font-bold">{leader?.name}</p>
+                  {leader?.role && (
+                    <p className="m-0 mt-0.5 text-sm text-ge-muted">{leader.role}</p>
+                  )}
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+      {people.length > 0 && (
+        <div
+          className={cn(
+            'grid gap-5',
+            // Up to 6 people: one even row on big screens (no one left alone on a 2nd row)
+            people.length <= 6
+              ? `grid-cols-1 sm:grid-cols-2 md:grid-cols-3 ${TEAM_COLS[people.length] || ''}`
+              : 'grid-cols-[repeat(auto-fill,minmax(min(240px,100%),1fr))]',
+            hasLeader && 'mt-16 md:mt-[88px]',
+          )}
+        >
+          {people.map((p, i) => {
+            const img = asMedia(p.photo)
+            const tile = TILE[i % TILE.length]
+            return (
+              <article
+                className="ge-lift group relative overflow-hidden rounded-[22px] border border-ge-line bg-white"
+                key={p.id || i}
+                tabIndex={p.bio ? 0 : undefined}
+              >
+                <div className={cn('relative grid aspect-square place-items-center', tile.bg)}>
+                  {img ? (
+                    <Media
+                      fill
+                      imgClassName="object-cover"
+                      resource={img}
+                      size="(max-width: 860px) 100vw, 25vw"
+                    />
+                  ) : (
+                    <span
+                      aria-hidden="true"
+                      className={cn('ge-disp text-[72px] font-semibold', tile.fg)}
+                    >
+                      {initials(p.name)}
+                    </span>
+                  )}
+                  {p.bio && (
+                    <div className="absolute inset-x-3 bottom-3 translate-y-2 rounded-[14px] bg-[rgba(13,19,48,.92)] p-3.5 text-[13.5px] leading-normal text-white opacity-0 transition duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-focus:translate-y-0 group-focus:opacity-100">
+                      {p.bio}
+                    </div>
+                  )}
+                </div>
+                <div className="px-[18px] pb-[18px] pt-4">
+                  <h3 className="m-0 text-[17px] font-semibold">{p.name}</h3>
+                  {p.role && <p className="m-0 mt-0.5 text-sm text-ge-muted">{p.role}</p>}
+                </div>
+              </article>
+            )
+          })}
+        </div>
+      )}
+    </section>
+  )
+}
+
+/* ------------------------------ Steps ------------------------------ */
+
+export const StepsBlock: React.FC<GeStepsBlock> = ({ heading, text, steps, style, background }) => {
+  const list = steps || []
+  if (!list.length) return null
+  const cards = style === 'cards'
+  return (
+    <section className={BG[background || 'grey']}>
+      <div className="ge-wrap py-16 md:py-[112px]">
+        <div className="mb-10 flex flex-wrap items-end justify-between gap-6 md:mb-12">
+          {heading && (
+            <h2 className={cn(h2Big, 'max-w-[700px]', cards && 'md:text-[52px]')}>
+              <HeadingText text={heading} />
+            </h2>
+          )}
+          {text && (
+            <div className="max-w-[380px] text-ge-muted">
+              <Paragraphs text={text} />
+            </div>
+          )}
+        </div>
+        {cards ? (
+          <ol className="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(min(260px,100%),1fr))] gap-5 p-0">
+            {list.map((s, i) => (
+              <li
+                className="flex flex-col gap-3 rounded-[24px] border border-ge-line bg-white p-8"
+                key={s.id || i}
+              >
+                <span className="ge-disp text-[56px] font-medium leading-none tabular-nums text-ge-gold">
+                  {i + 1}
+                </span>
+                <h3 className="ge-disp m-0 text-2xl font-semibold">{s.title}</h3>
+                {s.text && (
+                  <div className="leading-[1.6] text-ge-muted">
+                    <Paragraphs text={s.text} />
+                  </div>
+                )}
+              </li>
+            ))}
+          </ol>
+        ) : (
+          <ol className="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(min(190px,100%),1fr))] gap-y-8 border-t-2 border-ge-ink p-0">
+            {list.map((s, i) => (
+              <li className="pr-5 pt-6" key={s.id || i}>
+                <span className="ge-disp text-[44px] font-medium tabular-nums text-ge-gold-ink">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <h3 className="ge-disp m-0 mb-2 mt-2.5 text-[22px] font-semibold">{s.title}</h3>
+                {s.text && (
+                  <div className="text-[14.5px] leading-[1.6] text-ge-muted">
+                    <Paragraphs text={s.text} />
+                  </div>
+                )}
+              </li>
+            ))}
+          </ol>
+        )}
+      </div>
+    </section>
+  )
+}
+
+/* ------------------------------ Dark panel with list ------------------------------ */
+
+export const FeaturePanelBlock: React.FC<GeFeaturePanelBlock> = ({
+  eyebrow,
+  heading,
+  rows,
+  image,
+  imagePosition,
+}) => {
+  const img = asMedia(image)
+  return (
+    <section className="ge-wrap py-16 md:py-[120px]">
+      <div
+        className={cn(
+          'flex flex-col overflow-hidden rounded-[32px] bg-ge-ink text-white md:flex-row',
+          imagePosition === 'left' && 'md:flex-row-reverse',
+        )}
+      >
+        <div className="flex flex-1 flex-col gap-[22px] p-8 md:p-14">
+          <Eyebrow className="mb-0 text-ge-gold" text={eyebrow} />
+          {heading && (
+            <h2 className="ge-disp m-0 text-[34px] font-semibold leading-none md:text-[48px]">
+              <HeadingText goldClass="text-ge-gold" text={heading} />
+            </h2>
+          )}
+          {rows && rows.length > 0 && (
+            <ul className="m-0 flex list-none flex-col p-0">
+              {rows.map((r, i) => (
+                <li
+                  className="flex justify-between gap-4 border-t border-white/15 py-4"
+                  key={r.id || i}
+                >
+                  <span>{r.label}</span>
+                  {r.value && (
+                    <span className="text-right font-semibold text-ge-gold-soft">{r.value}</span>
+                  )}
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+        {img && (
+          <div className="relative min-h-[320px] flex-1 md:min-h-[480px]">
+            <Media
+              fill
+              imgClassName="object-cover object-[40%_60%]"
+              resource={img}
+              size="(max-width: 860px) 100vw, 50vw"
+            />
+          </div>
+        )}
+      </div>
+    </section>
+  )
+}
+
+/* ------------------------------ Image with text ------------------------------ */
+
+export const ImageTextBlock: React.FC<GeImageTextBlock> = ({
+  image,
+  imagePosition,
+  eyebrow,
+  heading,
+  text,
+  stats,
+  link,
+}) => {
+  const img = asMedia(image)
+  return (
+    <section
+      className={cn(
+        'ge-wrap flex flex-wrap items-center gap-10 py-16 md:gap-14 md:py-[120px]',
+        imagePosition === 'right' && 'flex-row-reverse',
+      )}
+    >
+      {img && (
+        <div className="ge-zoom relative h-[320px] flex-[1_1_460px] overflow-hidden rounded-[28px] bg-ge-navy md:h-[460px]">
+          <Media
+            fill
+            imgClassName="object-cover"
+            resource={img}
+            size="(max-width: 860px) 100vw, 50vw"
+          />
+        </div>
+      )}
+      <div className="flex flex-[1_1_420px] flex-col gap-[22px]">
+        <Eyebrow className="mb-0" text={eyebrow} />
+        {heading && (
+          <h2 className="ge-disp m-0 text-[36px] font-semibold leading-none md:text-[52px]">
+            <HeadingText text={heading} />
+          </h2>
+        )}
+        {text && (
+          <div className="text-[17px] leading-[1.7] text-ge-muted">
+            <Paragraphs text={text} />
+          </div>
+        )}
+        {stats && stats.length > 0 && (
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+            {stats.map((s, i) => (
+              <div key={s.id || i}>
+                <p className="ge-disp m-0 text-[40px] font-semibold tabular-nums">{s.value}</p>
+                <p className="m-0 mt-1 text-[14.5px] text-ge-muted">{s.label}</p>
+              </div>
+            ))}
+          </div>
+        )}
+        {link?.label && link.url && (
+          <Link
+            className="ge-btn inline-flex h-[52px] items-center gap-2.5 self-start rounded-full bg-ge-ink px-6 font-semibold text-white no-underline"
+            href={link.url}
+            {...ext(link.url)}
+          >
+            {link.label}
+            <Arrow />
+          </Link>
+        )}
+      </div>
+    </section>
+  )
+}
+
+/* ------------------------------ Awards, partners & press ------------------------------ */
+
+export const RecognitionBlock: React.FC<GeRecognitionBlock> = ({
+  heading,
+  awards,
+  partnersHeading,
+  partners,
+  quotes,
+}) => (
+  <section className="border-t border-ge-line bg-white">
+    <div className="ge-wrap flex flex-col gap-14 py-16 md:gap-16 md:py-[112px]">
+      {(heading || (awards && awards.length > 0)) && (
+        <div className="flex flex-wrap gap-12">
+          {heading && (
+            <h2 className="ge-disp m-0 flex-[1_1_300px] text-[36px] font-semibold leading-none md:text-[48px]">
+              <HeadingText text={heading} />
+            </h2>
+          )}
+          {awards && awards.length > 0 && (
+            <ul className="m-0 flex-[2_1_560px] list-none border-t border-ge-ink p-0">
+              {awards.map((a, i) => (
+                <li
+                  className="flex flex-wrap justify-between gap-x-4 gap-y-1 border-b border-ge-line py-5"
+                  key={a.id || i}
+                >
+                  <span className="ge-disp text-[19px] font-semibold md:text-[21px]">
+                    {a.title}
+                  </span>
+                  {a.meta && <span className="tabular-nums text-ge-muted">{a.meta}</span>}
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      )}
+      {partners && partners.length > 0 && (
+        <div>
+          {partnersHeading && (
+            <p className="m-0 mb-[18px] text-[13px] font-bold uppercase tracking-[.14em] text-ge-muted">
+              {partnersHeading}
+            </p>
+          )}
+          <div className="grid grid-cols-[repeat(auto-fit,minmax(min(180px,100%),1fr))] gap-3">
+            {partners.map((p, i) => {
+              const logo = asMedia(p.logo)
+              return (
+                <div
+                  className="ge-disp relative grid h-[88px] place-items-center rounded-2xl border border-ge-line px-4 text-center text-[19px] font-semibold text-ge-muted"
+                  key={p.id || i}
+                >
+                  {logo ? (
+                    <Media fill imgClassName="object-contain p-5" resource={logo} size="200px" />
+                  ) : (
+                    p.name
+                  )}
+                </div>
+              )
+            })}
+          </div>
+        </div>
+      )}
+      {quotes && quotes.length > 0 && (
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(280px,100%),1fr))] gap-5">
+          {quotes.map((q, i) => (
+            <blockquote className="m-0 rounded-[22px] bg-ge-paper p-7" key={q.id || i}>
+              <p className="ge-disp m-0 text-[22px] font-medium leading-[1.25]">“{q.quote}”</p>
+              {q.source && <footer className="mt-3.5 text-sm text-ge-muted">{q.source}</footer>}
+            </blockquote>
+          ))}
+        </div>
+      )}
+    </div>
+  </section>
+)
+
+/* ------------------------------ Call-to-action band ------------------------------ */
+
+const BUTTON: Record<string, string> = {
+  solid: 'bg-ge-ink text-white',
+  outline: 'border-[1.5px] border-ge-ink text-ge-ink',
+  gold: 'bg-ge-gold font-bold text-ge-ink',
+}
+
+export const CtaBandBlock: React.FC<GeCtaBandBlock> = ({
+  style,
+  eyebrow,
+  heading,
+  text,
+  links,
+}) => {
+  const plain = style === 'plain'
+  const navy = style === 'navy'
+  const buttons = (links || []).filter((l) => l.label && l.url)
+  return (
+    <section className={cn('ge-wrap', plain ? 'py-16 md:py-[104px]' : 'pb-16 md:pb-[120px]')}>
+      <div
+        className={cn(
+          'flex flex-wrap items-end justify-between gap-7',
+          plain ? 'items-center gap-8' : 'rounded-[32px] p-8 md:p-14',
+          style === 'gold' && 'bg-ge-gold',
+          navy && 'bg-ge-ink text-white',
+        )}
+      >
+        <div className="max-w-[640px]">
+          <Eyebrow className={cn('mb-3', navy ? 'text-ge-gold' : 'text-ge-ink')} text={eyebrow} />
+          {heading && (
+            <h2 className="ge-disp m-0 text-[36px] font-semibold leading-none md:text-[52px] lg:text-[56px]">
+              <HeadingText goldClass={navy ? 'text-ge-gold' : 'text-ge-gold-ink'} text={heading} />
+            </h2>
+          )}
+          {text && (
+            <div
+              className={cn(
+                'mt-3.5 text-[17px]',
+                navy ? 'text-[#C7C5BD]' : plain ? 'text-ge-muted' : 'text-[#2A2620]',
+              )}
+            >
+              <Paragraphs text={text} />
+            </div>
+          )}
+        </div>
+        {buttons.length > 0 && (
+          <div className="flex flex-wrap gap-2.5">
+            {buttons.map((b, i) => (
+              <Link
+                className={cn(
+                  'ge-btn inline-flex h-[52px] items-center gap-2.5 rounded-full px-6 font-semibold no-underline md:h-14 md:px-7',
+                  navy && b.style === 'solid'
+                    ? 'bg-white text-ge-ink'
+                    : navy && b.style === 'outline'
+                      ? 'border-[1.5px] border-white text-white'
+                      : BUTTON[b.style || 'solid'],
+                )}
+                href={b.url}
+                key={b.id || i}
+                {...ext(b.url)}
+              >
+                {b.label}
+                {!plain && b.style !== 'outline' && <Arrow />}
+              </Link>
+            ))}
+          </div>
+        )}
+      </div>
+    </section>
+  )
+}

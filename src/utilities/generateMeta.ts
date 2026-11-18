@@ -26,9 +26,10 @@ export const generateMeta = async (args: {
 
   const ogImage = getImageURL(doc?.meta?.image)
 
+  // Goldeneye: site name instead of the template's name
   const title = doc?.meta?.title
-    ? doc?.meta?.title + ' | Payload Website Template'
-    : 'Payload Website Template'
+    ? doc?.meta?.title + ' | Goldeneye Developers Limited'
+    : 'Goldeneye Developers Limited'
 
   return {
     description: doc?.meta?.description,
