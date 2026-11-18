@@ -120,10 +120,12 @@ export interface Config {
   globals: {
     header: Header;
     footer: Footer;
+    'properties-page': PropertiesPage;
   };
   globalsSelect: {
     header: HeaderSelect<false> | HeaderSelect<true>;
     footer: FooterSelect<false> | FooterSelect<true>;
+    'properties-page': PropertiesPageSelect<false> | PropertiesPageSelect<true>;
   };
   locale: 'en' | 'bn';
   widgets: {
@@ -798,7 +800,16 @@ export interface Project {
    * The page template. It also decides which chips the plot builder shows.
    */
   propertyType: number | PropertyType;
+  baseType?: ('land' | 'flat' | 'hotel') | null;
+  /**
+   * Flats only. Shown as a badge on the listing card and used by the Status filter.
+   */
+  projectStatus?: ('ready' | 'construction' | 'upcoming') | null;
   location?: string | null;
+  /**
+   * Small gold text above the title on the Properties page card.
+   */
+  cardLabel?: string | null;
   startingPrice?: string | null;
   plotSizes?: string | null;
   plotHandover?: string | null;
@@ -871,6 +882,14 @@ export interface Project {
   availableCount?: number | null;
   reservedCount?: number | null;
   soldCount?: number | null;
+  /**
+   * Read from the Handover text (e.g. "June 2027" → 2027).
+   */
+  handoverYear?: number | null;
+  /**
+   * From the categories used in the plot grid.
+   */
+  bedroomsList?: number[] | null;
   minPrice?: number | null;
   updatedAt: string;
   createdAt: string;
@@ -1008,6 +1027,8 @@ export interface PropertyCategory {
   price?: number | null;
   roadFt?: number | null;
   cornerPremium?: boolean | null;
+  bedrooms?: number | null;
+  bathrooms?: number | null;
   /**
    * Created by "npm run seed". Safe to delete.
    */
@@ -1847,7 +1868,10 @@ export interface ProjectsSelect<T extends boolean = true> {
   title?: T;
   featuredImage?: T;
   propertyType?: T;
+  baseType?: T;
+  projectStatus?: T;
   location?: T;
+  cardLabel?: T;
   startingPrice?: T;
   plotSizes?: T;
   plotHandover?: T;
@@ -1899,6 +1923,8 @@ export interface ProjectsSelect<T extends boolean = true> {
   availableCount?: T;
   reservedCount?: T;
   soldCount?: T;
+  handoverYear?: T;
+  bedroomsList?: T;
   minPrice?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -2194,6 +2220,8 @@ export interface PropertyCategoriesSelect<T extends boolean = true> {
   price?: T;
   roadFt?: T;
   cornerPremium?: T;
+  bedrooms?: T;
+  bathrooms?: T;
   demo?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -2642,6 +2670,86 @@ export interface Footer {
   createdAt?: string | null;
 }
 /**
+ * Texts of the All properties page (/projects). The cards come from Properties.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "properties-page".
+ */
+export interface PropertiesPage {
+  id: number;
+  /**
+   * A gold full stop is added at the end.
+   */
+  heading?: string | null;
+  /**
+   * Shown after the number of results, e.g. "3 properties across …".
+   */
+  countText?: string | null;
+  emptyTitle?: string | null;
+  emptyText?: string | null;
+  /**
+   * Properties this visitor opened before (saved in their browser).
+   */
+  showRecentlyViewed?: boolean | null;
+  recentlyViewedHeading?: string | null;
+  trust?:
+    | {
+        value: string;
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  seoHeading?: string | null;
+  /**
+   * Leave an empty line between paragraphs.
+   */
+  seoText?: string | null;
+  seoLinks?:
+    | {
+        link: {
+          type?: ('reference' | 'custom') | null;
+          newTab?: boolean | null;
+          reference?:
+            | ({
+                relationTo: 'pages';
+                value: number | Page;
+              } | null)
+            | ({
+                relationTo: 'posts';
+                value: number | Post;
+              } | null);
+          url?: string | null;
+          label: string;
+        };
+        id?: string | null;
+      }[]
+    | null;
+  cta: {
+    enabled?: boolean | null;
+    heading?: string | null;
+    text?: string | null;
+    link: {
+      type?: ('reference' | 'custom') | null;
+      newTab?: boolean | null;
+      reference?:
+        | ({
+            relationTo: 'pages';
+            value: number | Page;
+          } | null)
+        | ({
+            relationTo: 'posts';
+            value: number | Post;
+          } | null);
+      url?: string | null;
+      label: string;
+    };
+  };
+  metaTitle?: string | null;
+  metaDescription?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "header_select".
  */
@@ -2773,6 +2881,62 @@ export interface FooterSelect<T extends boolean = true> {
             };
         id?: T;
       };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "properties-page_select".
+ */
+export interface PropertiesPageSelect<T extends boolean = true> {
+  heading?: T;
+  countText?: T;
+  emptyTitle?: T;
+  emptyText?: T;
+  showRecentlyViewed?: T;
+  recentlyViewedHeading?: T;
+  trust?:
+    | T
+    | {
+        value?: T;
+        text?: T;
+        id?: T;
+      };
+  seoHeading?: T;
+  seoText?: T;
+  seoLinks?:
+    | T
+    | {
+        link?:
+          | T
+          | {
+              type?: T;
+              newTab?: T;
+              reference?: T;
+              url?: T;
+              label?: T;
+            };
+        id?: T;
+      };
+  cta?:
+    | T
+    | {
+        enabled?: T;
+        heading?: T;
+        text?: T;
+        link?:
+          | T
+          | {
+              type?: T;
+              newTab?: T;
+              reference?: T;
+              url?: T;
+              label?: T;
+            };
+      };
+  metaTitle?: T;
+  metaDescription?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

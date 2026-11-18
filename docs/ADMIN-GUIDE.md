@@ -15,7 +15,8 @@ Language: use the **Locale** switch (top right, English / বাংলা) to ty
 3. **Status** (Available / Reserved / Sold): the default for every box made from this chip.
 4. **Size (sq ft)**, **Facing**, **Price (৳)**.
 5. Land only: **Road (ft)** and **Corner premium** (they hide for Flat and Hotel).
-6. **Save**.
+6. Flat and Hotel: **Bedrooms** and **Bathrooms** (used by the Bedrooms filter on the Properties page; optional for Hotel).
+7. **Save**.
 
 Tip: enter the price **without** the corner extra. On the website a corner plot shows price + 10%.
 
@@ -36,6 +37,9 @@ To make a variant: open a template → **⋮** menu (top right) → **Duplicate*
 
 **Details tab**
 - Title, featured image, **Property Type** (click a button), location, starting price (typed, e.g. "৳40 Lakh / katha"), plot sizes, plot handover.
+- **Project status** (Flats only — the buttons appear after you pick a Flat type): Ready to move / Under construction / Upcoming.
+- **Card label**: the small gold text on the Properties page card, e.g. "Riviera · Apartments".
+- Write the year in **Plot Handover** (e.g. "June 2027"): the Properties page reads the year from it for the "Handover by" filter.
 - Hero badges (optional), and **Second section**: title, text, key facts, amenities.
 
 **Sidebar**: the slug is made from the English title (you can change it). Plot counts fill in by themselves when you save.
@@ -90,6 +94,14 @@ Read them in **Form Submissions** (left menu). Each one shows the name, phone, p
 ## 7. The Properties list
 
 The list shows the image + title (click to edit), the property type, location, price, plot counts, status and two buttons: **View ↗** opens the website page (also for drafts) and **Edit**. If you still see an old "Featured image" column, click **Columns** and switch it off.
+
+## 7b. The All properties page (/projects)
+
+The cards are your **published** properties: featured image, status (Flats), card label, title, location and "From ৳…" — the lowest price of an **available** plot / flat in the plot grid (if there is none, the typed Starting Price is shown).
+
+Texts of the page: **Website → Properties page** (heading, trust numbers, bottom text and links, help box, SEO title). Use the Locale switch for Bangla.
+
+Links with a filter: `/projects?type=land`, `/projects?type=flat`, `/projects?type=hotel`, `/projects?q=Purbachal` (useful for the bottom links or menus).
 
 ## 8. Demo content
 

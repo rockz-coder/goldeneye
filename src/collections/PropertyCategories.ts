@@ -146,6 +146,29 @@ export const PropertyCategories: CollectionConfig<'property-categories'> = {
         },
       ],
     },
+    {
+      // Goldeneye: used by the Bedrooms filter on the Properties page (Flats; optional for Hotel)
+      type: 'row',
+      admin: { condition: (data) => data?.baseType === 'flat' || data?.baseType === 'hotel' },
+      fields: [
+        {
+          name: 'bedrooms',
+          type: 'number',
+          label: 'Bedrooms',
+          min: 0,
+          max: 20,
+          admin: { width: '33%', placeholder: '3' },
+        },
+        {
+          name: 'bathrooms',
+          type: 'number',
+          label: 'Bathrooms',
+          min: 0,
+          max: 20,
+          admin: { width: '33%', placeholder: '3' },
+        },
+      ],
+    },
     demoField,
   ],
   hooks: {

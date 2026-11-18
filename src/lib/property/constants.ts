@@ -42,3 +42,21 @@ export const LEAD_FORM_TITLES = {
   hold: 'Hold a plot',
   brochure: 'Brochure request',
 } as const
+
+/** Construction status of a Flat property (listing filter + card badge). */
+export const PROJECT_STATUSES = ['ready', 'construction', 'upcoming'] as const
+export type ProjectStatus = (typeof PROJECT_STATUSES)[number]
+export const projectStatusOptions: { label: string; value: ProjectStatus }[] = [
+  { label: 'Ready to move', value: 'ready' },
+  { label: 'Under construction', value: 'construction' },
+  { label: 'Upcoming', value: 'upcoming' },
+]
+
+/** First 4-digit year in a text: "June 2027" → 2027, "Q4 2026" → 2026, "জুন ২০২৭" → 2027. */
+export const yearFromText = (text?: string | null): number | null => {
+  if (!text) return null
+  // Bangla digits ০–৯ → 0–9
+  const latin = text.replace(/[০-৯]/g, (d) => String(d.charCodeAt(0) - 0x09e6))
+  const m = /(?:^|\D)((?:19|20|21)\d{2})(?!\d)/.exec(latin)
+  return m ? Number(m[1]) : null
+}

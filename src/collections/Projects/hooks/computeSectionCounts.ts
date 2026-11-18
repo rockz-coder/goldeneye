@@ -22,6 +22,7 @@ export const computeSectionCounts: CollectionBeforeChangeHook = async ({
   const ids = usedCategoryIds(section)
 
   let categories: CategoryDefaults[] = []
+  let bedrooms: number[] = []
   if (ids.length) {
     const found = await req.payload.find({
       collection: 'property-categories',
@@ -30,8 +31,16 @@ export const computeSectionCounts: CollectionBeforeChangeHook = async ({
       limit: ids.length,
       pagination: false,
       req,
-      select: { status: true, price: true },
+      select: { status: true, price: true, bedrooms: true },
     })
+    // Goldeneye: bedroom counts offered (Bedrooms filter on the Properties page)
+    bedrooms = [
+      ...new Set(
+        found.docs
+          .map((doc) => doc.bedrooms)
+          .filter((n): n is number => typeof n === 'number' && n > 0),
+      ),
+    ].sort((a, b) => a - b)
     categories = found.docs.map((doc) => ({
       id: String(doc.id),
       status: (doc.status as PlotStatus) ?? null,
@@ -45,5 +54,6 @@ export const computeSectionCounts: CollectionBeforeChangeHook = async ({
   data.reservedCount = counts.reservedCount
   data.soldCount = counts.soldCount
   data.minPrice = counts.minPrice
+  data.bedroomsList = bedrooms
   return data
 }

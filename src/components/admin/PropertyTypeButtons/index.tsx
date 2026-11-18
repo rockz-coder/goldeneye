@@ -37,6 +37,15 @@ export const PropertyTypeButtons: RelationshipFieldClientComponent = (props) => 
   const currentId = value && typeof value === 'object' ? (value as { id: number }).id : value
   const current = types.find((t) => String(t.id) === String(currentId))
 
+  // Keep the hidden "baseType" field in step, so Flat-only fields (Project status) show at once
+  const baseTypeValue = useFormFields(([fields]) => fields.baseType?.value)
+  const currentBase = current?.baseType ?? null
+  React.useEffect(() => {
+    if (currentBase && baseTypeValue !== currentBase) {
+      dispatch({ type: 'UPDATE', path: 'baseType', value: currentBase })
+    }
+  }, [currentBase, baseTypeValue, dispatch])
+
   const choose = (id: number | string) => {
     if (String(id) === String(currentId)) return
     const next = types.find((t) => String(t.id) === String(id))

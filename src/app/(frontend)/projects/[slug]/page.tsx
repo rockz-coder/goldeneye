@@ -6,6 +6,8 @@ import React from 'react'
 import { LivePreviewListener } from '@/components/LivePreviewListener'
 import { PayloadRedirects } from '@/components/PayloadRedirects'
 import { EnquiryCard } from '@/components/property/EnquiryCard'
+// Goldeneye: remembers this property for "Recently viewed" on /projects
+import { TrackRecentlyViewed } from '@/components/listing/TrackRecentlyViewed'
 import { InPageNav } from '@/components/property/InPageNav'
 import { KeyFacts } from '@/components/property/KeyFacts'
 import { MobileCta } from '@/components/property/MobileCta'
@@ -87,6 +89,7 @@ export default async function ProjectPage({ params }: Args) {
   return (
     <article className="bg-ge-paper pb-24 font-body text-ge-ink min-[861px]:pb-0">
       <PayloadRedirects disableNotFound url={url} />
+      {!draft && <TrackRecentlyViewed slug={decodedSlug} />}
       {draft && <LivePreviewListener />}
 
       <PropertyHero baseType={baseType} hasPlots={hasPlots} project={project} />

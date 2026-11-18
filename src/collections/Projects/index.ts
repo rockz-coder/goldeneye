@@ -4,9 +4,14 @@ import { slugField } from 'payload'
 
 import { authenticated } from '../../access/authenticated'
 import { authenticatedOrPublished } from '../../access/authenticatedOrPublished'
-import { PROPERTIES_GROUP } from '../../lib/property/constants'
+import {
+  PROPERTIES_GROUP,
+  baseTypeOptions,
+  projectStatusOptions,
+} from '../../lib/property/constants'
 import { englishSlugify } from '../../utilities/slugify'
 import { computeSectionCounts } from './hooks/computeSectionCounts'
+import { syncDerivedFields } from './hooks/syncDerivedFields'
 import { revalidateProject, revalidateProjectDelete } from './hooks/revalidateProject'
 import { generatePreviewPath } from '../../utilities/generatePreviewPath'
 import { validatePropertySection } from './validatePropertySection'
@@ -110,11 +115,45 @@ export const Projects: CollectionConfig<'projects'> = {
               },
             },
             {
+              // Goldeneye: filled from the Property Type (hidden). Lets the form and the listing
+              // know if this is Land, Flat or Hotel without loading the template.
+              name: 'baseType',
+              type: 'select',
+              options: baseTypeOptions,
+              index: true,
+              admin: { hidden: true },
+            },
+            {
+              name: 'projectStatus',
+              type: 'radio',
+              label: 'Project status',
+              options: projectStatusOptions,
+              index: true,
+              admin: {
+                description:
+                  'Flats only. Shown as a badge on the listing card and used by the Status filter.',
+                condition: (data) => data?.baseType === 'flat',
+                components: {
+                  Field: '@/components/admin/ButtonGroupField#ButtonGroupField',
+                },
+              },
+            },
+            {
               name: 'location',
               type: 'text',
               label: 'Location',
               localized: true,
               admin: { placeholder: 'Kanchan, Purbachal · 7 min from the 300-ft expressway' },
+            },
+            {
+              name: 'cardLabel',
+              type: 'text',
+              label: 'Card label (Properties page)',
+              localized: true,
+              admin: {
+                placeholder: 'Horizon · Commercial',
+                description: 'Small gold text above the title on the Properties page card.',
+              },
             },
             {
               type: 'row',
@@ -340,6 +379,23 @@ export const Projects: CollectionConfig<'projects'> = {
           admin: { readOnly: true },
         },
         {
+          name: 'handoverYear',
+          type: 'number',
+          label: 'Handover year',
+          index: true,
+          admin: {
+            readOnly: true,
+            description: 'Read from the Handover text (e.g. "June 2027" → 2027).',
+          },
+        },
+        {
+          name: 'bedroomsList',
+          type: 'number',
+          hasMany: true,
+          label: 'Bedrooms offered',
+          admin: { readOnly: true, description: 'From the categories used in the plot grid.' },
+        },
+        {
           name: 'minPrice',
           type: 'number',
           label: 'Lowest available price (৳)',
@@ -349,7 +405,7 @@ export const Projects: CollectionConfig<'projects'> = {
     },
   ],
   hooks: {
-    beforeChange: [computeSectionCounts],
+    beforeChange: [syncDerivedFields, computeSectionCounts],
     afterChange: [revalidateProject],
     afterDelete: [revalidateProjectDelete],
   },

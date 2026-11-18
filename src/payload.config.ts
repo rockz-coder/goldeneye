@@ -15,6 +15,8 @@ import { PropertyTypes } from './collections/PropertyTypes'
 import { Users } from './collections/Users'
 import { Footer } from './Footer/config'
 import { Header } from './Header/config'
+// Goldeneye: texts of the All properties page
+import { PropertiesPage } from './PropertiesPage/config'
 import { plugins } from './plugins'
 import { defaultLexical } from '@/fields/defaultLexical'
 import { getServerSideURL } from './utilities/getURL'
@@ -107,7 +109,7 @@ export default buildConfig({
     fallback: true,
   },
   cors: [getServerSideURL()].filter(Boolean),
-  globals: [Header, Footer],
+  globals: [Header, Footer, PropertiesPage],
   plugins,
   secret: process.env.PAYLOAD_SECRET,
   sharp,

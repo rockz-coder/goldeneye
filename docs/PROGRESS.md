@@ -158,10 +158,27 @@ Not checked by Claude in the browser: the admin Properties list (no admin login)
 
 **Checked in the browser** (temporary login, approved, deleted after): login screen, sidebar, dashboard, Properties list, property edit screen, Gallery Tags list, dragging a hotspot (X/Y updated). Website: gallery buttons from tags, 6 View buttons + checklist, the PDF opens (application/pdf). `npm run build` passes.
 
+## Phase 7 — All properties page (/projects)
+
+**Built**
+- **New property fields** (Details tab):
+  - **Project status** — Ready to move / Under construction / Upcoming. Shows only when the Property Type is a Flat (cleared for Land and Hotel). Badge on the card + Status filter.
+  - **Card label** — small gold text above the card title, e.g. "Horizon · Commercial".
+  - Automatic (sidebar): **Handover year** read from the "Plot Handover" text ("June 2027" → 2027, Bangla digits too) and **Bedrooms offered** from the categories in the plot grid. A hidden **base type** (Land / Flat / Hotel) is copied from the Property Type.
+- **Property Categories**: **Bedrooms** and **Bathrooms** (Flat and Hotel only; optional for Hotel).
+- **Website → Properties page** (new global `properties-page`): heading, count text, no-results texts, Recently viewed on/off, trust strip numbers, bottom text + links, help box with button, page title + meta description. All texts en + bn.
+- **Front end `/projects`**: breadcrumb, "Find your address." heading, live result count, Grid / List toggle.
+  - Filters (sidebar on desktop, bottom sheet with "Show N results" on tablet / phone): keyword, category (All / Land / Flat / Hotel share), max price slider (lowest **available** price), **Bedrooms and Status only for Flat** (Bedrooms also for Hotel when a hotel category has bedrooms), Handover by (years from the properties). Active-filter chips with × and Clear all.
+  - Cards: featured image only, status badge (Flats), card label, title, location, "From ৳…" (lowest available plot / flat price; falls back to the typed Starting Price), Details. List view adds the handover year.
+  - Load more (9 at a time), no-results box, Recently viewed (from the visitor's browser), trust strip, bottom text + help box.
+  - Links like `/projects?type=flat` or `?q=Purbachal` open with that filter.
+  - Prices, availability and bedrooms are read live from the plot grid + categories, so a category price change shows without re-saving properties. The page refreshes when a property, category, template or the page texts are saved.
+- Removed on purpose (owner): sort, map view, save search, wishlist, compare, quick view, image slider, RAJUK-only switch, facing / project / area / amenities filters.
+
 ## Not built yet (plan the next steps)
-- **Front end**: home page, property listing page (/projects), the Bangla front end and language switch.
+- **Front end**: home page, the Bangla front end and language switch.
 - **Forms and leads**: newsletter, site-visit booking, email notifications for the property forms (needs an email service).
 - **Email** (no email adapter yet), **analytics**, **maps**, **payments**.
-- **Wishlist, share, compare** buttons from the design.
+- **Wishlist, share, compare** buttons and the listing map view from the design (removed for now by the owner).
 - **Security packages / hardening**, backups, deployment and production database migrations (dev uses Payload's automatic schema push).
 - **Multi-site** (not planned: single website).

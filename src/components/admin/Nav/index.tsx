@@ -93,6 +93,10 @@ export const GoldeneyeNav = async (props: ServerProps) => {
       items: [
         can('header', 'globals') && { label: 'Header', href: glob('header') },
         can('footer', 'globals') && { label: 'Footer', href: glob('footer') },
+        can('properties-page', 'globals') && {
+          label: 'Properties page',
+          href: glob('properties-page'),
+        },
         can('redirects') && { label: 'Redirects', href: col('redirects') },
         can('search') && { label: 'Search results', href: col('search') },
       ],

@@ -538,6 +538,65 @@ const run = async () => {
   )
   log(`property: Goldeneye Bay Suites (id ${bay.id}) — Hotel`)
 
+  // 4b. All properties page texts — only when nobody has saved that page yet
+  const pp = await payload.findGlobal({ slug: 'properties-page', depth: 0, locale: 'en' })
+  if (!pp?.updatedAt) {
+    const link = (label: string, url: string) => ({ link: { type: 'custom', url, label } })
+    const saved = await payload.updateGlobal({
+      slug: 'properties-page',
+      locale: 'en',
+      context,
+      data: {
+        seoLinks: [
+          link('Plots in Purbachal', '/projects?type=land'),
+          link('Apartments for sale', '/projects?type=flat'),
+          link('Hotel shares in Cox’s Bazar', '/projects?type=hotel'),
+        ],
+        cta: { enabled: true, link: { type: 'custom', url: '/contact', label: 'Get a shortlist' } },
+      } as never,
+    })
+    await payload.updateGlobal({
+      slug: 'properties-page',
+      locale: 'bn',
+      context,
+      data: {
+        heading: 'আপনার ঠিকানা খুঁজুন',
+        countText: 'টি প্রপার্টি ঢাকায় ও এর বাইরে — জমি, ফ্ল্যাট ও হোটেল শেয়ার',
+        emptyTitle: 'এই ফিল্টারে কোনো প্রপার্টি পাওয়া যায়নি।',
+        emptyText: 'বাজেট বাড়িয়ে দেখুন অথবা একটি ফিল্টার সরান।',
+        recentlyViewedHeading: 'সম্প্রতি দেখা',
+        trust: (saved.trust || []).map((row, i) => ({
+          id: row.id,
+          value: row.value,
+          text: [
+            'রাজউক অনুমোদিত প্রকল্প, প্রতিটি লিস্টিংয়ে অনুমোদন নম্বর',
+            'প্রকল্প চুক্তির তারিখে বা তার আগে হস্তান্তর',
+            'কোনো গোপন খরচ নেই — প্রাইস শিটে সব খরচ লেখা',
+            'ফিটিংসে ওয়ারেন্টি, কাঠামোতে ১০ বছর',
+          ][i] || row.text,
+        })),
+        seoHeading: 'ঢাকায় অ্যাপার্টমেন্ট ও জমি বিক্রয়',
+        seoLinks: (saved.seoLinks || []).map((row, i) => ({
+          id: row.id,
+          link: {
+            ...row.link,
+            label: ['পূর্বাচলে প্লট', 'অ্যাপার্টমেন্ট বিক্রয়', 'কক্সবাজারে হোটেল শেয়ার'][i],
+          },
+        })),
+        cta: {
+          enabled: true,
+          heading: 'কোথা থেকে শুরু করবেন বুঝতে পারছেন না?',
+          text: 'আপনার বাজেট ও পরিবারের কথা বলুন। একজন রিলেশনশিপ ম্যানেজার আপনার জন্য তিনটি অপশন বাছাই করে দেবেন।',
+          link: { ...saved.cta?.link, label: 'শর্টলিস্ট নিন' },
+        },
+        metaTitle: 'ঢাকায় প্রপার্টি বিক্রয়',
+      } as never,
+    })
+    log('properties page texts: filled (English + Bangla)')
+  } else {
+    log('properties page texts: already saved by someone — not changed')
+  }
+
   // 5. Remove demo images from older seed runs that are no longer used
   const keep = new Set<string>([...Object.values(demoImages).map((d) => d.alt), DEMO_PDF_ALT])
   const old = await payload.find({

@@ -12,6 +12,10 @@ export const revalidateProject: CollectionAfterChangeHook<Project> = ({
   req: { payload, context },
 }) => {
   if (context.disableRevalidate) return doc
+  // The All properties page lists every published property
+  if (doc._status === 'published' || previousDoc?._status === 'published') {
+    revalidatePath('/projects')
+  }
   if (doc._status === 'published' && doc.slug) {
     payload.logger.info(`Revalidating property at /projects/${doc.slug}`)
     revalidatePath(`/projects/${doc.slug}`)
@@ -31,13 +35,19 @@ export const revalidateProjectDelete: CollectionAfterDeleteHook<Project> = ({
   doc,
   req: { context },
 }) => {
-  if (!context.disableRevalidate && doc?.slug) revalidatePath(`/projects/${doc.slug}`)
+  if (!context.disableRevalidate && doc?.slug) {
+    revalidatePath(`/projects/${doc.slug}`)
+    revalidatePath('/projects')
+  }
   return doc
 }
 
 /** Categories and templates are used by every property page: refresh them all. */
 const refreshAll = (context: { disableRevalidate?: unknown }) => {
-  if (!context.disableRevalidate) revalidatePath('/projects/[slug]', 'page')
+  if (!context.disableRevalidate) {
+    revalidatePath('/projects/[slug]', 'page')
+    revalidatePath('/projects')
+  }
 }
 
 export const revalidateAllProjects: CollectionAfterChangeHook = ({ doc, req: { context } }) => {
