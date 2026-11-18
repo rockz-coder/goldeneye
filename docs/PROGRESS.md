@@ -6,7 +6,7 @@
 | 2 | Property Categories + Property Types (templates) with section blocks | Done | `phase-2` |
 | 3 | Properties collection + Property Section (plot grid) builder | Done | `phase-3` |
 | 3b | Front end: single property page sections before "Master plan" | Done | `phase-3b` |
-| 4 | Section overrides, resolver, demo seed, admin guide | Not started | |
+| 4 | Section overrides, resolver, demo seed, admin guide | Done | `phase-4` |
 
 ## Phase 1 — Setup
 
@@ -96,3 +96,35 @@ Not checked by Claude: the admin screens themselves (no admin user existed yet).
 **Checked in the browser** with TEST data: hero, facts bar, nav, overview, grid (Block A/B, roads, corner marks), picking plots, size filter, sold disabled, an edited box (own title/price), calculator maths (24 months: ৳3,93,750 like the design; with corner + 40% + 48 months: ৳1,54,688), phone width (no sideways scroll). `npm run build` pre-renders published property pages.
 
 **Not built yet on this page**: Master plan and all later sections, gallery, callback / hold forms, wishlist / share / compare buttons, Bangla version.
+
+## Phase 4 — Section overrides, resolver, demo content
+
+**Built**
+- Properties → **Page sections (overrides)** tab: a `sections` blocks field with the same 11 blocks as the templates.
+  - Only section types that exist in the chosen Property Type are offered (blocks `filterOptions`) and accepted on save.
+  - At most one block of each type per property (so one Gallery per property).
+  - Note at the top: "If you do not add a section here, the template's default content is shown."
+  - Read-only list at the top (`src/components/admin/ResolvedSections`): each section with "Using project content" / "Using template default" / "Hidden…", plus a warning for types not in the template.
+- **Resolver** `src/lib/resolveSections.ts`: `resolveSections(project, propertyType)` → ordered `{ type, data, source }` list. Rules: template order; template-hidden sections skipped; a non-empty project block replaces the template block; a project block with "Show this section" off hides it for that property; project-only types ignored.
+- **Checks**: `npm run check:resolver` (`scripts/check-resolver.ts`, 15 checks, runs with `tsx`, no test library).
+- **Demo content**: `npm run seed` (`scripts/seed.ts`, content in `scripts/seed-data.ts`), English + Bangla, safe to run twice.
+  - Templates **Land** (all 11 sections filled), **Flat** (apartment wording, Master plan hidden), **Hotel** (short page).
+  - Categories: Land 3 / 5 / 10 Katha, Flat 1200 / 1500 sqft.
+  - **Goldeneye Green Valley** (Land): Block A + Block B, road rows and road cells, corner plots, mixed statuses (box status values), one customized box (A-09 "10 Katha · lake view", own price), and its **own Gallery**.
+  - **Goldeneye Riviera** (Flat): Building 1, 5 floors × 4 apartments, uses the **template Gallery**.
+  - Marked with a **Demo content** tick (Filters → Demo content = true); images have alt text starting "Demo ·" and reuse the template's own seed images (no new image files).
+- `docs/ADMIN-GUIDE.md` (how to create a category, a template, a property, use the builder, override a section, remove demo data).
+
+**Fixed**
+- Construction progress / Related projects blocks had a fixed table name (`progress`, `related`), so templates and properties would have shared one table. Now the name includes the collection (`property_types_blocks_progress`, `projects_blocks_progress`, …). The old tables only held TEST data and were dropped.
+
+**Checked** (temporary script, then deleted): 5 / 3 / 2 demo documents after running the seed twice (no duplicates); Bangla titles and texts; counts; Green Valley resolves its own Gallery and everything else from the template; Riviera resolves the template Gallery and no Master plan; Land template has 11 sections; duplicating a template gives a new slug and is not marked demo; two FAQ sections rejected; a section type not in the template rejected. Website: both demo pages pre-render in `npm run build` and show their plot grids. Old TEST data from step 3b deleted.
+Not checked by Claude in the browser: the new admin tab itself (no admin login for Claude this time).
+
+## Not built yet (plan the next steps)
+- **Front end**: home page, property listing page, the template sections on the property page (Master plan, Gallery, Construction progress, Location, Paperwork, Payment plans, Why buy, Hold a plot, FAQ, Related projects — data and resolver are ready), the Bangla front end and language switch, page labels for flats ("apartment" instead of "plot").
+- **Forms and leads**: callback / enquiry form, hold-a-plot form, newsletter, site-visit booking, lead storage and notifications.
+- **Email** (no email adapter yet), **analytics**, **maps**, **payments**.
+- **Wishlist, share, compare** buttons from the design.
+- **Security packages / hardening**, backups, deployment and production database migrations (dev uses Payload's automatic schema push).
+- **Multi-site** (not planned: single website).

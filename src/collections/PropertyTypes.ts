@@ -4,6 +4,7 @@ import { slugField } from 'payload'
 
 import { anyone } from '../access/anyone'
 import { authenticated } from '../access/authenticated'
+import { demoField } from '../fields/demoField'
 import {
   revalidateAllProjects,
   revalidateAllProjectsDelete,
@@ -91,6 +92,7 @@ export const PropertyTypes: CollectionConfig<'property-types'> = {
         return field
       },
     }),
+    demoField,
   ],
   hooks: {
     afterChange: [revalidateAllProjects],

@@ -5,7 +5,8 @@ import { sectionBaseFields } from './shared'
 /** 4. Construction progress: overall percent, a timeline of stages and dated updates. */
 export const ConstructionProgressBlock: Block = {
   slug: 'constructionProgress',
-  dbName: 'progress', // short database table name (Postgres name length limit)
+  // Short table name per collection (Postgres 63-character limit), e.g. property_types_blocks_progress
+  dbName: ({ tableName }) => `${tableName}_blocks_progress`,
   interfaceName: 'ConstructionProgressBlock',
   labels: { singular: 'Construction progress', plural: 'Construction progress' },
   fields: [

@@ -122,3 +122,27 @@ export const useCategories = (baseType: BaseType | null): LoadState<CategoryOpti
     : null
   return useDocs(url, mapCategories)
 }
+
+/** One Property Type with its page sections (for the "resolved sections" list). */
+export const usePropertyTypeSections = (
+  id: number | string | null | undefined,
+): LoadState<
+  {
+    title?: string
+    sections?: { blockType: string; enabled?: boolean | null; [k: string]: unknown }[]
+  }[]
+> => {
+  const api = useApiBase()
+  const locale = useLocale()
+  const url = id
+    ? `${api}/property-types?${new URLSearchParams({
+        'where[id][equals]': String(id),
+        limit: '1',
+        depth: '0',
+        locale: locale?.code || 'en',
+        'select[title]': 'true',
+        'select[sections]': 'true',
+      })}`
+    : null
+  return useDocs(url, (docs) => docs as never)
+}

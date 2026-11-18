@@ -16,6 +16,8 @@ Next.js 16 + Payload CMS 3 + PostgreSQL. Built on the Payload website template (
 
 After changing collections or admin components: `npm run generate:types` and `npm run generate:importmap`.
 
+Demo content: `npm run seed` (safe to run twice; see `docs/ADMIN-GUIDE.md` to remove it). Resolver checks: `npm run check:resolver`.
+
 Project rules: see `CLAUDE.md`. Progress per phase: see `docs/PROGRESS.md`.
 
 ---

@@ -21,7 +21,7 @@ import { FolderTableCell as FolderTableCell_f9c02e79a4aed9a3924487c0cd4cafb1 } f
 import { FolderField as FolderField_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
 import { PropertyTypeButtons as PropertyTypeButtons_f1571e3bd5c8477cad392129e1f0f481 } from '@/components/admin/PropertyTypeButtons'
 import { PropertySectionBuilder as PropertySectionBuilder_b1c2fbe6f71e9d6251a6bcc26a1da169 } from '@/components/admin/PropertySectionBuilder'
-import { ComingSoonNote as ComingSoonNote_f7679670b6d6e84cf42b208817770dcc } from '@/components/admin/ComingSoonNote'
+import { ResolvedSections as ResolvedSections_5b2f125c8da0d27dcb2756ecaf5200c1 } from '@/components/admin/ResolvedSections'
 import { SectionRowLabel as SectionRowLabel_76f6ffac4c9b5e6b3dc508ff293e95b2 } from '@/components/admin/SectionRowLabel'
 import { ButtonGroupField as ButtonGroupField_4a3e89460e7fb8f238835ed4487cfea4 } from '@/components/admin/ButtonGroupField'
 import { LinkToDoc as LinkToDoc_aead06e4cbf6b2620c5c51c9ab283634 } from '@payloadcms/plugin-search/client'
@@ -58,7 +58,7 @@ export const importMap = {
   "@payloadcms/next/rsc#FolderField": FolderField_f9c02e79a4aed9a3924487c0cd4cafb1,
   "@/components/admin/PropertyTypeButtons#PropertyTypeButtons": PropertyTypeButtons_f1571e3bd5c8477cad392129e1f0f481,
   "@/components/admin/PropertySectionBuilder#PropertySectionBuilder": PropertySectionBuilder_b1c2fbe6f71e9d6251a6bcc26a1da169,
-  "@/components/admin/ComingSoonNote#ComingSoonNote": ComingSoonNote_f7679670b6d6e84cf42b208817770dcc,
+  "@/components/admin/ResolvedSections#ResolvedSections": ResolvedSections_5b2f125c8da0d27dcb2756ecaf5200c1,
   "@/components/admin/SectionRowLabel#SectionRowLabel": SectionRowLabel_76f6ffac4c9b5e6b3dc508ff293e95b2,
   "@/components/admin/ButtonGroupField#ButtonGroupField": ButtonGroupField_4a3e89460e7fb8f238835ed4487cfea4,
   "@payloadcms/plugin-search/client#LinkToDoc": LinkToDoc_aead06e4cbf6b2620c5c51c9ab283634,

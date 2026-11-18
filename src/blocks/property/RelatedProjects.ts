@@ -5,7 +5,8 @@ import { sectionBaseFields } from './shared'
 /** 11. Related projects: cards of other properties (chosen automatically later). */
 export const RelatedProjectsBlock: Block = {
   slug: 'relatedProjects',
-  dbName: 'related', // short database table name
+  // Short table name per collection, e.g. projects_blocks_related
+  dbName: ({ tableName }) => `${tableName}_blocks_related`,
   interfaceName: 'RelatedProjectsBlock',
   labels: { singular: 'Related projects', plural: 'Related projects' },
   fields: [

@@ -839,10 +839,32 @@ export interface Project {
     | boolean
     | null;
   /**
+   * One of each type at most. Only types that exist in the chosen Property Type can be added.
+   */
+  sections?:
+    | (
+        | MasterPlanBlock
+        | PlotLayoutsBlock
+        | GalleryBlock
+        | ConstructionProgressBlock
+        | LocationBlock
+        | PaperworkBlock
+        | PaymentPlansBlock
+        | WhyBuyBlock
+        | HoldPlotBlock
+        | FaqBlock
+        | RelatedProjectsBlock
+      )[]
+    | null;
+  /**
    * When enabled, the slug will auto-generate from the title field on save and autosave.
    */
   generateSlug?: boolean | null;
   slug: string;
+  /**
+   * Created by "npm run seed". Safe to delete.
+   */
+  demo?: boolean | null;
   totalCount?: number | null;
   availableCount?: number | null;
   reservedCount?: number | null;
@@ -888,6 +910,10 @@ export interface PropertyType {
    */
   generateSlug?: boolean | null;
   slug: string;
+  /**
+   * Created by "npm run seed". Safe to delete.
+   */
+  demo?: boolean | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -1170,6 +1196,10 @@ export interface PropertyCategory {
   price?: number | null;
   roadFt?: number | null;
   cornerPremium?: boolean | null;
+  /**
+   * Created by "npm run seed". Safe to delete.
+   */
+  demo?: boolean | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -1799,24 +1829,6 @@ export interface ProjectsSelect<T extends boolean = true> {
             };
       };
   propertySection?: T;
-  generateSlug?: T;
-  slug?: T;
-  totalCount?: T;
-  availableCount?: T;
-  reservedCount?: T;
-  soldCount?: T;
-  minPrice?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  _status?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "property-types_select".
- */
-export interface PropertyTypesSelect<T extends boolean = true> {
-  title?: T;
-  baseType?: T;
   sections?:
     | T
     | {
@@ -1834,8 +1846,15 @@ export interface PropertyTypesSelect<T extends boolean = true> {
       };
   generateSlug?: T;
   slug?: T;
+  demo?: T;
+  totalCount?: T;
+  availableCount?: T;
+  reservedCount?: T;
+  soldCount?: T;
+  minPrice?: T;
   updatedAt?: T;
   createdAt?: T;
+  _status?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -2074,6 +2093,34 @@ export interface RelatedProjectsBlockSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "property-types_select".
+ */
+export interface PropertyTypesSelect<T extends boolean = true> {
+  title?: T;
+  baseType?: T;
+  sections?:
+    | T
+    | {
+        masterPlan?: T | MasterPlanBlockSelect<T>;
+        plotLayouts?: T | PlotLayoutsBlockSelect<T>;
+        gallery?: T | GalleryBlockSelect<T>;
+        constructionProgress?: T | ConstructionProgressBlockSelect<T>;
+        location?: T | LocationBlockSelect<T>;
+        paperwork?: T | PaperworkBlockSelect<T>;
+        paymentPlans?: T | PaymentPlansBlockSelect<T>;
+        whyBuy?: T | WhyBuyBlockSelect<T>;
+        holdPlot?: T | HoldPlotBlockSelect<T>;
+        faq?: T | FaqBlockSelect<T>;
+        relatedProjects?: T | RelatedProjectsBlockSelect<T>;
+      };
+  generateSlug?: T;
+  slug?: T;
+  demo?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "property-categories_select".
  */
 export interface PropertyCategoriesSelect<T extends boolean = true> {
@@ -2086,6 +2133,7 @@ export interface PropertyCategoriesSelect<T extends boolean = true> {
   price?: T;
   roadFt?: T;
   cornerPremium?: T;
+  demo?: T;
   updatedAt?: T;
   createdAt?: T;
 }

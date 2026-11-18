@@ -10,12 +10,15 @@ import { computeSectionCounts } from './hooks/computeSectionCounts'
 import { revalidateProject, revalidateProjectDelete } from './hooks/revalidateProject'
 import { generatePreviewPath } from '../../utilities/generatePreviewPath'
 import { validatePropertySection } from './validatePropertySection'
+import { sectionsFilterOptions, validateSectionOverrides } from './sectionOverrides'
+import { propertySectionBlocks } from '../../blocks/property'
+import { demoField } from '../../fields/demoField'
 
 /**
  * Goldeneye: Properties (projects). One document = one property page.
  * - Details tab: hero, stats strip and the first content section
  * - Property Section tab: the plot grid builder (blocks/tabs of boxes)
- * - Page sections (overrides) tab: Phase 4
+ * - Page sections (overrides) tab: this property's own version of template sections
  */
 export const Projects: CollectionConfig<'projects'> = {
   slug: 'projects',
@@ -247,17 +250,36 @@ export const Projects: CollectionConfig<'projects'> = {
             },
           ],
         },
-        /* ---------------- Page sections (overrides) — Phase 4 ---------------- */
+        /* ---------------- Page sections (overrides) ---------------- */
         {
           label: 'Page sections (overrides)',
+          description:
+            'If you do not add a section here, the template’s default content is shown. Add a section only to give this property its own version (for example its own Gallery).',
           fields: [
             {
-              name: 'sectionsNote',
+              // Read-only list: which sections the page shows and where each one comes from
+              name: 'resolvedSections',
               type: 'ui',
               admin: {
                 components: {
-                  Field: '@/components/admin/ComingSoonNote#ComingSoonNote',
+                  Field: '@/components/admin/ResolvedSections#ResolvedSections',
                 },
+              },
+            },
+            {
+              name: 'sections',
+              type: 'blocks',
+              label: 'This property’s own sections',
+              labels: { singular: 'Section', plural: 'Sections' },
+              blocks: propertySectionBlocks,
+              // Only section types that the chosen Property Type (template) has
+              filterOptions: sectionsFilterOptions,
+              // One block of each type (so one Gallery per property), only template types
+              validate: validateSectionOverrides,
+              admin: {
+                initCollapsed: true,
+                description:
+                  'One of each type at most. Only types that exist in the chosen Property Type can be added.',
               },
             },
           ],
@@ -266,6 +288,7 @@ export const Projects: CollectionConfig<'projects'> = {
     },
     /* ---------------- Sidebar ---------------- */
     slugField({ position: 'sidebar', slugify: englishSlugify }),
+    demoField,
     {
       type: 'collapsible',
       label: 'Plot counts (automatic)',

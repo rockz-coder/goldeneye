@@ -2,6 +2,7 @@ import type { CollectionConfig } from 'payload'
 
 import { anyone } from '../access/anyone'
 import { authenticated } from '../access/authenticated'
+import { demoField } from '../fields/demoField'
 import {
   revalidateAllProjects,
   revalidateAllProjectsDelete,
@@ -145,6 +146,7 @@ export const PropertyCategories: CollectionConfig<'property-categories'> = {
         },
       ],
     },
+    demoField,
   ],
   hooks: {
     afterChange: [revalidateAllProjects],
