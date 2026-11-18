@@ -26,3 +26,6 @@ project-sources/
 
 # TypeScript build cache
 tsconfig.tsbuildinfo
+
+# Local demo images for npm run seed (from the design files, never commit)
+/.seed-images/

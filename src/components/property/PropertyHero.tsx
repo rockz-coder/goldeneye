@@ -6,7 +6,9 @@ import type { Project } from '@/payload-types'
 import { Media } from '@/components/Media'
 import { ArrowIcon } from '@/Header/icons'
 
-import { propertyStrings as t } from './strings'
+import type { BaseType } from '@/lib/property/constants'
+
+import { getPropertyStrings } from './strings'
 
 const badgeStyles = [
   'bg-ge-gold text-ge-ink font-bold',
@@ -15,10 +17,12 @@ const badgeStyles = [
 ]
 
 /** Goldeneye: full-width hero of the property page (design: HERO). */
-export const PropertyHero: React.FC<{ project: Project; hasPlots: boolean }> = ({
-  project,
-  hasPlots,
-}) => {
+export const PropertyHero: React.FC<{
+  project: Project
+  hasPlots: boolean
+  baseType: BaseType | null
+}> = ({ project, hasPlots, baseType }) => {
+  const t = getPropertyStrings(baseType)
   const badges = project.heroBadges || []
 
   return (

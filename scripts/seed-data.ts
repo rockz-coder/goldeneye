@@ -1,19 +1,46 @@
 /**
- * Goldeneye: demo content for `npm run seed` (English + Bangla).
+ * Goldeneye: demo content for `npm run seed` (English + Bangla), taken from the
+ * Green Valley design and adapted for Flat and Hotel.
  * `l(en, bn)` marks a translated text; the seed writes English first, then Bangla.
  */
 
 export type L = { __l: true; en: string; bn: string }
 export const l = (en: string, bn: string): L => ({ __l: true, en, bn })
 
-/** Images (taken from the Payload template's own seed images). */
+/**
+ * Demo images. `file` is looked for in `.seed-images/` (design photos, git-ignored);
+ * if it is missing, `fallback` from the template's own seed images is used.
+ */
 export const demoImages = {
-  hero: { file: 'image-hero1.webp', alt: 'Demo · aerial view of a township' },
-  one: { file: 'image-post1.webp', alt: 'Demo · photo 1' },
-  two: { file: 'image-post2.webp', alt: 'Demo · photo 2' },
-  three: { file: 'image-post3.webp', alt: 'Demo · photo 3' },
+  aerial: {
+    file: 'aerial.jpg',
+    fallback: 'image-hero1.webp',
+    alt: 'Demo · aerial view of plots and roads',
+  },
+  masterplan: {
+    file: 'masterplan.jpg',
+    fallback: 'image-post2.webp',
+    alt: 'Demo · township master plan',
+  },
+  towers: {
+    file: 'towers.jpg',
+    fallback: 'image-post1.webp',
+    alt: 'Demo · lakeside apartment towers',
+  },
+  villa: { file: 'villa.jpg', fallback: 'image-post3.webp', alt: 'Demo · villa at dusk' },
+  interior: {
+    file: 'interior.jpg',
+    fallback: 'image-post2.webp',
+    alt: 'Demo · apartment interior',
+  },
+  tower: { file: 'tower.jpg', fallback: 'image-post1.webp', alt: 'Demo · tower at sunset' },
 } as const
 export type ImageKey = keyof typeof demoImages
+
+type Img = { __img: ImageKey }
+export const img = (key: ImageKey): Img => ({ __img: key })
+/** A reference to a demo category, replaced by its id when seeding. */
+export const catRef = (key: string) => ({ __cat: key })
 
 /* ------------------------------------------------------------------ */
 /* Categories                                                          */
@@ -76,19 +103,39 @@ export const demoCategories = [
     price: 12000000,
     status: 'available',
   },
+  {
+    key: 'hotel-studio',
+    baseType: 'hotel',
+    title: l('Studio room', 'স্টুডিও রুম'),
+    chipLabel: l('Studio', 'স্টুডিও'),
+    sizeSq: 450,
+    facing: l('Hill view', 'পাহাড়মুখী'),
+    price: 4500000,
+    status: 'available',
+  },
+  {
+    key: 'hotel-suite',
+    baseType: 'hotel',
+    title: l('Sea-view suite', 'সমুদ্রমুখী স্যুট'),
+    chipLabel: l('Suite', 'স্যুট'),
+    sizeSq: 750,
+    facing: l('Sea view', 'সমুদ্রমুখী'),
+    price: 8000000,
+    status: 'available',
+  },
 ] as const
 export type CategoryKey = (typeof demoCategories)[number]['key']
 
 /* ------------------------------------------------------------------ */
-/* Template sections                                                   */
+/* Shared bits                                                         */
 /* ------------------------------------------------------------------ */
 
-type Img = { __img: ImageKey }
-export const img = (key: ImageKey): Img => ({ __img: key })
-
-const paperworkItems = [
+const paperworkItems = (kind: 'land' | 'flat' | 'hotel') => [
   {
-    title: l('RAJUK layout approval', 'রাজউক লে-আউট অনুমোদন'),
+    title:
+      kind === 'land'
+        ? l('RAJUK layout approval', 'রাজউক লে-আউট অনুমোদন')
+        : l('RAJUK building approval', 'রাজউক ভবন নকশা অনুমোদন'),
     description: l('Ref [____]', 'রেফ [____]'),
     status: 'verified',
   },
@@ -99,11 +146,17 @@ const paperworkItems = [
     status: 'verified',
   },
   { title: l('Mutation & DCR', 'নামজারি ও ডিসিআর'), status: 'verified' },
-  {
-    title: l('Soil test report', 'মাটি পরীক্ষার রিপোর্ট'),
-    description: l('All blocks', 'সব ব্লক'),
-    status: 'verified',
-  },
+  kind === 'land'
+    ? {
+        title: l('Soil test report', 'মাটি পরীক্ষার রিপোর্ট'),
+        description: l('All 6 blocks', '৬টি ব্লকেরই'),
+        status: 'verified',
+      }
+    : {
+        title: l('Structural design (BNBC)', 'কাঠামোগত নকশা (বিএনবিসি)'),
+        description: l('Signed by the structural engineer', 'কাঠামো প্রকৌশলীর স্বাক্ষরসহ'),
+        status: 'verified',
+      },
   {
     title: l('Non-encumbrance certificate', 'দায়মুক্তি সনদ'),
     description: l('No liens or loans', 'কোনো দায় বা ঋণ নেই'),
@@ -111,7 +164,7 @@ const paperworkItems = [
   },
 ]
 
-const paymentPlans = (unit: 'plot' | 'apartment') => [
+const paymentPlans = (unit: string, unitBn: string) => [
   {
     label: l('One-time payment', 'এককালীন পরিশোধ'),
     title: l('5% discount', '৫% ছাড়'),
@@ -133,7 +186,7 @@ const paymentPlans = (unit: 'plot' | 'apartment') => [
     highlighted: true,
     description: l(
       `10% booking, 20% down, the rest of the ${unit} price in 24 interest-free instalments.`,
-      '১০% বুকিং, ২০% ডাউন পেমেন্ট, বাকিটা ২৪টি সুদমুক্ত কিস্তিতে।',
+      `১০% বুকিং, ২০% ডাউন পেমেন্ট, ${unitBn}র বাকি দাম ২৪টি সুদমুক্ত কিস্তিতে।`,
     ),
   },
   {
@@ -150,92 +203,25 @@ const paymentPlans = (unit: 'plot' | 'apartment') => [
   },
 ]
 
-const faq = (kind: 'land' | 'flat' | 'hotel') =>
-  kind === 'land'
-    ? [
-        {
-          question: l('When can I start building my house?', 'কখন বাড়ি নির্মাণ শুরু করতে পারব?'),
-          answer: l(
-            'As soon as your plot is registered in your name. Utilities are already underground, so you only need your building plan approved.',
-            'প্লট আপনার নামে রেজিস্ট্রি হওয়ার পরপরই। ইউটিলিটি লাইন আগেই মাটির নিচে বসানো, তাই শুধু ভবনের নকশা অনুমোদন লাগবে।',
-          ),
-        },
-        {
-          question: l('Is the corner premium negotiable?', 'কর্নার প্রিমিয়াম কি আলোচনাসাপেক্ষ?'),
-          answer: l(
-            'The 10% corner premium is fixed for all buyers. You can choose a non-corner plot in the same block instead.',
-            '১০% কর্নার প্রিমিয়াম সবার জন্য নির্দিষ্ট। চাইলে একই ব্লকে নন-কর্নার প্লট বেছে নিতে পারেন।',
-          ),
-        },
-        {
-          question: l(
-            'Can I see the land documents before booking?',
-            'বুকিংয়ের আগে কি জমির কাগজপত্র দেখা যাবে?',
-          ),
-          answer: l(
-            'Yes. Every document listed above is shared with you and your lawyer before you pay booking money.',
-            'হ্যাঁ। বুকিং মানি দেওয়ার আগেই উপরের সব কাগজ আপনাকে ও আপনার আইনজীবীকে দেখানো হয়।',
-          ),
-        },
-        {
-          question: l('What are the registration costs?', 'রেজিস্ট্রেশন খরচ কত?'),
-          answer: l(
-            'Government fees, stamp duty and taxes are paid by the buyer at registration. We give you a written estimate with your price sheet.',
-            'সরকারি ফি, স্ট্যাম্প ডিউটি ও কর ক্রেতা রেজিস্ট্রেশনের সময় দেন। মূল্যতালিকার সঙ্গে লিখিত হিসাব দেওয়া হয়।',
-          ),
-        },
-      ]
-    : kind === 'flat'
-      ? [
-          {
-            question: l('When is handover?', 'হস্তান্তর কবে?'),
-            answer: l(
-              'Handover is planned for December 2027, with a 6-month grace period written in your agreement.',
-              'ডিসেম্বর ২০২৭-এ হস্তান্তরের পরিকল্পনা, চুক্তিতে ৬ মাসের অতিরিক্ত সময় উল্লেখ আছে।',
-            ),
-          },
-          {
-            question: l('Is a parking space included?', 'পার্কিং কি অন্তর্ভুক্ত?'),
-            answer: l(
-              'Every apartment comes with one covered parking space in the basement.',
-              'প্রতিটি অ্যাপার্টমেন্টের সঙ্গে বেসমেন্টে একটি পার্কিং স্পেস থাকছে।',
-            ),
-          },
-          {
-            question: l('Can I change the interior layout?', 'ভেতরের নকশা কি বদলানো যাবে?'),
-            answer: l(
-              'Small changes are possible until the brick work of your floor starts.',
-              'আপনার ফ্লোরের ইটের কাজ শুরুর আগে ছোট পরিবর্তন সম্ভব।',
-            ),
-          },
-        ]
-      : [
-          {
-            question: l('How does the room income work?', 'রুম থেকে আয় কীভাবে হয়?'),
-            answer: l(
-              'Rooms are run by a hotel operator. Owners receive a share of the room income every quarter.',
-              'একটি হোটেল অপারেটর রুম পরিচালনা করে; মালিকরা প্রতি তিন মাসে আয়ের অংশ পান।',
-            ),
-          },
-          {
-            question: l('Can I stay in my own room?', 'নিজের রুমে কি থাকা যাবে?'),
-            answer: l(
-              'Yes, up to 14 nights a year at no cost.',
-              'হ্যাঁ, বছরে ১৪ রাত পর্যন্ত বিনামূল্যে।',
-            ),
-          },
-        ]
+const stats = [
+  { value: '17', label: l('years', 'বছর') },
+  { value: '12', label: l('handed over', 'হস্তান্তরিত') },
+  { value: '2,500+', label: l('families', 'পরিবার') },
+]
 
-/** Land template: every section, with full content. */
+/* ------------------------------------------------------------------ */
+/* LAND template (Green Valley design)                                 */
+/* ------------------------------------------------------------------ */
+
 export const landSections = [
   {
     blockType: 'masterPlan',
     enabled: true,
     heading: l('Master plan', 'মাস্টার প্ল্যান'),
-    image: img('two'),
+    image: img('masterplan'),
     caption: l(
-      'Township plan with blocks around a central lake',
-      'কেন্দ্রীয় লেকের চারপাশে ব্লকসহ টাউনশিপ নকশা',
+      'Master plan with six blocks around a central lake',
+      'কেন্দ্রীয় লেকের চারপাশে ছয় ব্লকের মাস্টার প্ল্যান',
     ),
     hotspots: [
       {
@@ -253,14 +239,20 @@ export const landSections = [
         label: l('Block A · lakeside', 'ব্লক এ · লেকের পাশে'),
         x: 30,
         y: 22,
-        note: l('5 & 10 katha plots on the 40-ft avenue.', '৪০ ফুট অ্যাভিনিউতে ৫ ও ১০ কাঠার প্লট।'),
+        note: l(
+          '5 & 10 katha plots on the 40-ft avenue. ৳45 Lakh / katha.',
+          '৪০ ফুট অ্যাভিনিউতে ৫ ও ১০ কাঠার প্লট। ৳৪৫ লাখ / কাঠা।',
+        ),
       },
       {
-        marker: 'B',
-        label: l('Block B · family block', 'ব্লক বি · পারিবারিক ব্লক'),
+        marker: 'D',
+        label: l('Block D · family block', 'ব্লক ডি · পারিবারিক ব্লক'),
         x: 70,
         y: 76,
-        note: l('Beside the school plot and mosque.', 'স্কুল প্লট ও মসজিদের পাশে।'),
+        note: l(
+          'Beside the school plot and mosque. ৳40 Lakh / katha.',
+          'স্কুল প্লট ও মসজিদের পাশে। ৳৪০ লাখ / কাঠা।',
+        ),
       },
       {
         marker: '2',
@@ -274,6 +266,10 @@ export const landSections = [
       },
     ],
     brochureLabel: l('Download brochure (PDF)', 'ব্রোশিওর ডাউনলোড (পিডিএফ)'),
+    brochureText: l(
+      '32 pages: master plan, plot price list, documents and payment plans. We’ll send it to your WhatsApp too.',
+      '৩২ পৃষ্ঠা: মাস্টার প্ল্যান, প্লটের মূল্যতালিকা, কাগজপত্র ও পেমেন্ট প্ল্যান। আপনার হোয়াটসঅ্যাপেও পাঠানো হবে।',
+    ),
   },
   {
     blockType: 'plotLayouts',
@@ -282,30 +278,36 @@ export const landSections = [
     items: [
       {
         tabLabel: l('3 katha', '৩ কাঠা'),
-        title: l('3 katha plot · 36 × 60 ft', '৩ কাঠা প্লট · ৩৬ × ৬০ ফুট'),
+        frontFt: 36,
+        depthFt: 60,
+        buildable: l('≈ 1,300 sqft / floor', '≈ ১,৩০০ বর্গফুট / তলা'),
+        roadLabel: l('25 ft road', '২৫ ফুট রাস্তা'),
         size: l('2,160 sqft', '২,১৬০ বর্গফুট'),
-        notes: l(
-          '4–5 storey family home. FAR 2.75 · 60% coverage. Faces a 25 ft road.',
-          '৪–৫ তলা পারিবারিক বাড়ি। এফএআর ২.৭৫ · ৬০% কভারেজ। ২৫ ফুট রাস্তার পাশে।',
-        ),
+        home: l('4–5 storey family home', '৪–৫ তলা পারিবারিক বাড়ি'),
+        far: l('FAR 2.75 · 60% coverage', 'এফএআর ২.৭৫ · ৬০% কভারেজ'),
+        category: catRef('land-3'),
       },
       {
         tabLabel: l('5 katha', '৫ কাঠা'),
-        title: l('5 katha plot · 50 × 72 ft', '৫ কাঠা প্লট · ৫০ × ৭২ ফুট'),
+        frontFt: 50,
+        depthFt: 72,
+        buildable: l('≈ 2,100 sqft / floor', '≈ ২,১০০ বর্গফুট / তলা'),
+        roadLabel: l('40 ft avenue', '৪০ ফুট অ্যাভিনিউ'),
         size: l('3,600 sqft', '৩,৬০০ বর্গফুট'),
-        notes: l(
-          '6-storey or duplex villa. FAR 3.0 · 60% coverage. Faces the 40 ft avenue.',
-          '৬ তলা বা ডুপ্লেক্স ভিলা। এফএআর ৩.০ · ৬০% কভারেজ। ৪০ ফুট অ্যাভিনিউর পাশে।',
-        ),
+        home: l('6-storey or duplex villa', '৬ তলা বা ডুপ্লেক্স ভিলা'),
+        far: l('FAR 3.0 · 60% coverage', 'এফএআর ৩.০ · ৬০% কভারেজ'),
+        category: catRef('land-5'),
       },
       {
         tabLabel: l('10 katha', '১০ কাঠা'),
-        title: l('10 katha plot · 80 × 90 ft', '১০ কাঠা প্লট · ৮০ × ৯০ ফুট'),
+        frontFt: 80,
+        depthFt: 90,
+        buildable: l('≈ 4,300 sqft / floor', '≈ ৪,৩০০ বর্গফুট / তলা'),
+        roadLabel: l('40 ft avenue', '৪০ ফুট অ্যাভিনিউ'),
         size: l('7,200 sqft', '৭,২০০ বর্গফুট'),
-        notes: l(
-          'Villa with garden or 8-storey building. FAR 3.25 · 55% coverage.',
-          'বাগানসহ ভিলা বা ৮ তলা ভবন। এফএআর ৩.২৫ · ৫৫% কভারেজ।',
-        ),
+        home: l('Villa with garden or 8-storey', 'বাগানসহ ভিলা বা ৮ তলা'),
+        far: l('FAR 3.25 · 55% coverage', 'এফএআর ৩.২৫ · ৫৫% কভারেজ'),
+        category: catRef('land-10'),
       },
     ],
   },
@@ -315,21 +317,50 @@ export const landSections = [
     heading: l('Gallery', 'গ্যালারি'),
     images: [
       {
-        image: img('hero'),
-        caption: l('Aerial view (template photo)', 'আকাশ থেকে দৃশ্য (টেমপ্লেট ছবি)'),
+        image: img('aerial'),
+        caption: l('Aerial view of plots and roads', 'প্লট ও রাস্তার আকাশ থেকে দৃশ্য'),
         category: 'aerial',
+        size: 'large',
       },
       {
-        image: img('one'),
-        caption: l('Paved avenue (template photo)', 'পাকা অ্যাভিনিউ (টেমপ্লেট ছবি)'),
+        image: img('masterplan'),
+        caption: l('Master plan rendering', 'মাস্টার প্ল্যানের রেন্ডারিং'),
+        category: 'aerial',
+        size: 'normal',
+      },
+      {
+        image: img('towers'),
+        caption: l('Lake park concept', 'লেক পার্কের ধারণাচিত্র'),
         category: 'exterior',
+        size: 'normal',
+      },
+      {
+        image: img('villa'),
+        caption: l('Sample villa built on a 10 katha plot', '১০ কাঠা প্লটে নির্মিত নমুনা ভিলা'),
+        category: 'exterior',
+        size: 'normal',
+      },
+      {
+        image: img('interior'),
+        caption: l('Sample villa interior', 'নমুনা ভিলার ভেতর'),
+        category: 'interior',
+        size: 'wide',
+      },
+      {
+        image: img('aerial'),
+        caption: l('Demarcated plots ready for handover', 'হস্তান্তরের জন্য প্রস্তুত সীমানা চিহ্নিত প্লট'),
+        category: 'handover',
+        size: 'normal',
       },
     ],
     videoTitle: l('Fly over the township', 'টাউনশিপের উপর দিয়ে উড়ে দেখুন'),
     videoText: l(
-      'A 3-minute drone film plus a 360° walk of the lake park.',
-      '৩ মিনিটের ড্রোন ভিডিও ও লেক পার্কের ৩৬০° ভ্রমণ।',
+      'A 3-minute drone film shot in October 2026, plus a 360° walk of the lake park.',
+      'অক্টোবর ২০২৬-এ ধারণ করা ৩ মিনিটের ড্রোন ভিডিও ও লেক পার্কের ৩৬০° ভ্রমণ।',
     ),
+    videoUrl: 'https://www.youtube.com/',
+    tourUrl: 'https://www.google.com/maps',
+    videoPoster: img('aerial'),
   },
   {
     blockType: 'constructionProgress',
@@ -341,28 +372,30 @@ export const landSections = [
       {
         title: l('Main avenue paving complete', 'প্রধান অ্যাভিনিউ পাকা সম্পন্ন'),
         status: 'inProgress',
-        date: '2026-10-01T00:00:00.000Z',
+        date: '2026-10-22T00:00:00.000Z',
         text: l(
-          'All 40-ft roads paved; street lights energised in Blocks A–C.',
-          'সব ৪০ ফুট রাস্তা পাকা; ব্লক এ–সি-তে রাস্তার বাতি চালু।',
+          'All 40-ft roads paved; street lights energised in Blocks A–C. Lake park planting 60% done.',
+          'সব ৪০ ফুট রাস্তা পাকা; ব্লক এ–সি-তে রাস্তার বাতি চালু। লেক পার্কে গাছ লাগানো ৬০% সম্পন্ন।',
         ),
+        photo: img('aerial'),
       },
       {
         title: l('Underground utilities laid', 'ভূগর্ভস্থ ইউটিলিটি স্থাপন'),
         status: 'done',
         date: '2026-06-01T00:00:00.000Z',
         text: l(
-          'Electricity and water lines installed before paving — no road cutting later.',
-          'রাস্তা পাকার আগেই বিদ্যুৎ ও পানির লাইন — পরে রাস্তা কাটতে হবে না।',
+          'DESCO-approved electricity and water lines installed before paving — no road cutting later.',
+          'রাস্তা পাকার আগেই ডেসকো অনুমোদিত বিদ্যুৎ ও পানির লাইন — পরে রাস্তা কাটতে হবে না।',
         ),
+        photo: img('masterplan'),
       },
       {
         title: l('Land filling & compaction', 'মাটি ভরাট ও কম্প্যাকশন'),
         status: 'done',
         date: '2025-08-01T00:00:00.000Z',
         text: l(
-          'Filled to 2 ft above the highest recorded flood level.',
-          'সর্বোচ্চ বন্যার স্তরের ২ ফুট উপরে ভরাট।',
+          'Filled to 2 ft above the highest recorded flood level, with soil-test reports for every block.',
+          'সর্বোচ্চ বন্যার স্তরের ২ ফুট উপরে ভরাট, প্রতিটি ব্লকের মাটি পরীক্ষার রিপোর্টসহ।',
         ),
       },
       {
@@ -375,13 +408,6 @@ export const landSections = [
         ),
       },
     ],
-    updates: [
-      {
-        date: '2026-10-22T00:00:00.000Z',
-        text: l('Lake park planting is 60% done.', 'লেক পার্কে গাছ লাগানো ৬০% সম্পন্ন।'),
-        photos: [img('one')],
-      },
-    ],
   },
   {
     blockType: 'location',
@@ -390,7 +416,6 @@ export const landSections = [
     address: l('Kanchan, Purbachal New Town, Dhaka', 'কাঞ্চন, পূর্বাচল নতুন শহর, ঢাকা'),
     latitude: 23.8414,
     longitude: 90.5146,
-    directionsUrl: 'https://maps.google.com/?q=23.8414,90.5146',
     nearbyPlaces: [
       {
         name: l('300-ft Expressway', '৩০০ ফুট এক্সপ্রেসওয়ে'),
@@ -408,6 +433,11 @@ export const landSections = [
         note: l('Health · 10 min drive', 'স্বাস্থ্য · ১০ মিনিট'),
       },
       {
+        name: l('Kuril / Jamuna Future Park', 'কুড়িল / যমুনা ফিউচার পার্ক'),
+        distance: l('14 km', '১৪ কিমি'),
+        note: l('Shopping · 25 min drive', 'কেনাকাটা · ২৫ মিনিট'),
+      },
+      {
         name: l('Hazrat Shahjalal Airport', 'হযরত শাহজালাল বিমানবন্দর'),
         distance: l('16 km', '১৬ কিমি'),
         note: l('Travel · 30 min drive', 'যাতায়াত · ৩০ মিনিট'),
@@ -419,16 +449,17 @@ export const landSections = [
     enabled: true,
     heading: l('The paperwork, out in the open.', 'সব কাগজপত্র, খোলামেলা।'),
     eyebrow: l('Specifications & legal', 'স্পেসিফিকেশন ও আইনি'),
-    items: paperworkItems,
+    checklistLabel: l('Buyer’s checklist (PDF)', 'ক্রেতার চেকলিস্ট (পিডিএফ)'),
+    items: paperworkItems('land'),
   },
   {
     blockType: 'paymentPlans',
     enabled: true,
     heading: l('Payment plans', 'পেমেন্ট প্ল্যান'),
-    plans: paymentPlans('plot'),
+    plans: paymentPlans('plot', 'প্লট'),
     note: l(
-      'Land loans available from partner banks (placeholder).',
-      'অংশীদার ব্যাংক থেকে জমি ঋণ পাওয়া যায় (উদাহরণ)।',
+      'Land loans available from Northbridge Bank, Delta Home Finance and Riverline Bank (placeholder partners).',
+      'নর্থব্রিজ ব্যাংক, ডেল্টা হোম ফাইন্যান্স ও রিভারলাইন ব্যাংক থেকে জমি ঋণ পাওয়া যায় (উদাহরণ)।',
     ),
   },
   {
@@ -444,31 +475,33 @@ export const landSections = [
       },
       {
         text: l(
-          'Planned metro rail and diplomatic zone nearby (plans may change).',
-          'কাছেই পরিকল্পিত মেট্রোরেল ও কূটনৈতিক এলাকা (পরিকল্পনা বদলাতে পারে)।',
+          'Planned metro rail and diplomatic zone nearby (government plans; timelines may change).',
+          'কাছেই পরিকল্পিত মেট্রোরেল ও কূটনৈতিক এলাকা (সরকারি পরিকল্পনা; সময় বদলাতে পারে)।',
         ),
       },
       {
         text: l(
-          'Ready infrastructure: you can build immediately.',
-          'প্রস্তুত অবকাঠামো: এখনই নির্মাণ শুরু করা যায়।',
+          'Ready infrastructure means you can build immediately — no waiting for roads.',
+          'প্রস্তুত অবকাঠামো, তাই এখনই নির্মাণ শুরু করা যায় — রাস্তার অপেক্ষা নেই।',
+        ),
+      },
+      {
+        text: l(
+          'Price-trend data: [add verified Purbachal land-price figures].',
+          'মূল্যপ্রবণতা: [যাচাইকৃত পূর্বাচলের জমির দাম যোগ করুন]।',
         ),
       },
     ],
     testimonial: {
-      label: l('From our owners', 'আমাদের মালিকদের কথা'),
+      label: l('From Green Valley owners', 'গ্রিন ভ্যালির মালিকদের কথা'),
       quote: l(
-        'Clean title, clear boundaries and roads already built.',
-        'পরিষ্কার মালিকানা, স্পষ্ট সীমানা আর তৈরি রাস্তা।',
+        'Clean title, clear boundaries and roads already built. The first plot in my family that didn’t come with a court case.',
+        'পরিষ্কার মালিকানা, স্পষ্ট সীমানা আর তৈরি রাস্তা। আমাদের পরিবারের প্রথম প্লট যেটা নিয়ে কোনো মামলা হয়নি।',
       ),
-      name: l('Demo owner', 'ডেমো মালিক'),
+      name: l('Dr. Nasreen Akter', 'ডা. নাসরীন আক্তার'),
       role: l('5 katha, Block A', '৫ কাঠা, ব্লক এ'),
     },
-    stats: [
-      { value: '17', label: l('years', 'বছর') },
-      { value: '12', label: l('handed over', 'হস্তান্তরিত') },
-      { value: '2,500+', label: l('families', 'পরিবার') },
-    ],
+    stats,
   },
   {
     blockType: 'holdPlot',
@@ -481,7 +514,44 @@ export const landSections = [
     holdHours: 72,
     buttonLabel: l('Hold this plot', 'প্লটটি ধরে রাখুন'),
   },
-  { blockType: 'faq', enabled: true, heading: l('FAQ', 'সাধারণ প্রশ্ন'), items: faq('land') },
+  {
+    blockType: 'faq',
+    enabled: true,
+    heading: l('FAQ', 'সাধারণ প্রশ্ন'),
+    items: [
+      {
+        question: l('When can I start building my house?', 'কখন বাড়ি নির্মাণ শুরু করতে পারব?'),
+        answer: l(
+          'As soon as your plot is registered in your name. Utilities are already underground, so you only need your building plan approved.',
+          'প্লট আপনার নামে রেজিস্ট্রি হওয়ার পরপরই। ইউটিলিটি লাইন আগেই মাটির নিচে বসানো, তাই শুধু ভবনের নকশা অনুমোদন লাগবে।',
+        ),
+      },
+      {
+        question: l('Is the corner premium negotiable?', 'কর্নার প্রিমিয়াম কি আলোচনাসাপেক্ষ?'),
+        answer: l(
+          'The 10% corner premium is fixed across all buyers. You can choose a non-corner plot in the same block instead.',
+          '১০% কর্নার প্রিমিয়াম সবার জন্য নির্দিষ্ট। চাইলে একই ব্লকে নন-কর্নার প্লট বেছে নিতে পারেন।',
+        ),
+      },
+      {
+        question: l(
+          'Can I see the land documents before booking?',
+          'বুকিংয়ের আগে কি জমির কাগজপত্র দেখা যাবে?',
+        ),
+        answer: l(
+          'Yes. Every document listed above is shared with you and your lawyer before you pay booking money.',
+          'হ্যাঁ। বুকিং মানি দেওয়ার আগেই উপরের সব কাগজ আপনাকে ও আপনার আইনজীবীকে দেখানো হয়।',
+        ),
+      },
+      {
+        question: l('What are the registration costs?', 'রেজিস্ট্রেশন খরচ কত?'),
+        answer: l(
+          'Government registration fees, stamp duty and taxes are paid by the buyer at registration. We give you a written estimate with your price sheet.',
+          'সরকারি রেজিস্ট্রেশন ফি, স্ট্যাম্প ডিউটি ও কর ক্রেতা রেজিস্ট্রেশনের সময় দেন। মূল্যতালিকার সঙ্গে লিখিত হিসাব দেওয়া হয়।',
+        ),
+      },
+    ],
+  },
   {
     blockType: 'relatedProjects',
     enabled: true,
@@ -490,73 +560,547 @@ export const landSections = [
   },
 ]
 
-/** Flat template: same blocks with apartment wording; master plan switched off. */
-export const flatSections = landSections.map((block) => {
-  switch (block.blockType) {
-    case 'masterPlan':
-      return { ...block, enabled: false }
-    case 'plotLayouts':
-      return {
-        blockType: 'plotLayouts',
-        enabled: true,
-        heading: l('Apartment layouts', 'অ্যাপার্টমেন্ট লে-আউট'),
-        items: [
-          {
-            tabLabel: l('1200 sqft', '১২০০ বর্গফুট'),
-            title: l('3 bed · 3 bath', '৩ বেড · ৩ বাথ'),
-            size: l('1,200 sqft', '১,২০০ বর্গফুট'),
-            notes: l('South facing, 2 balconies.', 'দক্ষিণমুখী, ২টি বারান্দা।'),
-          },
-          {
-            tabLabel: l('1500 sqft', '১৫০০ বর্গফুট'),
-            title: l('3 bed · 4 bath · family living', '৩ বেড · ৪ বাথ · ফ্যামিলি লিভিং'),
-            size: l('1,500 sqft', '১,৫০০ বর্গফুট'),
-            notes: l('Corner unit with lake view.', 'লেক ভিউসহ কর্নার ইউনিট।'),
-          },
-        ],
-      }
-    case 'paymentPlans':
-      return {
-        ...block,
-        plans: paymentPlans('apartment'),
-        note: l(
-          'Home loans available from partner banks (placeholder).',
-          'অংশীদার ব্যাংক থেকে গৃহঋণ পাওয়া যায় (উদাহরণ)।',
-        ),
-      }
-    case 'whyBuy':
-      return { ...block, heading: l('Why this address', 'কেন এই ঠিকানা') }
-    case 'holdPlot':
-      return {
-        ...block,
-        heading: l(
-          'Hold an apartment for 72 hours, free.',
-          '৭২ ঘণ্টার জন্য অ্যাপার্টমেন্ট ধরে রাখুন, বিনামূল্যে।',
-        ),
-        buttonLabel: l('Hold this apartment', 'অ্যাপার্টমেন্টটি ধরে রাখুন'),
-      }
-    case 'faq':
-      return { ...block, items: faq('flat') }
-    default:
-      return block
-  }
-})
+/* ------------------------------------------------------------------ */
+/* FLAT template                                                       */
+/* ------------------------------------------------------------------ */
 
-/** Hotel template: a shorter page. */
-export const hotelSections = [
-  landSections.find((b) => b.blockType === 'gallery')!,
-  landSections.find((b) => b.blockType === 'location')!,
+export const flatSections = [
   {
-    ...landSections.find((b) => b.blockType === 'whyBuy')!,
-    heading: l('Why own a hotel room', 'কেন হোটেল রুমের মালিক হবেন'),
+    blockType: 'masterPlan',
+    enabled: true,
+    heading: l('Site plan', 'সাইট প্ল্যান'),
+    image: img('masterplan'),
+    caption: l(
+      'Site plan: two towers, lake garden and parking',
+      'সাইট প্ল্যান: দুটি টাওয়ার, লেক গার্ডেন ও পার্কিং',
+    ),
+    hotspots: [
+      {
+        marker: '1',
+        label: l('Tower 1 · lake side', 'টাওয়ার ১ · লেকের পাশে'),
+        x: 34,
+        y: 30,
+        note: l(
+          '10 floors, two apartments per floor, lake view from every living room.',
+          '১০ তলা, প্রতি তলায় দুটি অ্যাপার্টমেন্ট, প্রতিটি লিভিং রুম থেকে লেক ভিউ।',
+        ),
+      },
+      {
+        marker: '2',
+        label: l('Lake garden', 'লেক গার্ডেন'),
+        x: 52,
+        y: 55,
+        note: l(
+          'Landscaped garden with a walking path and kids’ corner.',
+          'হাঁটার পথ ও শিশুদের কর্নারসহ বাগান।',
+        ),
+      },
+      {
+        marker: 'P',
+        label: l('Basement parking', 'বেসমেন্ট পার্কিং'),
+        x: 72,
+        y: 70,
+        note: l(
+          'One covered parking space for every apartment.',
+          'প্রতিটি অ্যাপার্টমেন্টের জন্য একটি পার্কিং।',
+        ),
+      },
+    ],
+    brochureLabel: l('Download brochure (PDF)', 'ব্রোশিওর ডাউনলোড (পিডিএফ)'),
+    brochureText: l(
+      'Floor plans, specifications, price list and payment plans.',
+      'ফ্লোর প্ল্যান, স্পেসিফিকেশন, মূল্যতালিকা ও পেমেন্ট প্ল্যান।',
+    ),
+  },
+  {
+    blockType: 'plotLayouts',
+    enabled: true,
+    heading: l('Apartment layouts', 'অ্যাপার্টমেন্ট লে-আউট'),
+    items: [
+      {
+        tabLabel: l('1,200 sqft', '১,২০০ বর্গফুট'),
+        title: l('3 bed · 3 bath · 2 balconies', '৩ বেড · ৩ বাথ · ২ বারান্দা'),
+        image: img('interior'),
+        size: l('1,200 sqft', '১,২০০ বর্গফুট'),
+        home: l('South facing, open kitchen', 'দক্ষিণমুখী, খোলা রান্নাঘর'),
+        far: l('Floors 2–10', '২–১০ তলা'),
+        category: catRef('flat-1200'),
+      },
+      {
+        tabLabel: l('1,500 sqft', '১,৫০০ বর্গফুট'),
+        title: l('3 bed · 4 bath · family living', '৩ বেড · ৪ বাথ · ফ্যামিলি লিভিং'),
+        image: img('interior'),
+        size: l('1,500 sqft', '১,৫০০ বর্গফুট'),
+        home: l('Corner unit with lake view', 'লেক ভিউসহ কর্নার ইউনিট'),
+        far: l('Floors 2–10', '২–১০ তলা'),
+        category: catRef('flat-1500'),
+      },
+    ],
+  },
+  {
+    blockType: 'gallery',
+    enabled: true,
+    heading: l('Gallery', 'গ্যালারি'),
+    images: [
+      {
+        image: img('towers'),
+        caption: l('Towers beside the lake', 'লেকের পাশে টাওয়ার'),
+        category: 'exterior',
+        size: 'large',
+      },
+      {
+        image: img('interior'),
+        caption: l('Living room (sample)', 'লিভিং রুম (নমুনা)'),
+        category: 'interior',
+        size: 'normal',
+      },
+      {
+        image: img('tower'),
+        caption: l('Evening view', 'সন্ধ্যার দৃশ্য'),
+        category: 'exterior',
+        size: 'normal',
+      },
+      {
+        image: img('aerial'),
+        caption: l('Site from above', 'উপর থেকে সাইট'),
+        category: 'aerial',
+        size: 'wide',
+      },
+    ],
+    videoTitle: l('Walk through a sample apartment', 'নমুনা অ্যাপার্টমেন্ট ঘুরে দেখুন'),
+    videoText: l(
+      'A 2-minute video of the 1,500 sqft sample unit.',
+      '১,৫০০ বর্গফুট নমুনা ইউনিটের ২ মিনিটের ভিডিও।',
+    ),
+    videoUrl: 'https://www.youtube.com/',
+    videoPoster: img('interior'),
+  },
+  {
+    blockType: 'constructionProgress',
+    enabled: true,
+    heading: l('Construction progress', 'নির্মাণ অগ্রগতি'),
+    overallPercent: 62,
+    statusNote: l('on schedule', 'নির্ধারিত সময়ে'),
+    stages: [
+      {
+        title: l('Structure up to 7th floor', '৭ তলা পর্যন্ত কাঠামো'),
+        status: 'inProgress',
+        date: '2026-10-01T00:00:00.000Z',
+        text: l(
+          'Casting of the 7th-floor slab finished; brick work up to the 4th floor.',
+          '৭ তলার ছাদ ঢালাই সম্পন্ন; ৪ তলা পর্যন্ত ইটের কাজ।',
+        ),
+        photo: img('towers'),
+      },
+      {
+        title: l('Basement & foundation', 'বেসমেন্ট ও ফাউন্ডেশন'),
+        status: 'done',
+        date: '2025-12-01T00:00:00.000Z',
+        text: l(
+          'Pile foundation and basement parking completed.',
+          'পাইল ফাউন্ডেশন ও বেসমেন্ট পার্কিং সম্পন্ন।',
+        ),
+      },
+      {
+        title: l('Handover', 'হস্তান্তর'),
+        status: 'upcoming',
+        date: '2027-12-01T00:00:00.000Z',
+        text: l(
+          'Keys, registration and the owners’ association meeting.',
+          'চাবি, রেজিস্ট্রেশন ও মালিক সমিতির সভা।',
+        ),
+      },
+    ],
+  },
+  {
+    blockType: 'location',
+    enabled: true,
+    heading: l('Location & neighbourhood', 'অবস্থান ও আশপাশ'),
+    address: l('Sector 2, Purbachal New Town, Dhaka', 'সেক্টর ২, পূর্বাচল নতুন শহর, ঢাকা'),
+    latitude: 23.8465,
+    longitude: 90.4986,
+    nearbyPlaces: [
+      {
+        name: l('300-ft Expressway', '৩০০ ফুট এক্সপ্রেসওয়ে'),
+        distance: l('0.9 km', '০.৯ কিমি'),
+        note: l('Road · 3 min drive', 'সড়ক · ৩ মিনিট'),
+      },
+      {
+        name: l('Primary school', 'প্রাথমিক বিদ্যালয়'),
+        distance: l('1.2 km', '১.২ কিমি'),
+        note: l('Education · 4 min drive', 'শিক্ষা · ৪ মিনিট'),
+      },
+      {
+        name: l('Hazrat Shahjalal Airport', 'হযরত শাহজালাল বিমানবন্দর'),
+        distance: l('14 km', '১৪ কিমি'),
+        note: l('Travel · 25 min drive', 'যাতায়াত · ২৫ মিনিট'),
+      },
+    ],
+  },
+  {
+    blockType: 'paperwork',
+    enabled: true,
+    heading: l('The paperwork, out in the open.', 'সব কাগজপত্র, খোলামেলা।'),
+    eyebrow: l('Specifications & legal', 'স্পেসিফিকেশন ও আইনি'),
+    checklistLabel: l('Buyer’s checklist (PDF)', 'ক্রেতার চেকলিস্ট (পিডিএফ)'),
+    items: paperworkItems('flat'),
   },
   {
     blockType: 'paymentPlans',
     enabled: true,
     heading: l('Payment plans', 'পেমেন্ট প্ল্যান'),
-    plans: paymentPlans('apartment').slice(0, 2),
+    plans: paymentPlans('apartment', 'অ্যাপার্টমেন্ট'),
+    note: l(
+      'Home loans available from partner banks (placeholder partners).',
+      'অংশীদার ব্যাংক থেকে গৃহঋণ পাওয়া যায় (উদাহরণ)।',
+    ),
   },
-  { blockType: 'faq', enabled: true, heading: l('FAQ', 'সাধারণ প্রশ্ন'), items: faq('hotel') },
+  {
+    blockType: 'whyBuy',
+    enabled: true,
+    heading: l('Why lakeside living', 'কেন লেকের পাশে বসবাস'),
+    points: [
+      {
+        text: l(
+          'Every living room faces the lake — light and air all day.',
+          'প্রতিটি লিভিং রুম লেকমুখী — সারাদিন আলো-বাতাস।',
+        ),
+      },
+      {
+        text: l(
+          'Two apartments per floor: privacy without a crowded lobby.',
+          'প্রতি তলায় দুটি অ্যাপার্টমেন্ট: ভিড় ছাড়াই গোপনীয়তা।',
+        ),
+      },
+      {
+        text: l(
+          'Generator, 2 lifts and rooftop garden included in the price.',
+          'জেনারেটর, ২টি লিফট ও ছাদবাগান দামের মধ্যেই।',
+        ),
+      },
+    ],
+    testimonial: {
+      label: l('From our owners', 'আমাদের মালিকদের কথা'),
+      quote: l(
+        'The building is being built exactly like the brochure, and the updates come every month.',
+        'ভবনটি ঠিক ব্রোশিওরের মতোই তৈরি হচ্ছে, আর প্রতি মাসে আপডেট পাই।',
+      ),
+      name: l('Demo owner', 'ডেমো মালিক'),
+      role: l('1,500 sqft, 6th floor', '১,৫০০ বর্গফুট, ৬ তলা'),
+    },
+    stats,
+  },
+  {
+    blockType: 'holdPlot',
+    enabled: true,
+    heading: l(
+      'Hold an apartment for 72 hours, free.',
+      '৭২ ঘণ্টার জন্য অ্যাপার্টমেন্ট ধরে রাখুন, বিনামূল্যে।',
+    ),
+    text: l(
+      'Leave your name and phone. We keep the apartment for you while you visit.',
+      'নাম ও ফোন নম্বর দিন। আপনি দেখতে আসা পর্যন্ত অ্যাপার্টমেন্টটি রাখা হবে।',
+    ),
+    holdHours: 72,
+    buttonLabel: l('Hold this apartment', 'অ্যাপার্টমেন্টটি ধরে রাখুন'),
+  },
+  {
+    blockType: 'faq',
+    enabled: true,
+    heading: l('FAQ', 'সাধারণ প্রশ্ন'),
+    items: [
+      {
+        question: l('When is handover?', 'হস্তান্তর কবে?'),
+        answer: l(
+          'Handover is planned for December 2027, with a 6-month grace period written in your agreement.',
+          'ডিসেম্বর ২০২৭-এ হস্তান্তরের পরিকল্পনা, চুক্তিতে ৬ মাসের অতিরিক্ত সময় উল্লেখ আছে।',
+        ),
+      },
+      {
+        question: l('Is a parking space included?', 'পার্কিং কি অন্তর্ভুক্ত?'),
+        answer: l(
+          'Every apartment comes with one covered parking space in the basement.',
+          'প্রতিটি অ্যাপার্টমেন্টের সঙ্গে বেসমেন্টে একটি পার্কিং স্পেস থাকছে।',
+        ),
+      },
+      {
+        question: l('Can I change the interior layout?', 'ভেতরের নকশা কি বদলানো যাবে?'),
+        answer: l(
+          'Small changes are possible until the brick work of your floor starts.',
+          'আপনার ফ্লোরের ইটের কাজ শুরুর আগে ছোট পরিবর্তন সম্ভব।',
+        ),
+      },
+      {
+        question: l('What are the registration costs?', 'রেজিস্ট্রেশন খরচ কত?'),
+        answer: l(
+          'Registration fees, stamp duty and taxes are paid by the buyer. We give you a written estimate with your price sheet.',
+          'রেজিস্ট্রেশন ফি, স্ট্যাম্প ডিউটি ও কর ক্রেতা দেন। মূল্যতালিকার সঙ্গে লিখিত হিসাব দেওয়া হয়।',
+        ),
+      },
+    ],
+  },
+  {
+    blockType: 'relatedProjects',
+    enabled: true,
+    heading: l('You may also like', 'আপনার আরও পছন্দ হতে পারে'),
+    count: 3,
+  },
+]
+
+/* ------------------------------------------------------------------ */
+/* HOTEL template                                                      */
+/* ------------------------------------------------------------------ */
+
+export const hotelSections = [
+  {
+    blockType: 'masterPlan',
+    enabled: true,
+    heading: l('Resort plan', 'রিসোর্ট প্ল্যান'),
+    image: img('masterplan'),
+    caption: l(
+      'Resort plan: hotel tower, pool deck and beach access',
+      'রিসোর্ট প্ল্যান: হোটেল টাওয়ার, পুল ডেক ও সৈকতে যাওয়ার পথ',
+    ),
+    hotspots: [
+      {
+        marker: 'H',
+        label: l('Hotel tower', 'হোটেল টাওয়ার'),
+        x: 40,
+        y: 34,
+        note: l('12 floors of studios and sea-view suites.', '১২ তলায় স্টুডিও ও সমুদ্রমুখী স্যুট।'),
+      },
+      {
+        marker: 'P',
+        label: l('Pool deck', 'পুল ডেক'),
+        x: 60,
+        y: 58,
+        note: l('Infinity pool, café and kids’ pool.', 'ইনফিনিটি পুল, ক্যাফে ও শিশুদের পুল।'),
+      },
+      {
+        marker: 'B',
+        label: l('Beach access', 'সৈকতে যাওয়ার পথ'),
+        x: 78,
+        y: 80,
+        note: l(
+          'Private path to Inani beach — 3 minutes on foot.',
+          'ইনানী সৈকতে ব্যক্তিগত পথ — হেঁটে ৩ মিনিট।',
+        ),
+      },
+    ],
+    brochureLabel: l('Download investor brochure (PDF)', 'বিনিয়োগকারী ব্রোশিওর (পিডিএফ)'),
+    brochureText: l(
+      'Room plans, operator details, income projections and payment plans.',
+      'রুমের নকশা, অপারেটরের তথ্য, আয়ের হিসাব ও পেমেন্ট প্ল্যান।',
+    ),
+  },
+  {
+    blockType: 'plotLayouts',
+    enabled: true,
+    heading: l('Room types', 'রুমের ধরন'),
+    items: [
+      {
+        tabLabel: l('Studio', 'স্টুডিও'),
+        title: l('Studio room · 450 sqft', 'স্টুডিও রুম · ৪৫০ বর্গফুট'),
+        image: img('interior'),
+        size: l('450 sqft', '৪৫০ বর্গফুট'),
+        home: l('King bed, kitchenette, hill view', 'কিং বেড, ছোট রান্নাঘর, পাহাড়ের দৃশ্য'),
+        far: l('Floors 2–8', '২–৮ তলা'),
+        category: catRef('hotel-studio'),
+      },
+      {
+        tabLabel: l('Suite', 'স্যুট'),
+        title: l('Sea-view suite · 750 sqft', 'সমুদ্রমুখী স্যুট · ৭৫০ বর্গফুট'),
+        image: img('interior'),
+        size: l('750 sqft', '৭৫০ বর্গফুট'),
+        home: l('Bedroom, lounge and sea balcony', 'বেডরুম, লাউঞ্জ ও সমুদ্রমুখী বারান্দা'),
+        far: l('Floors 9–12', '৯–১২ তলা'),
+        category: catRef('hotel-suite'),
+      },
+    ],
+  },
+  {
+    blockType: 'gallery',
+    enabled: true,
+    heading: l('Gallery', 'গ্যালারি'),
+    images: [
+      {
+        image: img('tower'),
+        caption: l('Hotel tower at sunset', 'সূর্যাস্তে হোটেল টাওয়ার'),
+        category: 'exterior',
+        size: 'large',
+      },
+      {
+        image: img('interior'),
+        caption: l('Suite interior (sample)', 'স্যুটের ভেতর (নমুনা)'),
+        category: 'interior',
+        size: 'normal',
+      },
+      {
+        image: img('villa'),
+        caption: l('Pool deck at night', 'রাতের পুল ডেক'),
+        category: 'exterior',
+        size: 'normal',
+      },
+      {
+        image: img('aerial'),
+        caption: l('Site from above', 'উপর থেকে সাইট'),
+        category: 'aerial',
+        size: 'wide',
+      },
+    ],
+    videoTitle: l('See the resort', 'রিসোর্টটি দেখুন'),
+    videoText: l(
+      'A short film of the site, the beach path and a sample suite.',
+      'সাইট, সৈকতের পথ ও নমুনা স্যুটের ছোট ভিডিও।',
+    ),
+    videoUrl: 'https://www.youtube.com/',
+    videoPoster: img('tower'),
+  },
+  {
+    blockType: 'constructionProgress',
+    enabled: true,
+    heading: l('Construction progress', 'নির্মাণ অগ্রগতি'),
+    overallPercent: 35,
+    statusNote: l('on schedule', 'নির্ধারিত সময়ে'),
+    stages: [
+      {
+        title: l('Structure up to 4th floor', '৪ তলা পর্যন্ত কাঠামো'),
+        status: 'inProgress',
+        date: '2026-09-01T00:00:00.000Z',
+        text: l(
+          'Slab casting continues one floor a month.',
+          'প্রতি মাসে এক তলা করে ছাদ ঢালাই চলছে।',
+        ),
+        photo: img('tower'),
+      },
+      {
+        title: l('Foundation', 'ফাউন্ডেশন'),
+        status: 'done',
+        date: '2026-02-01T00:00:00.000Z',
+        text: l('Pile foundation finished and tested.', 'পাইল ফাউন্ডেশন সম্পন্ন ও পরীক্ষিত।'),
+      },
+      {
+        title: l('Opening', 'উদ্বোধন'),
+        status: 'upcoming',
+        date: '2028-06-01T00:00:00.000Z',
+        text: l('Soft opening with the hotel operator.', 'হোটেল অপারেটরের সঙ্গে প্রাথমিক উদ্বোধন।'),
+      },
+    ],
+  },
+  {
+    blockType: 'location',
+    enabled: true,
+    heading: l('Location & neighbourhood', 'অবস্থান ও আশপাশ'),
+    address: l('Inani, Marine Drive, Cox’s Bazar', 'ইনানী, মেরিন ড্রাইভ, কক্সবাজার'),
+    latitude: 21.2295,
+    longitude: 92.0461,
+    nearbyPlaces: [
+      {
+        name: l('Inani beach', 'ইনানী সৈকত'),
+        distance: l('250 m', '২৫০ মি'),
+        note: l('Beach · 3 min walk', 'সৈকত · হেঁটে ৩ মিনিট'),
+      },
+      {
+        name: l('Marine Drive', 'মেরিন ড্রাইভ'),
+        distance: l('100 m', '১০০ মি'),
+        note: l('Road', 'সড়ক'),
+      },
+      {
+        name: l('Cox’s Bazar Airport', 'কক্সবাজার বিমানবন্দর'),
+        distance: l('26 km', '২৬ কিমি'),
+        note: l('Travel · 40 min drive', 'যাতায়াত · ৪০ মিনিট'),
+      },
+    ],
+  },
+  {
+    blockType: 'paperwork',
+    enabled: true,
+    heading: l('The paperwork, out in the open.', 'সব কাগজপত্র, খোলামেলা।'),
+    eyebrow: l('Specifications & legal', 'স্পেসিফিকেশন ও আইনি'),
+    checklistLabel: l('Investor checklist (PDF)', 'বিনিয়োগকারীর চেকলিস্ট (পিডিএফ)'),
+    items: paperworkItems('hotel'),
+  },
+  {
+    blockType: 'paymentPlans',
+    enabled: true,
+    heading: l('Payment plans', 'পেমেন্ট প্ল্যান'),
+    plans: paymentPlans('room', 'রুম'),
+    note: l(
+      'Rooms are run by a hotel operator; owners receive a share of the room income every quarter.',
+      'রুম পরিচালনা করে একটি হোটেল অপারেটর; মালিকরা প্রতি তিন মাসে আয়ের অংশ পান।',
+    ),
+  },
+  {
+    blockType: 'whyBuy',
+    enabled: true,
+    heading: l('Why own a hotel room', 'কেন হোটেল রুমের মালিক হবেন'),
+    points: [
+      {
+        text: l(
+          'Income from the room every quarter, managed by a hotel operator.',
+          'প্রতি তিন মাসে রুম থেকে আয়, হোটেল অপারেটর পরিচালিত।',
+        ),
+      },
+      {
+        text: l(
+          'Stay in your own room up to 14 nights a year at no cost.',
+          'বছরে ১৪ রাত পর্যন্ত বিনামূল্যে নিজের রুমে থাকুন।',
+        ),
+      },
+      {
+        text: l(
+          'Marine Drive address, 3 minutes from the beach.',
+          'মেরিন ড্রাইভের ঠিকানা, সৈকত থেকে ৩ মিনিট।',
+        ),
+      },
+    ],
+    testimonial: {
+      label: l('From our investors', 'আমাদের বিনিয়োগকারীদের কথা'),
+      quote: l(
+        'A clear contract and a real operator — that made the decision easy.',
+        'স্পষ্ট চুক্তি আর প্রকৃত অপারেটর — তাই সিদ্ধান্ত নেওয়া সহজ হয়েছে।',
+      ),
+      name: l('Demo investor', 'ডেমো বিনিয়োগকারী'),
+      role: l('Sea-view suite', 'সমুদ্রমুখী স্যুট'),
+    },
+    stats,
+  },
+  {
+    blockType: 'holdPlot',
+    enabled: true,
+    heading: l('Hold a room for 72 hours, free.', '৭২ ঘণ্টার জন্য রুম ধরে রাখুন, বিনামূল্যে।'),
+    text: l(
+      'Leave your name and phone. We keep the room for you while you decide.',
+      'নাম ও ফোন নম্বর দিন। আপনি সিদ্ধান্ত নেওয়া পর্যন্ত রুমটি রাখা হবে।',
+    ),
+    holdHours: 72,
+    buttonLabel: l('Hold this room', 'রুমটি ধরে রাখুন'),
+  },
+  {
+    blockType: 'faq',
+    enabled: true,
+    heading: l('FAQ', 'সাধারণ প্রশ্ন'),
+    items: [
+      {
+        question: l('How does the room income work?', 'রুম থেকে আয় কীভাবে হয়?'),
+        answer: l(
+          'Rooms are run by a hotel operator. Owners receive a share of the room income every quarter.',
+          'একটি হোটেল অপারেটর রুম পরিচালনা করে; মালিকরা প্রতি তিন মাসে আয়ের অংশ পান।',
+        ),
+      },
+      {
+        question: l('Can I stay in my own room?', 'নিজের রুমে কি থাকা যাবে?'),
+        answer: l('Yes, up to 14 nights a year at no cost.', 'হ্যাঁ, বছরে ১৪ রাত পর্যন্ত বিনামূল্যে।'),
+      },
+      {
+        question: l('Can I sell my room later?', 'পরে কি রুম বিক্রি করা যাবে?'),
+        answer: l(
+          'Yes. The room is registered in your name and can be sold or passed on.',
+          'হ্যাঁ। রুম আপনার নামে রেজিস্ট্রি করা, বিক্রি বা হস্তান্তর করা যায়।',
+        ),
+      },
+    ],
+  },
   {
     blockType: 'relatedProjects',
     enabled: true,
@@ -585,7 +1129,7 @@ export const greenValleyDetails = {
   plotSizes: l('3 · 5 · 10 katha', '৩ · ৫ · ১০ কাঠা'),
   plotHandover: l('June 2027', 'জুন ২০২৭'),
   heroBadges: [
-    { text: l('Plot booking open', 'প্লট বুকিং চলছে') },
+    { text: l('Hot deal · plots selling fast', 'হট ডিল · দ্রুত বিক্রি হচ্ছে') },
     { text: l('RAJUK-approved layout', 'রাজউক অনুমোদিত লে-আউট') },
     { text: l('Plot · Township', 'প্লট · টাউনশিপ') },
   ],
@@ -595,14 +1139,16 @@ export const greenValleyDetails = {
       'পরিবারের জন্য বাড়ি বানানোর জমি — রাস্তা, ড্রেন আর কাগজপত্র সব প্রস্তুত।',
     ),
     text: l(
-      'Green Valley is a 42-bigha gated township in Purbachal, planned around a 3-acre lake park. Plots come with a RAJUK-approved layout, underground electricity and water, paved roads and a single, clean title.',
-      'গ্রিন ভ্যালি পূর্বাচলে ৪২ বিঘার একটি গেটেড টাউনশিপ, ৩ একরের লেক পার্ককে ঘিরে পরিকল্পিত। রাজউক অনুমোদিত লে-আউট, ভূগর্ভস্থ বিদ্যুৎ ও পানি, পাকা রাস্তা আর পরিষ্কার মালিকানা।',
+      'Green Valley is a 42-bigha gated township in Purbachal, planned around a 3-acre lake park. Plots come with a RAJUK-approved layout, underground electricity and water, 40-ft and 25-ft paved roads and a single, clean title. You can start construction the day your plot is registered.',
+      'গ্রিন ভ্যালি পূর্বাচলে ৪২ বিঘার একটি গেটেড টাউনশিপ, ৩ একরের লেক পার্ককে ঘিরে পরিকল্পিত। রাজউক অনুমোদিত লে-আউট, ভূগর্ভস্থ বিদ্যুৎ ও পানি, ৪০ ও ২৫ ফুট পাকা রাস্তা আর পরিষ্কার মালিকানা। প্লট রেজিস্ট্রির দিন থেকেই নির্মাণ শুরু করতে পারবেন।',
     ),
     facts: [
       { label: l('Land area', 'জমির পরিমাণ'), value: l('42 bigha', '৪২ বিঘা') },
+      { label: l('Total plots', 'মোট প্লট'), value: l('186 in 6 blocks', '৬ ব্লকে ১৮৬টি') },
       { label: l('Main road', 'প্রধান সড়ক'), value: l('40 ft avenue', '৪০ ফুট অ্যাভিনিউ') },
       { label: l('Open space', 'খোলা জায়গা'), value: l('38%', '৩৮%') },
       { label: l('Utilities', 'ইউটিলিটি'), value: l('Underground', 'ভূগর্ভস্থ') },
+      { label: l('Approval', 'অনুমোদন'), value: l('RAJUK [No. ___]', 'রাজউক [নং ___]') },
     ],
     amenities: [
       l('Lake park & jogging track', 'লেক পার্ক ও জগিং ট্র্যাক'),
@@ -611,31 +1157,71 @@ export const greenValleyDetails = {
       l('Mosque', 'মসজিদ'),
       l('School plot', 'স্কুল প্লট'),
       l('Community centre', 'কমিউনিটি সেন্টার'),
+      l('Shops & clinic strip', 'দোকান ও ক্লিনিক'),
+      l('Kids’ playground', 'শিশুদের খেলার মাঠ'),
       l('Street lighting', 'রাস্তার বাতি'),
       l('Storm drainage', 'বৃষ্টির পানি নিষ্কাশন'),
     ].map((text) => ({ text })),
   },
 }
 
-/** Green Valley's own Gallery (replaces the template gallery for this property only). */
+/** Green Valley's own Gallery (replaces the Land template gallery for this property only). */
 export const greenValleyGallery = {
   blockType: 'gallery',
   enabled: true,
   heading: l('Green Valley gallery', 'গ্রিন ভ্যালি গ্যালারি'),
   images: [
     {
-      image: img('hero'),
+      image: img('aerial'),
       caption: l('Green Valley from above', 'উপর থেকে গ্রিন ভ্যালি'),
       category: 'aerial',
+      size: 'large',
     },
-    { image: img('two'), caption: l('Block A plots', 'ব্লক এ-র প্লট'), category: 'exterior' },
     {
-      image: img('three'),
-      caption: l('Lake park works', 'লেক পার্কের কাজ'),
+      image: img('masterplan'),
+      caption: l('Master plan rendering', 'মাস্টার প্ল্যানের রেন্ডারিং'),
+      category: 'aerial',
+      size: 'normal',
+    },
+    {
+      image: img('aerial'),
+      caption: l('Road paving, Oct 2026', 'রাস্তা পাকা, অক্টোবর ২০২৬'),
       category: 'construction',
+      size: 'normal',
+    },
+    {
+      image: img('towers'),
+      caption: l('Lake park concept', 'লেক পার্কের ধারণাচিত্র'),
+      category: 'exterior',
+      size: 'normal',
+    },
+    {
+      image: img('villa'),
+      caption: l('Sample villa on a 10 katha plot', '১০ কাঠা প্লটে নমুনা ভিলা'),
+      category: 'exterior',
+      size: 'normal',
+    },
+    {
+      image: img('interior'),
+      caption: l('Sample villa interior', 'নমুনা ভিলার ভেতর'),
+      category: 'interior',
+      size: 'wide',
+    },
+    {
+      image: img('aerial'),
+      caption: l('Demarcated plots ready for handover', 'হস্তান্তরের জন্য প্রস্তুত প্লট'),
+      category: 'handover',
+      size: 'normal',
     },
   ],
   videoTitle: l('Fly over Green Valley', 'গ্রিন ভ্যালির উপর দিয়ে উড়ে দেখুন'),
+  videoText: l(
+    'A 3-minute drone film shot in October 2026, plus a 360° walk of the lake park.',
+    'অক্টোবর ২০২৬-এ ধারণ করা ৩ মিনিটের ড্রোন ভিডিও ও লেক পার্কের ৩৬০° ভ্রমণ।',
+  ),
+  videoUrl: 'https://www.youtube.com/',
+  tourUrl: 'https://www.google.com/maps',
+  videoPoster: img('aerial'),
 }
 
 export const rivieraDetails = {
@@ -644,18 +1230,69 @@ export const rivieraDetails = {
   startingPrice: l('৳96 Lakh', '৳৯৬ লাখ'),
   plotSizes: l('1,200 · 1,500 sqft', '১,২০০ · ১,৫০০ বর্গফুট'),
   plotHandover: l('December 2027', 'ডিসেম্বর ২০২৭'),
-  heroBadges: [{ text: l('62% built', '৬২% নির্মিত') }],
+  heroBadges: [
+    { text: l('62% built', '৬২% নির্মিত') },
+    { text: l('RAJUK-approved building', 'রাজউক অনুমোদিত ভবন') },
+    { text: l('Apartments', 'অ্যাপার্টমেন্ট') },
+  ],
   secondSection: {
     title: l('Lakeside apartments with room to breathe.', 'লেকের পাশে খোলামেলা অ্যাপার্টমেন্ট।'),
     text: l(
-      'A 10-storey building with two apartments per floor, a rooftop garden and a lake-facing community hall.',
-      'প্রতি তলায় দুটি অ্যাপার্টমেন্টসহ ১০ তলা ভবন, ছাদবাগান ও লেকমুখী কমিউনিটি হল।',
+      'A 10-storey building with two apartments per floor, a rooftop garden and a lake-facing community hall. Every living room looks over the water.',
+      'প্রতি তলায় দুটি অ্যাপার্টমেন্টসহ ১০ তলা ভবন, ছাদবাগান ও লেকমুখী কমিউনিটি হল। প্রতিটি লিভিং রুম থেকে লেক দেখা যায়।',
     ),
+    facts: [
+      { label: l('Floors', 'তলা'), value: l('10 + basement', '১০ + বেসমেন্ট') },
+      {
+        label: l('Apartments', 'অ্যাপার্টমেন্ট'),
+        value: l('20 (2 per floor)', '২০টি (প্রতি তলায় ২টি)'),
+      },
+      { label: l('Lifts', 'লিফট'), value: l('2', '২') },
+      { label: l('Parking', 'পার্কিং'), value: l('1 per apartment', 'প্রতি অ্যাপার্টমেন্টে ১টি') },
+    ],
     amenities: [
       l('Rooftop garden', 'ছাদবাগান'),
       l('Gym', 'জিম'),
       l('Generator backup', 'জেনারেটর ব্যাকআপ'),
       l('2 lifts', '২টি লিফট'),
+      l('Community hall', 'কমিউনিটি হল'),
+      l('CCTV & reception', 'সিসিটিভি ও রিসেপশন'),
+    ].map((text) => ({ text })),
+  },
+}
+
+export const baySuitesDetails = {
+  title: l('Goldeneye Bay Suites', 'গোল্ডেনআই বে স্যুটস'),
+  location: l('Inani, Marine Drive · Cox’s Bazar', 'ইনানী, মেরিন ড্রাইভ · কক্সবাজার'),
+  startingPrice: l('৳45 Lakh', '৳৪৫ লাখ'),
+  plotSizes: l('450 · 750 sqft', '৪৫০ · ৭৫০ বর্গফুট'),
+  plotHandover: l('June 2028', 'জুন ২০২৮'),
+  heroBadges: [
+    { text: l('Launching price', 'উদ্বোধনী মূল্য') },
+    { text: l('Hotel operator signed', 'হোটেল অপারেটর চুক্তিবদ্ধ') },
+    { text: l('Hotel rooms', 'হোটেল রুম') },
+  ],
+  secondSection: {
+    title: l(
+      'Own a room by the sea, earn while you are away.',
+      'সমুদ্রের পাশে রুমের মালিক হোন, দূরে থেকেও আয় করুন।',
+    ),
+    text: l(
+      'A 12-storey hotel on Marine Drive with studios and sea-view suites. A professional operator runs the hotel and shares the room income with owners every quarter.',
+      'মেরিন ড্রাইভে ১২ তলা হোটেল, স্টুডিও ও সমুদ্রমুখী স্যুটসহ। একটি পেশাদার অপারেটর হোটেল চালায় এবং প্রতি তিন মাসে মালিকদের সঙ্গে আয় ভাগ করে।',
+    ),
+    facts: [
+      { label: l('Floors', 'তলা'), value: l('12', '১২') },
+      { label: l('Rooms', 'রুম'), value: l('24 in this phase', 'এই ধাপে ২৪টি') },
+      { label: l('To the beach', 'সৈকত পর্যন্ত'), value: l('3 min walk', 'হেঁটে ৩ মিনিট') },
+      { label: l('Owner stays', 'মালিকের থাকা'), value: l('14 nights / year', 'বছরে ১৪ রাত') },
+    ],
+    amenities: [
+      l('Infinity pool', 'ইনফিনিটি পুল'),
+      l('Beach access', 'সৈকতে যাওয়ার পথ'),
+      l('Rooftop restaurant', 'ছাদের রেস্টুরেন্ট'),
+      l('Spa', 'স্পা'),
+      l('Kids’ club', 'কিডস ক্লাব'),
     ].map((text) => ({ text })),
   },
 }

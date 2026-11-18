@@ -43,10 +43,79 @@ export const PlotLayoutsBlock: Block = {
           ],
         },
         {
+          type: 'collapsible',
+          label: 'Drawing (shown when there is no layout image)',
+          admin: { initCollapsed: true },
+          fields: [
+            {
+              type: 'row',
+              fields: [
+                {
+                  name: 'frontFt',
+                  type: 'number',
+                  label: 'Front (ft)',
+                  min: 1,
+                  admin: { width: '25%', placeholder: '50' },
+                },
+                {
+                  name: 'depthFt',
+                  type: 'number',
+                  label: 'Depth (ft)',
+                  min: 1,
+                  admin: { width: '25%', placeholder: '72' },
+                },
+                {
+                  name: 'buildable',
+                  type: 'text',
+                  label: 'Buildable area',
+                  localized: true,
+                  admin: { width: '25%', placeholder: '≈ 2,100 sqft / floor' },
+                },
+                {
+                  name: 'roadLabel',
+                  type: 'text',
+                  label: 'Road label',
+                  localized: true,
+                  admin: { width: '25%', placeholder: '40 FT AVENUE' },
+                },
+              ],
+            },
+          ],
+        },
+        {
           name: 'image',
           type: 'upload',
-          label: 'Layout drawing',
+          label: 'Layout image (optional, replaces the drawing)',
           relationTo: 'media',
+        },
+        {
+          type: 'row',
+          fields: [
+            {
+              name: 'home',
+              type: 'text',
+              label: 'Typical home',
+              localized: true,
+              admin: { width: '34%', placeholder: '6-storey or duplex villa' },
+            },
+            {
+              name: 'far',
+              type: 'text',
+              label: 'FAR / ground coverage',
+              localized: true,
+              admin: { width: '33%', placeholder: 'FAR 3.0 · 60% coverage' },
+            },
+            {
+              name: 'category',
+              type: 'relationship',
+              label: '"Available now" counts this chip',
+              relationTo: 'property-categories',
+              admin: {
+                width: '33%',
+                description: 'The page counts available boxes of this category in the plot grid.',
+              },
+            },
+          ],
         },
         {
           name: 'notes',

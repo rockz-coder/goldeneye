@@ -941,6 +941,10 @@ export interface MasterPlanBlock {
     | null;
   brochure?: (number | null) | Media;
   brochureLabel?: string | null;
+  /**
+   * Shown in the pop-up that asks for name and phone before the download.
+   */
+  brochureText?: string | null;
   id?: string | null;
   blockName?: string | null;
   blockType: 'masterPlan';
@@ -957,7 +961,17 @@ export interface PlotLayoutsBlock {
         tabLabel: string;
         title?: string | null;
         size?: string | null;
+        frontFt?: number | null;
+        depthFt?: number | null;
+        buildable?: string | null;
+        roadLabel?: string | null;
         image?: (number | null) | Media;
+        home?: string | null;
+        far?: string | null;
+        /**
+         * The page counts available boxes of this category in the plot grid.
+         */
+        category?: (number | null) | PropertyCategory;
         notes?: string | null;
         id?: string | null;
       }[]
@@ -965,6 +979,39 @@ export interface PlotLayoutsBlock {
   id?: string | null;
   blockName?: string | null;
   blockType: 'plotLayouts';
+}
+/**
+ * The chips you drag into the plot grid of a property. Each chip holds the default size, price and status of a box.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "property-categories".
+ */
+export interface PropertyCategory {
+  id: number;
+  /**
+   * Land categories can have a road width and a corner premium.
+   */
+  baseType: 'land' | 'flat' | 'hotel';
+  title: string;
+  /**
+   * Short text on the chip. If empty, the title is used.
+   */
+  chipLabel?: string | null;
+  /**
+   * Default status of a box made from this chip (each box can change it).
+   */
+  status: 'available' | 'reserved' | 'sold';
+  sizeSq?: number | null;
+  facing?: string | null;
+  price?: number | null;
+  roadFt?: number | null;
+  cornerPremium?: boolean | null;
+  /**
+   * Created by "npm run seed". Safe to delete.
+   */
+  demo?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -978,6 +1025,7 @@ export interface GalleryBlock {
         image: number | Media;
         caption?: string | null;
         category?: ('aerial' | 'exterior' | 'interior' | 'construction' | 'handover' | 'other') | null;
+        size?: ('normal' | 'wide' | 'large') | null;
         id?: string | null;
       }[]
     | null;
@@ -1005,6 +1053,7 @@ export interface ConstructionProgressBlock {
         status: 'done' | 'inProgress' | 'upcoming';
         date?: string | null;
         text?: string | null;
+        photo?: (number | null) | Media;
         id?: string | null;
       }[]
     | null;
@@ -1055,6 +1104,8 @@ export interface PaperworkBlock {
   enabled?: boolean | null;
   heading?: string | null;
   eyebrow?: string | null;
+  checklist?: (number | null) | Media;
+  checklistLabel?: string | null;
   items?:
     | {
         title: string;
@@ -1169,39 +1220,6 @@ export interface RelatedProjectsBlock {
   id?: string | null;
   blockName?: string | null;
   blockType: 'relatedProjects';
-}
-/**
- * The chips you drag into the plot grid of a property. Each chip holds the default size, price and status of a box.
- *
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "property-categories".
- */
-export interface PropertyCategory {
-  id: number;
-  /**
-   * Land categories can have a road width and a corner premium.
-   */
-  baseType: 'land' | 'flat' | 'hotel';
-  title: string;
-  /**
-   * Short text on the chip. If empty, the title is used.
-   */
-  chipLabel?: string | null;
-  /**
-   * Default status of a box made from this chip (each box can change it).
-   */
-  status: 'available' | 'reserved' | 'sold';
-  sizeSq?: number | null;
-  facing?: string | null;
-  price?: number | null;
-  roadFt?: number | null;
-  cornerPremium?: boolean | null;
-  /**
-   * Created by "npm run seed". Safe to delete.
-   */
-  demo?: boolean | null;
-  updatedAt: string;
-  createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1877,6 +1895,7 @@ export interface MasterPlanBlockSelect<T extends boolean = true> {
       };
   brochure?: T;
   brochureLabel?: T;
+  brochureText?: T;
   id?: T;
   blockName?: T;
 }
@@ -1893,7 +1912,14 @@ export interface PlotLayoutsBlockSelect<T extends boolean = true> {
         tabLabel?: T;
         title?: T;
         size?: T;
+        frontFt?: T;
+        depthFt?: T;
+        buildable?: T;
+        roadLabel?: T;
         image?: T;
+        home?: T;
+        far?: T;
+        category?: T;
         notes?: T;
         id?: T;
       };
@@ -1913,6 +1939,7 @@ export interface GalleryBlockSelect<T extends boolean = true> {
         image?: T;
         caption?: T;
         category?: T;
+        size?: T;
         id?: T;
       };
   videoTitle?: T;
@@ -1939,6 +1966,7 @@ export interface ConstructionProgressBlockSelect<T extends boolean = true> {
         status?: T;
         date?: T;
         text?: T;
+        photo?: T;
         id?: T;
       };
   updates?:
@@ -1983,6 +2011,8 @@ export interface PaperworkBlockSelect<T extends boolean = true> {
   enabled?: T;
   heading?: T;
   eyebrow?: T;
+  checklist?: T;
+  checklistLabel?: T;
   items?:
     | T
     | {

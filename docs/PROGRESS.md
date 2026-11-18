@@ -7,6 +7,7 @@
 | 3 | Properties collection + Property Section (plot grid) builder | Done | `phase-3` |
 | 3b | Front end: single property page sections before "Master plan" | Done | `phase-3b` |
 | 4 | Section overrides, resolver, demo seed, admin guide | Done | `phase-4` |
+| 5 | Full property page, forms, complete templates, admin list | Done | `phase-5` |
 
 ## Phase 1 — Setup
 
@@ -121,9 +122,28 @@ Not checked by Claude: the admin screens themselves (no admin user existed yet).
 **Checked** (temporary script, then deleted): 5 / 3 / 2 demo documents after running the seed twice (no duplicates); Bangla titles and texts; counts; Green Valley resolves its own Gallery and everything else from the template; Riviera resolves the template Gallery and no Master plan; Land template has 11 sections; duplicating a template gives a new slug and is not marked demo; two FAQ sections rejected; a section type not in the template rejected. Website: both demo pages pre-render in `npm run build` and show their plot grids. Old TEST data from step 3b deleted.
 Not checked by Claude in the browser: the new admin tab itself (no admin login for Claude this time).
 
+## Phase 5 — Full property page, forms, complete templates
+
+**Built**
+- **Admin → Properties list**: the separate "Featured image" column (with the file name) is gone. The **Title** column shows the image thumbnail + the title as a link to the edit screen. New last column **Actions** with **View ↗** (opens the page; drafts too, via preview) and **Edit**. (`src/components/admin/ProjectListCells`)
+- **Property page, all sections** (in template order, with the property's own versions where set): Master plan (hotspots, zoom, brochure pop-up), Plot layouts (tabs, drawn plot from front/depth or an image, "Available now" counted from the plot grid), Gallery (category filter, large/wide tiles, lightbox, video card), Construction progress (timeline with photos, site updates), Location (map image or drawn map, directions link, nearby places), Paperwork (dark panel, View links, checklist button), Payment plans, Why buy (+ testimonial and numbers), Hold a plot (gold band form), FAQ, You may also like (other published properties, same type first). Sticky nav: Overview, Plots, Calculator, Gallery, Location, Documents, FAQ. Phone bottom bar (price, WhatsApp, Enquire).
+- **Forms** (template Form Builder, no new packages; saved in **Admin → Form Submissions**):
+  - "Interested in a plot?" card → form **Property enquiry** (name, phone, message pre-filled with the chosen plot, property, plot, page).
+  - Gold band → form **Hold a plot** ("Hold A-04" follows the chosen plot).
+  - Master plan "Download brochure" → form **Brochure request**, then the brochure file opens (if uploaded).
+  - Bangladeshi mobile number check; thank-you messages; errors fall back to Call / WhatsApp.
+  - The three forms are created by `npm run seed` (once). If a form is missing, that form is simply hidden.
+- **Words follow the base type**: plot (Land), apartment (Flat), room (Hotel) — e.g. "Pick your apartment.", "Hold a room for 72 hours".
+- **Overview fact grid**: no grey filler box when the last row is not full.
+- **New block fields**: Plot layouts (front/depth ft, buildable area, road label, typical home, FAR, linked category for "Available now"), Gallery photo size (normal / wide / large), Construction stage photo, Paperwork checklist file + button text, Master plan brochure pop-up text.
+- **Demo content** (`npm run seed`): Land, Flat and Hotel templates fully filled from the design (English + Bangla); 7 categories (Land 3/5/10 katha, Flat 1200/1500 sqft, Hotel studio/suite); 3 demo properties: Goldeneye Green Valley (Land, own Gallery), Goldeneye Riviera (Flat), Goldeneye Bay Suites (Hotel). Demo photos come from the design files via a git-ignored `.seed-images/` folder (template photos are used if the folder is missing).
+
+**Checked in the browser**: all sections on the three demo pages, the nav, the fact grid, picking a plot → enquiry message and "Hold A-03" follow it, phone validation, all three forms saved (201) and their thank-you messages (the TEST submissions were deleted), phone layout (no sideways scroll, bottom bar), `npm run build` pre-renders the 3 pages.
+Not checked by Claude in the browser: the admin Properties list (no admin login) — please look at it.
+
 ## Not built yet (plan the next steps)
-- **Front end**: home page, property listing page, the template sections on the property page (Master plan, Gallery, Construction progress, Location, Paperwork, Payment plans, Why buy, Hold a plot, FAQ, Related projects — data and resolver are ready), the Bangla front end and language switch, page labels for flats ("apartment" instead of "plot").
-- **Forms and leads**: callback / enquiry form, hold-a-plot form, newsletter, site-visit booking, lead storage and notifications.
+- **Front end**: home page, property listing page (/projects), the Bangla front end and language switch.
+- **Forms and leads**: newsletter, site-visit booking, email notifications for the property forms (needs an email service).
 - **Email** (no email adapter yet), **analytics**, **maps**, **payments**.
 - **Wishlist, share, compare** buttons from the design.
 - **Security packages / hardening**, backups, deployment and production database migrations (dev uses Payload's automatic schema push).

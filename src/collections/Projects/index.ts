@@ -35,8 +35,8 @@ export const Projects: CollectionConfig<'projects'> = {
   admin: {
     group: PROPERTIES_GROUP,
     useAsTitle: 'title',
+    // Title column shows the featured image thumbnail; last column has View / Edit buttons
     defaultColumns: [
-      'featuredImage',
       'title',
       'propertyType',
       'location',
@@ -44,6 +44,7 @@ export const Projects: CollectionConfig<'projects'> = {
       'totalCount',
       'availableCount',
       '_status',
+      'actions',
     ],
     listSearchableFields: ['title', 'location'],
     // "Preview" button: opens the property page (drafts included) on the website
@@ -80,7 +81,12 @@ export const Projects: CollectionConfig<'projects'> = {
               label: 'Title',
               localized: true,
               required: true,
-              admin: { placeholder: 'Goldeneye Green Valley' },
+              admin: {
+                placeholder: 'Goldeneye Green Valley',
+                components: {
+                  Cell: '@/components/admin/ProjectListCells#ProjectTitleCell',
+                },
+              },
             },
             {
               name: 'featuredImage',
@@ -289,6 +295,18 @@ export const Projects: CollectionConfig<'projects'> = {
     /* ---------------- Sidebar ---------------- */
     slugField({ position: 'sidebar', slugify: englishSlugify }),
     demoField,
+    {
+      // List view only: View / Edit buttons (shows nothing on the edit screen)
+      name: 'actions',
+      type: 'ui',
+      label: 'Actions',
+      admin: {
+        components: {
+          Cell: '@/components/admin/ProjectListCells#ProjectActionsCell',
+          Field: false,
+        },
+      },
+    },
     {
       type: 'collapsible',
       label: 'Plot counts (automatic)',

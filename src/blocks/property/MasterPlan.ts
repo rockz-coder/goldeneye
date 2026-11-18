@@ -98,5 +98,16 @@ export const MasterPlanBlock: Block = {
         },
       ],
     },
+    {
+      name: 'brochureText',
+      type: 'textarea',
+      label: 'Brochure pop-up text',
+      localized: true,
+      admin: {
+        rows: 2,
+        description: 'Shown in the pop-up that asks for name and phone before the download.',
+        placeholder: '32 pages: master plan, price list, documents and payment plans.',
+      },
+    },
   ],
 }

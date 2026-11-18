@@ -17,6 +17,26 @@ export const PaperworkBlock: Block = {
       defaultValue: 'Specifications & legal',
     },
     {
+      type: 'row',
+      fields: [
+        {
+          name: 'checklist',
+          type: 'upload',
+          label: 'Buyer checklist file (optional)',
+          relationTo: 'media',
+          admin: { width: '50%' },
+        },
+        {
+          name: 'checklistLabel',
+          type: 'text',
+          label: 'Checklist button text',
+          localized: true,
+          defaultValue: 'Buyer’s checklist (PDF)',
+          admin: { width: '50%' },
+        },
+      ],
+    },
+    {
       name: 'items',
       type: 'array',
       label: 'Documents',

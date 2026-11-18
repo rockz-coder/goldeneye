@@ -8,21 +8,32 @@ import { PayloadRedirects } from '@/components/PayloadRedirects'
 import { EnquiryCard } from '@/components/property/EnquiryCard'
 import { InPageNav } from '@/components/property/InPageNav'
 import { KeyFacts } from '@/components/property/KeyFacts'
+import { MobileCta } from '@/components/property/MobileCta'
 import { Overview } from '@/components/property/Overview'
 import { PlotExplorer } from '@/components/property/PlotExplorer'
+import { PlotSelectionProvider } from '@/components/property/PlotSelection'
 import { PropertyHero } from '@/components/property/PropertyHero'
-import { propertyStrings as t } from '@/components/property/strings'
-import { ROAD_BASE_TYPE } from '@/lib/property/constants'
-import { getProjectPageData, getPublishedProjectSlugs } from '@/lib/property/pageData'
+import { RenderSections, SECTION_ANCHORS } from '@/components/property/sections/RenderSections'
+import { RelatedSection } from '@/components/property/sections/ServerSections'
+import { getPropertyStrings } from '@/components/property/strings'
+import {
+  getLeadFormIds,
+  getProjectPageData,
+  getPublishedProjectSlugs,
+  getRelatedProjects,
+} from '@/lib/property/pageData'
 import { getServerSideURL } from '@/utilities/getURL'
 import { mergeOpenGraph } from '@/utilities/mergeOpenGraph'
 import { getCachedGlobal } from '@/utilities/getGlobals'
 
 /*
  * Goldeneye: single property page, e.g. /projects/goldeneye-green-valley
- * Built so far (step 3b): hero, key facts, overview, Pick your plot, Price & instalments.
- * The template sections (Master plan, Gallery, …) come in a later step.
+ * Hero → key facts → overview → Pick your plot → Price & instalments → the template's page
+ * sections (Master plan … FAQ, with this property's own versions where set) → You may also like.
  */
+
+/** Nav order of the design: Overview, Plots, Calculator, Gallery, Location, Documents, FAQ */
+const NAV_SECTIONS = ['gallery', 'location', 'paperwork', 'faq']
 
 export async function generateStaticParams() {
   const slugs = await getPublishedProjectSlugs()
@@ -40,8 +51,15 @@ export default async function ProjectPage({ params }: Args) {
   const data = await getProjectPageData(decodedSlug, draft)
   if (!data) return <PayloadRedirects url={url} />
 
-  const { project, baseType, plotTabs } = data
-  const header = await getCachedGlobal('header', 1)()
+  const { project, baseType, plotTabs, sections, availableByCategory } = data
+  const t = getPropertyStrings(baseType)
+  const [header, forms] = await Promise.all([getCachedGlobal('header', 1)(), getLeadFormIds()])
+
+  const related = sections.find((s) => s.type === 'relatedProjects')
+  const relatedCards = related
+    ? await getRelatedProjects(project.id, baseType, Number(related.data.count) || 3)
+    : []
+
   const hasPlots = plotTabs.some((tab) =>
     tab.rows.some((row) => row.cells.some((cell) => cell.kind === 'box')),
   )
@@ -60,26 +78,54 @@ export default async function ProjectPage({ params }: Args) {
           { id: 'calc', label: t.nav.calc },
         ]
       : []),
+    ...NAV_SECTIONS.filter((type) => sections.some((s) => s.type === type)).map((type) => ({
+      id: SECTION_ANCHORS[type],
+      label: t.nav[type],
+    })),
   ]
 
   return (
-    <article className="bg-ge-paper pb-24 font-body text-ge-ink">
+    <article className="bg-ge-paper pb-24 font-body text-ge-ink min-[861px]:pb-0">
       <PayloadRedirects disableNotFound url={url} />
       {draft && <LivePreviewListener />}
 
-      <PropertyHero hasPlots={hasPlots} project={project} />
-      <KeyFacts project={project} />
+      <PropertyHero baseType={baseType} hasPlots={hasPlots} project={project} />
+      <KeyFacts baseType={baseType} project={project} />
       <InPageNav items={navItems} />
 
-      <div className="ge-wrap flex flex-wrap items-start gap-10 pt-12">
-        <main className="flex min-w-0 flex-[999_1_640px] flex-col gap-[88px]">
-          <Overview project={project} />
-          {hasPlots && <PlotExplorer isLand={baseType === ROAD_BASE_TYPE} tabs={plotTabs} />}
-        </main>
-        <div className="min-w-0 flex-[1_1_300px]">
-          <EnquiryCard contact={header?.contact} cta={header?.cta} project={project} />
+      <PlotSelectionProvider>
+        <div className="ge-wrap flex flex-wrap items-start gap-10 pt-12">
+          <main className="flex min-w-0 flex-[999_1_640px] flex-col gap-16 md:gap-[88px]">
+            <Overview project={project} />
+            {hasPlots && <PlotExplorer baseType={baseType} tabs={plotTabs} />}
+            <RenderSections
+              availableByCategory={availableByCategory}
+              availableCount={project.availableCount || 0}
+              baseType={baseType}
+              forms={forms}
+              projectTitle={project.title}
+              sections={sections}
+              t={t}
+            />
+          </main>
+          <div className="min-w-0 flex-[1_1_340px] lg:max-w-[420px]">
+            <EnquiryCard
+              baseType={baseType}
+              contact={header?.contact}
+              cta={header?.cta}
+              formId={forms.enquiry}
+              project={project}
+            />
+          </div>
         </div>
-      </div>
+      </PlotSelectionProvider>
+
+      {related ? (
+        <RelatedSection cards={relatedCards} heading={related.data.heading as string} t={t} />
+      ) : (
+        <div className="h-24" />
+      )}
+      <MobileCta startingPrice={project.startingPrice} t={t} whatsapp={header?.contact?.whatsapp} />
     </article>
   )
 }

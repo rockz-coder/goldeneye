@@ -1,10 +1,12 @@
 /**
- * Goldeneye: demo content.  Run:  npm run seed
+ * Goldeneye: demo content + the property page forms.  Run:  npm run seed
  *
  * - Safe to run more than once: demo documents are found again (by their key and the
  *   "Demo content" mark) and updated, never duplicated.
  * - Everything it creates has "Demo content" ticked (Filters → Demo content = true),
  *   and demo images have alt text starting with "Demo ·". Delete them by hand any time.
+ * - It also creates (once) the three Form Builder forms the property page uses:
+ *   "Property enquiry", "Hold a plot", "Brochure request". These are NOT demo content.
  * - It never changes or deletes your own (non-demo) documents.
  */
 import config from '@payload-config'
@@ -12,42 +14,45 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { type CollectionSlug, getPayload, type Payload, type Where } from 'payload'
 
+import { LEAD_FORM_TITLES } from '../src/lib/property/constants'
 import {
   type CategoryKey,
   type ImageKey,
   type L,
+  baySuitesDetails,
   demoCategories,
   demoImages,
   demoTypes,
   greenValleyDetails,
   greenValleyGallery,
-  l,
   rivieraDetails,
 } from './seed-data'
 
 type Locale = 'en' | 'bn'
 type Doc = Record<string, unknown> & { id: number }
 type Cell = Record<string, unknown>
+type Refs = { images: Record<ImageKey, number>; cats: Partial<Record<CategoryKey, number>> }
 
 const context = { disableRevalidate: true } // no website cache to refresh from a script
-const IMAGE_DIR = path.resolve(process.cwd(), 'src/endpoints/seed')
+const DESIGN_IMAGES = path.resolve(process.cwd(), '.seed-images')
+const TEMPLATE_IMAGES = path.resolve(process.cwd(), 'src/endpoints/seed')
 
 /* ------------------------------------------------------------------ */
 /* Helpers                                                             */
 /* ------------------------------------------------------------------ */
 
 const isL = (v: unknown): v is L => !!v && typeof v === 'object' && (v as L).__l === true
-const isImg = (v: unknown): v is { __img: ImageKey } =>
-  !!v && typeof v === 'object' && '__img' in (v as object)
+const has = (v: unknown, key: string) => !!v && typeof v === 'object' && key in (v as object)
 
-/** Turns the content tree into plain data for one language (and image keys into media ids). */
-const forLocale = (value: unknown, locale: Locale, images: Record<ImageKey, number>): unknown => {
+/** Content tree → plain data for one language (image / category keys become ids). */
+const forLocale = (value: unknown, locale: Locale, refs: Refs): unknown => {
   if (isL(value)) return value[locale]
-  if (isImg(value)) return images[value.__img]
-  if (Array.isArray(value)) return value.map((v) => forLocale(v, locale, images))
+  if (has(value, '__img')) return refs.images[(value as { __img: ImageKey }).__img]
+  if (has(value, '__cat')) return refs.cats[(value as { __cat: CategoryKey }).__cat] ?? null
+  if (Array.isArray(value)) return value.map((v) => forLocale(v, locale, refs))
   if (value && typeof value === 'object')
     return Object.fromEntries(
-      Object.entries(value).map(([k, v]) => [k, forLocale(v, locale, images)]),
+      Object.entries(value).map(([k, v]) => [k, forLocale(v, locale, refs)]),
     )
   return value
 }
@@ -75,13 +80,13 @@ const upsert = async (
   collection: CollectionSlug,
   key: Where,
   tree: Record<string, unknown>,
-  images: Record<ImageKey, number>,
+  refs: Refs,
   extra: Record<string, unknown> = {},
 ): Promise<Doc> => {
-  const en = { ...(forLocale(tree, 'en', images) as Record<string, unknown>), ...extra, demo: true }
-  const bn = { ...(forLocale(tree, 'bn', images) as Record<string, unknown>), ...extra }
+  const en = { ...(forLocale(tree, 'en', refs) as Record<string, unknown>), ...extra, demo: true }
+  const bn = { ...(forLocale(tree, 'bn', refs) as Record<string, unknown>), ...extra }
 
-  const found = await payload.find({
+  const found = (await payload.find({
     collection,
     where: { and: [{ demo: { equals: true } }, key] },
     limit: 1,
@@ -89,8 +94,8 @@ const upsert = async (
     locale: 'en',
     draft: false,
     context,
-  } as never)
-  const existing = (found as unknown as { docs: Doc[] }).docs[0]
+  } as never)) as unknown as { docs: Doc[] }
+  const existing = found.docs[0]
 
   const saved = (existing
     ? await payload.update({
@@ -122,6 +127,79 @@ const upsert = async (
 }
 
 /* ------------------------------------------------------------------ */
+/* Forms (Form Builder) used by the property page                      */
+/* ------------------------------------------------------------------ */
+
+const richText = (text: string) => ({
+  root: {
+    type: 'root',
+    format: '',
+    indent: 0,
+    version: 1,
+    direction: 'ltr',
+    children: [
+      {
+        type: 'paragraph',
+        format: '',
+        indent: 0,
+        version: 1,
+        direction: 'ltr',
+        textFormat: 0,
+        children: [
+          { type: 'text', text, format: 0, style: '', mode: 'normal', detail: 0, version: 1 },
+        ],
+      },
+    ],
+  },
+})
+
+const textField = (name: string, label: string, required = false, blockType = 'text') => ({
+  blockType,
+  name,
+  label,
+  required,
+  width: 100,
+})
+
+const leadForms = [
+  {
+    title: LEAD_FORM_TITLES.enquiry,
+    submitButtonLabel: 'Request a callback',
+    confirmation: 'Thank you — we will call you shortly.',
+    fields: [
+      textField('name', 'Full name', true),
+      textField('phone', 'Phone', true),
+      textField('message', 'Message', false, 'textarea'),
+      textField('property', 'Property'),
+      textField('plot', 'Plot / unit'),
+      textField('page', 'Page'),
+    ],
+  },
+  {
+    title: LEAD_FORM_TITLES.hold,
+    submitButtonLabel: 'Hold',
+    confirmation: 'Thanks — the plot is on hold. We will call you shortly.',
+    fields: [
+      textField('name', 'Name', true),
+      textField('phone', 'Phone', true),
+      textField('property', 'Property'),
+      textField('plot', 'Plot / unit'),
+      textField('holdHours', 'Hold hours'),
+    ],
+  },
+  {
+    title: LEAD_FORM_TITLES.brochure,
+    submitButtonLabel: 'Download PDF',
+    confirmation: 'Thank you! Your download is starting.',
+    fields: [
+      textField('name', 'Name', true),
+      textField('phone', 'Phone / WhatsApp', true),
+      textField('property', 'Property'),
+    ],
+  },
+]
+
+/* ------------------------------------------------------------------ */
 /* Plot grids                                                          */
 /* ------------------------------------------------------------------ */
 
@@ -140,7 +218,7 @@ const STATUS_PATTERN = [
 ]
 
 const makeGrid = (
-  cat: Record<CategoryKey, number>,
+  cat: Partial<Record<CategoryKey, number>>,
   tabs: { name: string; prefix?: string; rows: (string[] | 'ROAD')[] }[],
 ) => {
   let i = 0
@@ -200,11 +278,34 @@ const run = async () => {
   const log = (msg: string) => console.log(`  ${msg}`)
   console.log('Goldeneye demo seed')
 
-  // 1. Images
+  // 0. Forms for the property page (created once, never overwritten)
+  for (const form of leadForms) {
+    const found = await payload.find({
+      collection: 'forms',
+      where: { title: { equals: form.title } },
+      limit: 1,
+      depth: 0,
+    })
+    if (found.docs[0]) continue
+    await payload.create({
+      collection: 'forms',
+      data: {
+        title: form.title,
+        fields: form.fields,
+        submitButtonLabel: form.submitButtonLabel,
+        confirmationType: 'message',
+        confirmationMessage: richText(form.confirmation),
+      } as never,
+      context,
+    })
+  }
+  log(`forms: ${leadForms.map((f) => f.title).join(', ')}`)
+
+  // 1. Images (design photos from .seed-images/ if present, else template images)
   const images = {} as Record<ImageKey, number>
-  for (const [key, { file, alt }] of Object.entries(demoImages) as [
+  for (const [key, { file, fallback, alt }] of Object.entries(demoImages) as [
     ImageKey,
-    { file: string; alt: string },
+    { file: string; fallback: string; alt: string },
   ][]) {
     const found = await payload.find({
       collection: 'media',
@@ -216,30 +317,41 @@ const run = async () => {
       images[key] = found.docs[0].id as number
       continue
     }
-    const data = fs.readFileSync(path.join(IMAGE_DIR, file))
+    const designPath = path.join(DESIGN_IMAGES, file)
+    const source = fs.existsSync(designPath) ? designPath : path.join(TEMPLATE_IMAGES, fallback)
+    const data = fs.readFileSync(source)
+    const ext = path.extname(source).slice(1)
     const media = await payload.create({
       collection: 'media',
       data: { alt },
-      file: { data, mimetype: 'image/webp', name: `demo-${file}`, size: data.length },
+      file: {
+        data,
+        mimetype: ext === 'webp' ? 'image/webp' : 'image/jpeg',
+        name: `demo-${key}.${ext}`,
+        size: data.length,
+      },
       context,
     })
     images[key] = media.id as number
   }
-  log(`images: ${Object.keys(images).length}`)
+  log(
+    `images: ${Object.keys(images).length}${fs.existsSync(DESIGN_IMAGES) ? ' (design photos)' : ' (template photos)'}`,
+  )
 
   // 2. Property Categories
-  const cat = {} as Record<CategoryKey, number>
+  const cats: Partial<Record<CategoryKey, number>> = {}
+  const refs: Refs = { images, cats }
   for (const { key, ...tree } of demoCategories) {
     const doc = await upsert(
       payload,
       'property-categories',
       { and: [{ title: { equals: tree.title.en } }, { baseType: { equals: tree.baseType } }] },
       tree as Record<string, unknown>,
-      images,
+      refs,
     )
-    cat[key] = doc.id
+    cats[key] = doc.id
   }
-  log(`property categories: ${Object.keys(cat).length}`)
+  log(`property categories: ${Object.keys(cats).length}`)
 
   // 3. Property Types (templates)
   const types: Record<string, number> = {}
@@ -249,7 +361,7 @@ const run = async () => {
       'property-types',
       { slug: { equals: type.slug } },
       type as never,
-      images,
+      refs,
     )
     types[type.slug] = doc.id
   }
@@ -263,19 +375,20 @@ const run = async () => {
     {
       ...greenValleyDetails,
       slug: 'goldeneye-green-valley',
-      featuredImage: { __img: 'hero' },
+      featuredImage: { __img: 'aerial' },
       propertyType: types.land,
       sections: [greenValleyGallery],
     },
-    images,
+    refs,
     {
       _status: 'published',
-      propertySection: makeGrid(cat, [
+      propertySection: makeGrid(cats, [
         {
           name: 'Block A',
           prefix: 'A',
           rows: [
             ['land-5*', 'land-3', 'land-3', 'land-3', 'land-3', 'land-5*'],
+            ['land-3', 'land-3', 'land-5', 'land-5', 'land-3', 'land-3'],
             'ROAD',
             ['land-5', 'land-3', 'land-10!', 'road', 'land-3', 'land-5'],
             ['land-5*', 'land-3', 'land-3', 'land-10', 'land-3', 'land-5*'],
@@ -294,8 +407,9 @@ const run = async () => {
       ]),
     },
   )
-  log(`property: Goldeneye Green Valley (id ${greenValley.id}) — own Gallery`)
+  log(`property: Goldeneye Green Valley (id ${greenValley.id}) — Land, own Gallery`)
 
+  const flatRow = ['flat-1200', 'flat-1500', 'flat-1500', 'flat-1200']
   const riviera = await upsert(
     payload,
     'projects',
@@ -303,28 +417,60 @@ const run = async () => {
     {
       ...rivieraDetails,
       slug: 'goldeneye-riviera',
-      featuredImage: { __img: 'one' },
+      featuredImage: { __img: 'towers' },
       propertyType: types.flat,
     },
-    images,
+    refs,
     {
       _status: 'published',
       sections: [],
-      propertySection: makeGrid(cat, [
-        {
-          name: 'Building 1',
-          rows: [
-            ['flat-1200', 'flat-1500', 'flat-1500', 'flat-1200'],
-            ['flat-1200', 'flat-1500', 'flat-1500', 'flat-1200'],
-            ['flat-1200', 'flat-1500', 'flat-1500', 'flat-1200'],
-            ['flat-1200', 'flat-1500', 'flat-1500', 'flat-1200'],
-            ['flat-1200', 'flat-1500', 'flat-1500', 'flat-1200'],
-          ],
-        },
+      propertySection: makeGrid(cats, [
+        { name: 'Building 1', prefix: 'T1', rows: [flatRow, flatRow, flatRow, flatRow, flatRow] },
       ]),
     },
   )
-  log(`property: Goldeneye Riviera (id ${riviera.id}) — uses the template Gallery`)
+  log(`property: Goldeneye Riviera (id ${riviera.id}) — Flat, template Gallery`)
+
+  const hotelRow = [
+    'hotel-studio',
+    'hotel-studio',
+    'hotel-suite',
+    'hotel-suite',
+    'hotel-studio',
+    'hotel-studio',
+  ]
+  const bay = await upsert(
+    payload,
+    'projects',
+    { slug: { equals: 'goldeneye-bay-suites' } },
+    {
+      ...baySuitesDetails,
+      slug: 'goldeneye-bay-suites',
+      featuredImage: { __img: 'tower' },
+      propertyType: types.hotel,
+    },
+    refs,
+    {
+      _status: 'published',
+      sections: [],
+      propertySection: makeGrid(cats, [
+        { name: 'Floors 2–5', rows: [hotelRow, hotelRow, hotelRow, hotelRow] },
+      ]),
+    },
+  )
+  log(`property: Goldeneye Bay Suites (id ${bay.id}) — Hotel`)
+
+  // 5. Remove demo images from older seed runs that are no longer used
+  const keep = new Set<string>(Object.values(demoImages).map((d) => d.alt))
+  const old = await payload.find({
+    collection: 'media',
+    where: { alt: { like: 'Demo ·' } },
+    limit: 100,
+    depth: 0,
+  })
+  const unused = old.docs.filter((m) => !keep.has(m.alt as string))
+  for (const m of unused) await payload.delete({ collection: 'media', id: m.id, context })
+  if (unused.length) log(`removed ${unused.length} old demo image(s)`)
 
   console.log('Done. In the admin use Filters → "Demo content" is true to find demo documents.')
   process.exit(0)
@@ -334,6 +480,3 @@ run().catch((err) => {
   console.error(err)
   process.exit(1)
 })
-
-// keep `l` referenced for editors that open this file first
-void l

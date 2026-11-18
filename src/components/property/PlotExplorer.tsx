@@ -1,19 +1,21 @@
 'use client'
 
-import React, { useMemo, useState } from 'react'
+import React, { useEffect, useMemo, useState } from 'react'
 
 import type { PlotCell, PlotTab } from '@/lib/property/pageData'
 
 import {
   BOOKING_RATE,
   CORNER_PREMIUM_RATE,
+  type BaseType,
   type PlotStatus,
   SQFT_PER_KATHA,
 } from '@/lib/property/constants'
 import { formatTaka } from '@/lib/property/section'
 import { cn } from '@/utilities/ui'
 
-import { propertyStrings as t } from './strings'
+import { usePlotSelection } from './PlotSelection'
+import { getPropertyStrings } from './strings'
 
 type Box = Extract<PlotCell, { kind: 'box' }>
 
@@ -46,7 +48,13 @@ const sizeText = (size: number | null, isLand: boolean) => {
  * Goldeneye: "Pick your plot" + "Price & instalments" (design: PLOT EXPLORER and CALCULATOR).
  * Data comes from the Property Section builder, already resolved on the server.
  */
-export const PlotExplorer: React.FC<{ tabs: PlotTab[]; isLand: boolean }> = ({ tabs, isLand }) => {
+export const PlotExplorer: React.FC<{ tabs: PlotTab[]; baseType: BaseType | null }> = ({
+  tabs,
+  baseType,
+}) => {
+  const t = getPropertyStrings(baseType)
+  const isLand = baseType === 'land'
+  const { setSelected } = usePlotSelection()
   const [tabIndex, setTabIndex] = useState(0)
   const [sizeFilter, setSizeFilter] = useState<string | null>(null)
   const [selectedId, setSelectedId] = useState<string | null>(null)
@@ -68,6 +76,11 @@ export const PlotExplorer: React.FC<{ tabs: PlotTab[]; isLand: boolean }> = ({ t
 
   const selected = boxes.find((b) => b.id === selectedId) || available[0] || boxes[0]
   const corner = cornerChoice ?? Boolean(selected?.cornerPremium)
+
+  // Share the chosen plot with the enquiry and hold forms
+  useEffect(() => {
+    setSelected(selected ? { label: selected.label, title: selected.title } : null)
+  }, [selected?.label, selected?.title, setSelected]) // eslint-disable-line react-hooks/exhaustive-deps
   const total = selected ? plotTotal(selected, corner) : null
   const booking = total !== null ? total * BOOKING_RATE : null
   const downAmount = total !== null ? (total * down) / 100 : null

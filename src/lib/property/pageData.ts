@@ -2,9 +2,11 @@ import configPromise from '@payload-config'
 import { getPayload } from 'payload'
 import { cache } from 'react'
 
-import type { Project } from '@/payload-types'
+import type { Project, PropertyType } from '@/payload-types'
 
-import type { BaseType, PlotStatus } from './constants'
+import { type ResolvedSection, resolveSections } from '../resolveSections'
+
+import { type BaseType, LEAD_FORM_TITLES, type PlotStatus } from './constants'
 import {
   type CategoryDefaults,
   type Locale,
@@ -41,6 +43,10 @@ export type ProjectPageData = {
   project: Project
   baseType: BaseType | null
   plotTabs: PlotTab[]
+  /** page sections after "Price & instalments", template order, project overrides applied */
+  sections: ResolvedSection[]
+  /** category id → available boxes (for "Available now" in Plot layouts) */
+  availableByCategory: Record<string, number>
 }
 
 const findProject = cache(async (slug: string, draft: boolean) => {
@@ -49,7 +55,8 @@ const findProject = cache(async (slug: string, draft: boolean) => {
     collection: 'projects',
     draft,
     limit: 1,
-    depth: 1,
+    // depth 2: the template (propertyType) AND the images inside its sections
+    depth: 2,
     locale: 'en',
     overrideAccess: draft,
     pagination: false,
@@ -129,7 +136,19 @@ export const getProjectPageData = cache(
     const type = project.propertyType
     const baseType = type && typeof type === 'object' ? (type.baseType as BaseType) : null
 
-    return { project, baseType, plotTabs }
+    const availableByCategory: Record<string, number> = {}
+    for (const tab of plotTabs)
+      for (const row of tab.rows)
+        for (const cell of row.cells)
+          if (cell.kind === 'box' && cell.status === 'available')
+            availableByCategory[cell.categoryId] = (availableByCategory[cell.categoryId] || 0) + 1
+
+    const sections = resolveSections(
+      project as never,
+      (type && typeof type === 'object' ? (type as PropertyType) : null) as never,
+    )
+
+    return { project, baseType, plotTabs, sections, availableByCategory }
   },
 )
 
@@ -146,3 +165,62 @@ export const getPublishedProjectSlugs = async (): Promise<string[]> => {
   })
   return result.docs.map((doc) => doc.slug).filter((slug): slug is string => Boolean(slug))
 }
+
+/** Other published properties for "You may also like" (same base type first). */
+export const getRelatedProjects = cache(
+  async (currentId: number | string, baseType: BaseType | null, limit: number) => {
+    const payload = await getPayload({ config: configPromise })
+    const result = await payload.find({
+      collection: 'projects',
+      draft: false,
+      depth: 1,
+      limit: 24,
+      locale: 'en',
+      overrideAccess: false,
+      pagination: false,
+      sort: '-updatedAt',
+      where: { id: { not_equals: currentId } },
+      select: {
+        title: true,
+        slug: true,
+        location: true,
+        startingPrice: true,
+        featuredImage: true,
+        propertyType: true,
+      },
+    })
+    const same = (doc: Pick<Project, 'propertyType'>) =>
+      typeof doc.propertyType === 'object' && doc.propertyType?.baseType === baseType ? 0 : 1
+    return [...result.docs]
+      .sort((a, b) => same(a) - same(b))
+      .slice(0, Math.max(1, limit))
+      .map((doc) => ({
+        id: doc.id,
+        title: doc.title,
+        slug: doc.slug || '',
+        location: doc.location,
+        startingPrice: doc.startingPrice,
+        image: doc.featuredImage,
+      }))
+  },
+)
+
+
+/** IDs of the property page forms (missing ones are null → that form is hidden). */
+export const getLeadFormIds = cache(async () => {
+  const payload = await getPayload({ config: configPromise })
+  const result = await payload.find({
+    collection: 'forms',
+    depth: 0,
+    limit: 10,
+    pagination: false,
+    where: { title: { in: Object.values(LEAD_FORM_TITLES) } },
+    select: { title: true },
+  })
+  const byTitle = new Map(result.docs.map((f) => [f.title, f.id]))
+  return {
+    enquiry: byTitle.get(LEAD_FORM_TITLES.enquiry) ?? null,
+    hold: byTitle.get(LEAD_FORM_TITLES.hold) ?? null,
+    brochure: byTitle.get(LEAD_FORM_TITLES.brochure) ?? null,
+  }
+})

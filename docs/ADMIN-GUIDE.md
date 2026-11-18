@@ -72,8 +72,21 @@ Rules:
 - Untick **Show this section** in your own section to hide it on this property only.
 - A section the template hides cannot be shown by a property.
 
-## 6. Demo content
+## 6. Leads from the property page
 
-`npm run seed` adds demo data: Land / Flat / Hotel templates, 5 categories, "Goldeneye Green Valley" (with its own Gallery) and "Goldeneye Riviera" (uses the template Gallery), plus 4 images whose alt text starts with "Demo ·".
+Visitors can send three forms on a property page:
+- **Request a callback** (the card on the right) → form "Property enquiry"
+- **Hold a plot** (the gold band) → form "Hold a plot"
+- **Download brochure** (Master plan) → form "Brochure request" (then the brochure file opens, if you uploaded one in the template's Master plan section)
+
+Read them in **Form Submissions** (left menu). Each one shows the name, phone, property and the plot the visitor picked. The forms themselves are under **Forms** — you can change the button text and confirmation there, but keep the form titles the same (the website finds the forms by title).
+
+## 7. The Properties list
+
+The list shows the image + title (click to edit), the property type, location, price, plot counts, status and two buttons: **View ↗** opens the website page (also for drafts) and **Edit**. If you still see an old "Featured image" column, click **Columns** and switch it off.
+
+## 8. Demo content
+
+`npm run seed` adds demo data: Land / Flat / Hotel templates (all sections filled), 7 categories, three properties — "Goldeneye Green Valley" (Land, with its own Gallery), "Goldeneye Riviera" (Flat) and "Goldeneye Bay Suites" (Hotel) — plus 6 images whose alt text starts with "Demo ·". It also creates the three forms above (not demo; keep them).
 
 To remove it: in each list (Properties, Property Types, Property Categories) click **Filters → Demo content → is true**, select all, **Delete**. Delete the properties first, then the templates and categories. In **Media**, delete the images whose alt text starts with "Demo ·".

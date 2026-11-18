@@ -371,3 +371,23 @@ html[data-theme='light'] {
     animation: none !important;
   }
 }
+
+/* Goldeneye: pulsing ring (master plan hotspot, "only N remain" dot) — design: .pulse */
+@keyframes ge-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(201, 163, 92, 0.55);
+  }
+  100% {
+    box-shadow: 0 0 0 14px rgba(201, 163, 92, 0);
+  }
+}
+@layer components {
+  .ge-pulse {
+    animation: ge-pulse 1.8s ease-out infinite;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ge-pulse {
+    animation: none !important;
+  }
+}

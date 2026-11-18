@@ -16,7 +16,8 @@ Next.js 16 + Payload CMS 3 + PostgreSQL (Neon). Real estate, Dhaka. Built from t
 - Env var names come from the template: `DATABASE_URL`, `PAYLOAD_SECRET`, `NEXT_PUBLIC_SERVER_URL`, `CRON_SECRET`, `PREVIEW_SECRET`.
 
 ## Scope decisions (owner)
-- Front end built so far: Header + Footer (Phase 1) and the single property page sections **before** "Master plan" (Phase 3b: hero, key facts, overview + amenities, Pick your plot, Price & instalments). Nothing else on the front end yet.
+- Front end built so far: Header + Footer (Phase 1) and the complete single property page `/projects/<slug>` (Phases 3b + 5), with the enquiry / hold / brochure forms (Form Builder → Form Submissions). Home, listing and Bangla front end not built yet.
+- Interactive property sections are client components: pass `baseType`, never the labels object (it contains functions).
 - Demo data: `npm run seed` (marked "Demo content"). Never touch the owner's own documents; prefix temporary test data with TEST and delete it.
 - Page sections: `resolveSections()` in `src/lib/resolveSections.ts`; plot grid logic in `src/lib/property/section.ts`.
 - Block `dbName` must include the parent table (e.g. ``dbName: ({ tableName }) => `${tableName}_blocks_progress` ``) because blocks are shared between collections.

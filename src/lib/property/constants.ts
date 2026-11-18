@@ -35,3 +35,10 @@ export const BOOKING_RATE = 0.1
 
 /** 1 katha = 720 sq ft (used to show land sizes in katha). */
 export const SQFT_PER_KATHA = 720
+
+/** Titles of the Form Builder forms used on the property page (created by "npm run seed"). */
+export const LEAD_FORM_TITLES = {
+  enquiry: 'Property enquiry',
+  hold: 'Hold a plot',
+  brochure: 'Brochure request',
+} as const

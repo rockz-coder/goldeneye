@@ -79,6 +79,12 @@ export const ConstructionProgressBlock: Block = {
           localized: true,
           admin: { rows: 2 },
         },
+        {
+          name: 'photo',
+          type: 'upload',
+          label: 'Photo (optional)',
+          relationTo: 'media',
+        },
       ],
     },
     {

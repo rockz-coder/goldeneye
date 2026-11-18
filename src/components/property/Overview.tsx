@@ -27,13 +27,20 @@ export const Overview: React.FC<{ project: Project }> = ({ project }) => {
         </p>
       )}
       {facts.length > 0 && (
-        <div className="grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-px overflow-hidden rounded-[20px] border border-ge-line bg-ge-line">
-          {facts.map((fact, i) => (
-            <div className="bg-white px-[22px] py-5" key={fact.id || i}>
-              <p className="m-0 text-[13px] text-ge-muted">{fact.label}</p>
-              <p className="ge-disp m-0 mt-1 text-2xl font-semibold tabular-nums">{fact.value}</p>
-            </div>
-          ))}
+        // Cells draw their own right/bottom lines; the wrapper hides the outer ones, so a
+        // half-empty last row stays white (no grey filler box).
+        <div className="overflow-hidden rounded-[20px] border border-ge-line bg-white">
+          <div className="-mb-px -mr-px grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))]">
+            {facts.map((fact, i) => (
+              <div
+                className="border-b border-r border-ge-line bg-white px-[22px] py-5"
+                key={fact.id || i}
+              >
+                <p className="m-0 text-[13px] text-ge-muted">{fact.label}</p>
+                <p className="ge-disp m-0 mt-1 text-2xl font-semibold tabular-nums">{fact.value}</p>
+              </div>
+            ))}
+          </div>
         </div>
       )}
       {amenities.length > 0 && (

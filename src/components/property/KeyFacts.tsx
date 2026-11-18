@@ -2,7 +2,9 @@ import React from 'react'
 
 import type { Project } from '@/payload-types'
 
-import { propertyStrings as t } from './strings'
+import type { BaseType } from '@/lib/property/constants'
+
+import { getPropertyStrings } from './strings'
 
 /** "৳40 Lakh / katha" → main "৳40 Lakh" + small " / katha" (like the design). */
 const splitUnit = (text: string) => {
@@ -11,7 +13,11 @@ const splitUnit = (text: string) => {
 }
 
 /** Goldeneye: white facts bar that overlaps the bottom of the hero (design: KEY FACTS BAR). */
-export const KeyFacts: React.FC<{ project: Project }> = ({ project }) => {
+export const KeyFacts: React.FC<{ project: Project; baseType: BaseType | null }> = ({
+  project,
+  baseType,
+}) => {
+  const t = getPropertyStrings(baseType)
   const total = project.totalCount || 0
   const available = project.availableCount || 0
   const soldShare = total ? Math.round(((total - available) / total) * 100) : 0
