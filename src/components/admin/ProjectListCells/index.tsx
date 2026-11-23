@@ -80,12 +80,23 @@ const buttonStyle: React.CSSProperties = {
   whiteSpace: 'nowrap',
 }
 
-/** Last column: View (website page, drafts included through preview) and Edit. */
-export const ProjectActionsCell = (props: DefaultServerCellComponentProps) => {
-  const slug = props.rowData.slug as string | undefined
-  const viewURL = slug
-    ? generatePreviewPath({ collection: 'projects', slug, req: undefined as never })
-    : null
+/** The website address of a row (drafts included through preview). Home page = "/". */
+const viewURLFor = (collection: string, slug: string | undefined) => {
+  if (!slug) return null
+  if (collection === 'pages' && slug === 'home') {
+    const params = new URLSearchParams({
+      path: '/',
+      previewSecret: process.env.PREVIEW_SECRET || '',
+    })
+    return `/next/preview?${params.toString()}`
+  }
+  if (collection !== 'pages' && collection !== 'projects' && collection !== 'posts') return null
+  return generatePreviewPath({ collection, slug, req: undefined as never })
+}
+
+/** Last column: View (website page, drafts included through preview) and Edit. Used by Properties and Pages. */
+export const ListActionsCell = (props: DefaultServerCellComponentProps) => {
+  const viewURL = viewURLFor(props.collectionSlug, props.rowData.slug as string | undefined)
 
   return (
     <span style={{ display: 'inline-flex', gap: 6 }}>
@@ -100,3 +111,6 @@ export const ProjectActionsCell = (props: DefaultServerCellComponentProps) => {
     </span>
   )
 }
+
+/** Kept for the Properties list (same cell). */
+export const ProjectActionsCell = ListActionsCell

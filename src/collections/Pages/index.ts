@@ -40,7 +40,8 @@ export const Pages: CollectionConfig<'pages'> = {
     slug: true,
   },
   admin: {
-    defaultColumns: ['title', 'slug', 'updatedAt'],
+    // Goldeneye: View / Edit buttons in the last column
+    defaultColumns: ['title', 'slug', 'updatedAt', 'actions'],
     livePreview: {
       url: ({ data, req }) =>
         generatePreviewPath({
@@ -123,6 +124,18 @@ export const Pages: CollectionConfig<'pages'> = {
     },
     slugField(),
     demoField, // Goldeneye: marks pages made by `npm run seed`
+    {
+      // Goldeneye: list view only — View (website, drafts too) and Edit buttons
+      name: 'actions',
+      type: 'ui',
+      label: 'Actions',
+      admin: {
+        components: {
+          Cell: '@/components/admin/ProjectListCells#ListActionsCell',
+          Field: false,
+        },
+      },
+    },
   ],
   hooks: {
     afterChange: [revalidatePage],
