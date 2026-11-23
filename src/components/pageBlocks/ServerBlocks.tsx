@@ -2,6 +2,7 @@ import Link from 'next/link'
 import React from 'react'
 
 import { Media } from '@/components/Media'
+import RichText from '@/components/RichText'
 import type {
   GeAccordionBlock,
   GeCardsBlock,
@@ -15,6 +16,7 @@ import type {
   GeStatsBlock,
   GeStepsBlock,
   GeTeamBlock,
+  GeTextBlock,
 } from '@/payload-types'
 import { cn } from '@/utilities/ui'
 
@@ -417,7 +419,9 @@ export const StatsBlock: React.FC<GeStatsBlock> = ({ items, style }) => {
               <p className="ge-disp m-0 whitespace-nowrap text-[72px] font-medium tabular-nums md:text-[84px] xl:text-[100px] leading-[.9]">
                 {s.value}
                 {s.suffix && (
-                  <span className={cn('text-ge-gold', /^[+%]$/.test(s.suffix) ? '' : 'text-[0.45em]')}>
+                  <span
+                    className={cn('text-ge-gold', /^[+%]$/.test(s.suffix) ? '' : 'text-[0.45em]')}
+                  >
                     {s.suffix}
                   </span>
                 )}
@@ -1116,6 +1120,33 @@ export const CtaBandBlock: React.FC<GeCtaBandBlock> = ({
           )}
         </div>
         <ButtonRow arrow={!plain} className="gap-2.5" dark={navy} items={links} />
+      </div>
+    </section>
+  )
+}
+
+/* ------------------------------ Text (rich text) ------------------------------ */
+
+/** Long texts such as the privacy policy: site fonts and colours, comfortable line length. */
+export const TextBlock: React.FC<GeTextBlock> = ({ note, content }) => {
+  if (!content) return null
+  return (
+    <section className="ge-wrap pb-20 md:pb-[112px]">
+      <div className="mx-auto max-w-[760px]">
+        {note && <p className="m-0 mb-6 text-sm text-ge-muted">{note}</p>}
+        <RichText
+          className={cn(
+            'text-[16.5px] leading-[1.75] text-ge-ink',
+            '[&_h2]:[font-family:var(--font-display)] [&_h2]:tracking-[-0.03em] [&_h2]:mb-3 [&_h2]:mt-12 [&_h2]:text-[28px] [&_h2]:font-semibold [&_h2]:leading-tight',
+            '[&_h3]:mb-2 [&_h3]:mt-8 [&_h3]:text-xl [&_h3]:font-semibold',
+            '[&_p]:my-3 [&_p]:text-[#3B3F52] [&_li]:my-1.5 [&_li]:text-[#3B3F52]',
+            '[&_ul]:list-disc [&_ul]:pl-6 [&_ol]:list-decimal [&_ol]:pl-6',
+            '[&_a]:font-semibold [&_a]:text-ge-navy [&_a]:underline [&_strong]:text-ge-ink',
+          )}
+          data={content as never}
+          enableGutter={false}
+          enableProse={false}
+        />
       </div>
     </section>
   )

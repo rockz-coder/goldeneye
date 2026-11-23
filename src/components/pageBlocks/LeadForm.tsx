@@ -119,7 +119,7 @@ export const LeadForm: React.FC<LeadFormProps> = ({
         errs[f.name] =
           f.blockType === 'checkbox'
             ? 'Please tick this box.'
-            : `Please fill in ${(f.label || f.name).toLowerCase()}.`
+            : `Please fill in “${f.label || f.name}”.`
       else if (v && f.name === 'phone' && !isValidPhone(v))
         errs[f.name] = 'Enter a valid Bangladeshi mobile number.'
       else if (v && f.blockType === 'email' && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v))
@@ -143,7 +143,7 @@ export const LeadForm: React.FC<LeadFormProps> = ({
       })
       if (!res.ok) throw new Error(String(res.status))
       const json = (await res.json().catch(() => null)) as { doc?: { id?: number | string } } | null
-      setRef(json?.doc?.id ? `GE-${String(json.doc.id).padStart(5, '0')}` : null)
+      setRef(json?.doc?.id ? `GCL-${String(json.doc.id).padStart(5, '0')}` : null)
       setState('sent')
     } catch {
       setState('error')

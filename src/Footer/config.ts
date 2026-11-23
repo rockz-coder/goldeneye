@@ -171,9 +171,25 @@ export const Footer: GlobalConfig = {
                     { link: { type: 'custom', url: '/about', label: 'About us' } },
                     { link: { type: 'custom', url: '/services', label: 'Services' } },
                     { link: { type: 'custom', url: '/nrb-desk', label: 'NRB Desk' } },
-                    { link: { type: 'custom', url: '/emi-calculator', label: 'EMI calculator' } },
                     { link: { type: 'custom', url: '/posts', label: 'News & updates' } },
                     { link: { type: 'custom', url: '/careers', label: 'Careers' } },
+                  ],
+                },
+                // Goldeneye: pages for buyers (Phase 11)
+                {
+                  title: 'For buyers',
+                  links: [
+                    { link: { type: 'custom', url: '/book-a-visit', label: 'Book a site visit' } },
+                    { link: { type: 'custom', url: '/emi-calculator', label: 'EMI calculator' } },
+                    { link: { type: 'custom', url: '/buyers-guide', label: 'Buyer’s guide' } },
+                    { link: { type: 'custom', url: '/after-sales', label: 'After-sales service' } },
+                    {
+                      link: {
+                        type: 'custom',
+                        url: '/homeowner-stories',
+                        label: 'Homeowner stories',
+                      },
+                    },
                   ],
                 },
               ],
@@ -264,8 +280,7 @@ export const Footer: GlobalConfig = {
               type: 'text',
               label: 'Copyright text',
               localized: true,
-              defaultValue:
-                '© 2026 GCL Property. Prices and availability subject to change.',
+              defaultValue: '© 2026 GCL Property. Prices and availability subject to change.',
             },
             {
               name: 'wordmark',

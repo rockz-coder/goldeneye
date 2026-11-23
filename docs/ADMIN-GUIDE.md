@@ -128,6 +128,12 @@ The **Contact form + offices** block uses a form from **Forms** (the seed makes 
 The logo is drawn in code (`src/components/GoldeneyeLogo`). When the real logo file arrives, it can be swapped there. The share image for Facebook / WhatsApp is `public/gcl-og.png` — replace it with a real photo or banner (1200 × 630 px).
 After a change to Header or Footer texts, click **Save** in **Website → Header / Footer** so the website refreshes them.
 
+## 7f. More pages (Phase 11)
+
+Pages → Book a site visit, EMI calculator, Buyer's guide, After-sales service, Homeowner stories, Privacy policy, Terms & conditions. Each is made of blocks — edit, reorder, add or delete them like the Home page.
+- **Text** block (Privacy / Terms): use the toolbar for headings (H2, H3), lists and links.
+- After-sales requests arrive in **Form Submissions** under the form **Service request**.
+
 ## 8. Demo content
 
 `npm run seed` adds demo data: Land / Flat / Hotel templates (all sections filled), 7 categories, three properties — "Goldeneye Green Valley" (Land, with its own Gallery), "Goldeneye Riviera" (Flat) and "Goldeneye Bay Suites" (Hotel) — plus 6 images whose alt text starts with "Demo ·". It also creates the three forms above (not demo; keep them).

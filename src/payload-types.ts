@@ -232,6 +232,7 @@ export interface Page {
     | GePortfolioBlock
     | GeRecognitionBlock
     | GeCtaBandBlock
+    | GeTextBlock
     | GeHomeHeroBlock
     | GeProjectsBlock
     | GeBentoBlock
@@ -1737,6 +1738,34 @@ export interface GeCtaBandBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "GeTextBlock".
+ */
+export interface GeTextBlock {
+  note?: string | null;
+  /**
+   * Use headings (H2 / H3), lists and links from the toolbar.
+   */
+  content: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'geText';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "GeHomeHeroBlock".
  */
 export interface GeHomeHeroBlock {
@@ -2388,6 +2417,7 @@ export interface PagesSelect<T extends boolean = true> {
         gePortfolio?: T | GePortfolioBlockSelect<T>;
         geRecognition?: T | GeRecognitionBlockSelect<T>;
         geCtaBand?: T | GeCtaBandBlockSelect<T>;
+        geText?: T | GeTextBlockSelect<T>;
         geHomeHero?: T | GeHomeHeroBlockSelect<T>;
         geProjects?: T | GeProjectsBlockSelect<T>;
         geBento?: T | GeBentoBlockSelect<T>;
@@ -2843,6 +2873,16 @@ export interface GeCtaBandBlockSelect<T extends boolean = true> {
         style?: T;
         id?: T;
       };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "GeTextBlock_select".
+ */
+export interface GeTextBlockSelect<T extends boolean = true> {
+  note?: T;
+  content?: T;
   id?: T;
   blockName?: T;
 }

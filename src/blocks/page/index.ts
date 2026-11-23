@@ -1,5 +1,7 @@
 import type { Block } from 'payload'
 
+import { FixedToolbarFeature, lexicalEditor } from '@payloadcms/richtext-lexical'
+
 import {
   BUTTON_LOOKS,
   backgroundField,
@@ -918,6 +920,30 @@ export const GeDesksBlock: Block = {
   ],
 }
 
+/* ---------------- Text (rich text: policies, terms, long articles) ---------------- */
+export const GeTextBlock: Block = {
+  slug: 'geText',
+  interfaceName: 'GeTextBlock',
+  labels: { singular: 'Text', plural: 'Texts' },
+  fields: [
+    plainText('note', 'Small line above the text (optional)', {
+      placeholder: 'Last updated: 1 December 2026',
+    }),
+    {
+      name: 'content',
+      type: 'richText',
+      label: 'Text',
+      localized: true,
+      required: true,
+      // Payload's full standard toolbar (headings, lists, quotes, links) + a fixed toolbar
+      editor: lexicalEditor({
+        features: ({ defaultFeatures }) => [...defaultFeatures, FixedToolbarFeature()],
+      }),
+      admin: { description: 'Use headings (H2 / H3), lists and links from the toolbar.' },
+    },
+  ],
+}
+
 /** Goldeneye: blocks offered in Pages → Content (after the template's own blocks). */
 export const goldeneyePageBlocks: Block[] = [
   GeHeroBlock,
@@ -935,5 +961,6 @@ export const goldeneyePageBlocks: Block[] = [
   GePortfolioBlock,
   GeRecognitionBlock,
   GeCtaBandBlock,
+  GeTextBlock,
   ...goldeneyeHomeBlocks,
 ]

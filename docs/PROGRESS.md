@@ -210,6 +210,19 @@ Not checked by Claude in the browser: the admin Properties list (no admin login)
 - **Plot grid**: a road box now shows the word **ROAD**.
 - **Price & instalments**: no corner checkbox any more. A corner plot shows a gold "Corner (+10%)" label and its price already includes the premium, the same as the selected-plot card.
 
+## Phase 11 — More pages
+
+**Built** (all from the page blocks, English + Bangla headings and short texts; edit freely in Pages):
+- **/book-a-visit** — Book a site visit: hero, the "Site visit request" form, what happens on the day, projects slider, FAQ.
+- **/emi-calculator** — EMI calculator, how a home loan works, partner banks (placeholder names), loan FAQ, call-to-action.
+- **/buyers-guide** — Buyer's guide: buying steps, documents to check (open / close list), costs besides the price, glossary (mouza, porcha, JV …).
+- **/after-sales** — After-sales service: contact cards, the new **"Service request"** form (project list, flat / plot number, problem, urgency, description), warranty table, how a request is handled, FAQ.
+- **/homeowner-stories** — Homeowner stories: testimonials, numbers, two stories, call-to-action.
+- **/privacy-policy** and **/terms** — with the new **Text** block (rich text with headings and lists). The Bangla version shows a short note and the English text for now. **Have a lawyer check both texts.**
+- Footer: new column **For buyers** (Book a site visit, EMI calculator, Buyer's guide, After-sales service, Homeowner stories) — shown while the Footer has not been saved with your own columns.
+- Form reference numbers now start with **GCL-** (e.g. GCL-00012).
+- `npm run seed` now creates pages only once: an existing page is never overwritten.
+
 ## Not built yet (plan the next steps)
 - **Front end**: the Bangla front end and language switch; header over the home hero (transparent header); floating WhatsApp / back-to-top buttons; other pages (Services, NRB desk, Careers …) — they can be built from the page blocks.
 - **Forms and leads**: newsletter, site-visit booking, email notifications for the property forms (needs an email service).

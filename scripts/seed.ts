@@ -29,6 +29,7 @@ import {
   rivieraDetails,
 } from './seed-data'
 import { VISIT_FORM_TITLE, homePage, visitForm } from './seed-home'
+import { SERVICE_FORM_TITLE, morePages, serviceForm } from './seed-more'
 import { CONTACT_FORM_TITLE, aboutPage, contactForm, contactPage } from './seed-pages'
 
 type Locale = 'en' | 'bn'
@@ -319,7 +320,7 @@ const run = async () => {
   console.log('GCL Property demo seed')
 
   // 0. Forms for the property page + contact page (created once, never overwritten)
-  for (const form of [...leadForms, contactForm, visitForm]) {
+  for (const form of [...leadForms, contactForm, visitForm, serviceForm]) {
     const found = await payload.find({
       collection: 'forms',
       where: { title: { equals: form.title } },
@@ -339,7 +340,9 @@ const run = async () => {
       context,
     })
   }
-  log(`forms: ${[...leadForms, contactForm, visitForm].map((f) => f.title).join(', ')}`)
+  log(
+    `forms: ${[...leadForms, contactForm, visitForm, serviceForm].map((f) => f.title).join(', ')}`,
+  )
 
   // 1. Images (design photos from .seed-images/ if present, else template images)
   const images = {} as Record<ImageKey, number>
@@ -613,6 +616,12 @@ const run = async () => {
     limit: 1,
     depth: 0,
   })
+  const serviceFormDoc = await payload.find({
+    collection: 'forms',
+    where: { title: { equals: SERVICE_FORM_TITLE } },
+    limit: 1,
+    depth: 0,
+  })
   const pageTrees = [
     homePage(
       { greenValley: greenValley.id, riviera: riviera.id, bay: bay.id },
@@ -620,17 +629,25 @@ const run = async () => {
     ),
     aboutPage({ greenValley: greenValley.id, riviera: riviera.id, bay: bay.id }),
     contactPage((contactFormDoc.docs[0]?.id as number) ?? null),
+    ...morePages(
+      { greenValley: greenValley.id, riviera: riviera.id, bay: bay.id },
+      {
+        visit: (visitFormDoc.docs[0]?.id as number) ?? null,
+        service: (serviceFormDoc.docs[0]?.id as number) ?? null,
+      },
+    ),
   ]
   for (const { slug, ...tree } of pageTrees) {
     const own = await payload.find({
       collection: 'pages',
-      where: { and: [{ slug: { equals: slug } }, { demo: { not_equals: true } }] },
+      // Pages are created once: an existing page (yours or an earlier demo) is never overwritten
+      where: { slug: { equals: slug } },
       limit: 1,
       depth: 0,
       draft: true,
     })
     if (own.docs[0]) {
-      log(`page /${slug}: you already have your own page with this address — not changed`)
+      log(`page /${slug}: already exists — not changed`)
       continue
     }
     const page = await upsert(

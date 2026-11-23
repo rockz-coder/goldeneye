@@ -24,6 +24,7 @@ import {
   StatsBlock,
   StepsBlock,
   TeamBlock,
+  TextBlock,
 } from './ServerBlocks'
 import {
   BentoBlock,
@@ -150,6 +151,8 @@ export const RenderGoldeneyeBlock: React.FC<{ block: GeBlock }> = async ({ block
         />
       )
     }
+    case 'geText':
+      return <TextBlock {...block} />
     case 'geHomeHero':
       return <HomeHeroBlock {...block} />
     case 'geProjects':
