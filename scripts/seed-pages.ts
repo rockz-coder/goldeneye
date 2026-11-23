@@ -26,8 +26,8 @@ export const aboutPage = (ids: Ids) => ({
         'সতেরো বছর ধরে\nএকটি শব্দ অর্জন:\n*আস্থা।*',
       ),
       text: l(
-        'Goldeneye Developers Limited is a Dhaka real estate company building RAJUK-approved apartments and planned plot communities. We’re a REHAB member, and we put every land document, price and site photo where buyers can see it.',
-        'গোল্ডেনআই ডেভেলপার্স লিমিটেড ঢাকার একটি রিয়েল এস্টেট কোম্পানি — রাজউক অনুমোদিত অ্যাপার্টমেন্ট ও পরিকল্পিত প্লট কমিউনিটি তৈরি করে। আমরা রিহ্যাবের সদস্য, আর প্রতিটি জমির কাগজ, দাম ও সাইটের ছবি ক্রেতার চোখের সামনে রাখি।',
+        'GCL Property is a Dhaka real estate company building RAJUK-approved apartments and planned plot communities. We’re a REHAB member, and we put every land document, price and site photo where buyers can see it.',
+        'জিসিএল প্রপার্টি ঢাকার একটি রিয়েল এস্টেট কোম্পানি — রাজউক অনুমোদিত অ্যাপার্টমেন্ট ও পরিকল্পিত প্লট কমিউনিটি তৈরি করে। আমরা রিহ্যাবের সদস্য, আর প্রতিটি জমির কাগজ, দাম ও সাইটের ছবি ক্রেতার চোখের সামনে রাখি।',
       ),
       image: img('tower'),
       sideImage: img('interior'),
@@ -44,8 +44,8 @@ export const aboutPage = (ids: Ids) => ({
           year: l('2009', '২০০৯'),
           title: l('Founded with one building', 'একটি ভবন দিয়ে যাত্রা শুরু'),
           text: l(
-            'Goldeneye Tower, a six-storey building in Mirpur 10, handed over 2 months early to 10 families.',
-            'মিরপুর ১০-এ ছয়তলা গোল্ডেনআই টাওয়ার — ১০টি পরিবারকে ২ মাস আগেই হস্তান্তর।',
+            'GCL Tower, a six-storey building in Mirpur 10, handed over 2 months early to 10 families.',
+            'মিরপুর ১০-এ ছয়তলা জিসিএল টাওয়ার — ১০টি পরিবারকে ২ মাস আগেই হস্তান্তর।',
           ),
         },
         {
@@ -82,7 +82,7 @@ export const aboutPage = (ids: Ids) => ({
         },
         {
           year: l('2026', '২০২৬'),
-          title: l('Goldeneye Heights handed over', 'গোল্ডেনআই হাইটস হস্তান্তর'),
+          title: l('GCL Heights handed over', 'জিসিএল হাইটস হস্তান্তর'),
           text: l(
             'Our 12th project and 2,500th family. Riviera and Orchid rising, Horizon in design.',
             'আমাদের ১২তম প্রকল্প ও ২,৫০০তম পরিবার। রিভিয়েরা ও অর্কিড নির্মাণাধীন, হরাইজন নকশায়।',
@@ -196,8 +196,8 @@ export const aboutPage = (ids: Ids) => ({
           'একটি ভবন তার বিক্রেতার চেয়ে বেশি দিন টেকে। আমরা এমনভাবে বানাই যেন পাশের বাসায় আমরাই থাকব।',
         ),
         text: l(
-          'When I started Goldeneye, most buyers I met had one story in common: a relative who paid for a flat and waited years for it, or a plot that turned out to have three owners. We decided the only way to be different was to be checkable. Every document open, every price written, every month photographed.',
-          'গোল্ডেনআই শুরুর সময় বেশিরভাগ ক্রেতার একই গল্প ছিল: কোনো আত্মীয় ফ্ল্যাটের টাকা দিয়ে বছরের পর বছর অপেক্ষা করেছেন, অথবা একটি প্লটের তিনজন মালিক বেরিয়েছে। আমরা ঠিক করলাম আলাদা হওয়ার একমাত্র উপায় — যাচাইযোগ্য হওয়া। প্রতিটি কাগজ খোলা, প্রতিটি দাম লিখিত, প্রতি মাসের ছবি তোলা।',
+          'When I started GCL Property, most buyers I met had one story in common: a relative who paid for a flat and waited years for it, or a plot that turned out to have three owners. We decided the only way to be different was to be checkable. Every document open, every price written, every month photographed.',
+          'জিসিএল প্রপার্টি শুরুর সময় বেশিরভাগ ক্রেতার একই গল্প ছিল: কোনো আত্মীয় ফ্ল্যাটের টাকা দিয়ে বছরের পর বছর অপেক্ষা করেছেন, অথবা একটি প্লটের তিনজন মালিক বেরিয়েছে। আমরা ঠিক করলাম আলাদা হওয়ার একমাত্র উপায় — যাচাইযোগ্য হওয়া। প্রতিটি কাগজ খোলা, প্রতিটি দাম লিখিত, প্রতি মাসের ছবি তোলা।',
         ),
         signature: true,
       },
@@ -336,19 +336,19 @@ export const aboutPage = (ids: Ids) => ({
         { property: ids.greenValley, status: 'ongoing', year: '2027' },
         { property: ids.bay, status: 'upcoming', year: '2028' },
         {
-          name: l('Goldeneye Shapla', 'গোল্ডেনআই শাপলা'),
+          name: l('GCL Shapla', 'জিসিএল শাপলা'),
           location: l('Dhanmondi', 'ধানমন্ডি'),
           status: 'completed',
           year: '2022',
         },
         {
-          name: l('Goldeneye Kadam', 'গোল্ডেনআই কদম'),
+          name: l('GCL Kadam', 'জিসিএল কদম'),
           location: l('Mohammadpur', 'মোহাম্মদপুর'),
           status: 'completed',
           year: '2019',
         },
         {
-          name: l('Goldeneye Tower', 'গোল্ডেনআই টাওয়ার'),
+          name: l('GCL Tower', 'জিসিএল টাওয়ার'),
           location: l('Mirpur 10', 'মিরপুর ১০'),
           status: 'completed',
           year: '2010',
@@ -360,14 +360,14 @@ export const aboutPage = (ids: Ids) => ({
       heading: l('Recognition & affiliations', 'স্বীকৃতি ও সদস্যপদ'),
       awards: [
         [
-          'Best Residential Project — Goldeneye Heights',
-          'সেরা আবাসিক প্রকল্প — গোল্ডেনআই হাইটস',
+          'Best Residential Project — GCL Heights',
+          'সেরা আবাসিক প্রকল্প — জিসিএল হাইটস',
           'Dhaka Property Awards · 2025',
           'ঢাকা প্রপার্টি অ্যাওয়ার্ডস · ২০২৫',
         ],
         [
-          'Silver pre-certification — Goldeneye Riviera',
-          'সিলভার প্রি-সার্টিফিকেশন — গোল্ডেনআই রিভিয়েরা',
+          'Silver pre-certification — GCL Riviera',
+          'সিলভার প্রি-সার্টিফিকেশন — জিসিএল রিভিয়েরা',
           'Green Building Council · 2024',
           'গ্রিন বিল্ডিং কাউন্সিল · ২০২৪',
         ],
@@ -454,7 +454,7 @@ export const contactPage = (formId: number | null) => ({
   meta: {
     title: 'Contact us',
     description:
-      'Call, WhatsApp or visit Goldeneye Developers in Bashundhara, Dhaka. Sat–Thu, 10am to 7pm. Free pickup for site visits.',
+      'Call, WhatsApp or visit GCL Property in Bashundhara, Dhaka. Sat–Thu, 10am to 7pm. Free pickup for site visits.',
   },
   layout: [
     {
@@ -490,8 +490,8 @@ export const contactPage = (formId: number | null) => ({
           style: 'white',
           icon: 'email',
           label: l('Email', 'ইমেইল'),
-          value: l('info@goldeneyedev.com', 'info@goldeneyedev.com'),
-          url: 'mailto:info@goldeneyedev.com',
+          value: l('info@gclproperty.com', 'info@gclproperty.com'),
+          url: 'mailto:info@gclproperty.com',
         },
         {
           style: 'sand',
@@ -558,30 +558,30 @@ export const contactPage = (formId: number | null) => ({
           name: l('Sales', 'বিক্রয়'),
           text: l('Prices, availability, site visits', 'দাম, প্রাপ্যতা, সাইট ভিজিট'),
           phone: '+880 1700-000000',
-          email: 'sales@goldeneyedev.com',
+          email: 'sales@gclproperty.com',
         },
         {
           name: l('NRB desk', 'এনআরবি ডেস্ক'),
           text: l('Video visits, PoA, remittance', 'ভিডিও ভিজিট, পাওয়ার অব অ্যাটর্নি, রেমিট্যান্স'),
           phone: '+880 1700-000001',
           whatsapp: true,
-          email: 'nrb@goldeneyedev.com',
+          email: 'nrb@gclproperty.com',
         },
         {
           name: l('After-sales', 'বিক্রয়-পরবর্তী সেবা'),
           text: l('Warranty & service requests', 'ওয়ারেন্টি ও সার্ভিস অনুরোধ'),
           phone: '+880 1700-000002',
-          email: 'care@goldeneyedev.com',
+          email: 'care@gclproperty.com',
         },
         {
           name: l('Careers', 'ক্যারিয়ার'),
           text: l('Jobs & internships', 'চাকরি ও ইন্টার্নশিপ'),
-          email: 'careers@goldeneyedev.com',
+          email: 'careers@gclproperty.com',
         },
         {
           name: l('Press', 'গণমাধ্যম'),
           text: l('Media & interviews', 'মিডিয়া ও সাক্ষাৎকার'),
-          email: 'press@goldeneyedev.com',
+          email: 'press@gclproperty.com',
         },
       ],
     },
@@ -637,8 +637,8 @@ export const contactPage = (formId: number | null) => ({
           'এনআরবি ডেস্কে হোয়াটসঅ্যাপ করুন। আমরা আপনার সময় অনুযায়ী কল ঠিক করি, ছুটির দিনেও।',
         ],
         [
-          'I already own a Goldeneye home and need a repair.',
-          'আমার গোল্ডেনআই বাড়িতে মেরামত দরকার।',
+          'I already own a GCL Property home and need a repair.',
+          'আমার জিসিএল প্রপার্টি বাড়িতে মেরামত দরকার।',
           'Contact after-sales directly. Most tickets are resolved within 48 hours.',
           'সরাসরি বিক্রয়-পরবর্তী সেবায় যোগাযোগ করুন। বেশিরভাগ অনুরোধ ৪৮ ঘণ্টায় সমাধান হয়।',
         ],

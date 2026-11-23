@@ -51,7 +51,7 @@ export default buildConfig({
     // Goldeneye: the admin design is a light theme
     theme: 'light',
     meta: {
-      titleSuffix: '· Goldeneye admin',
+      titleSuffix: '· GCL Property admin',
     },
     importMap: {
       baseDir: path.resolve(dirname),

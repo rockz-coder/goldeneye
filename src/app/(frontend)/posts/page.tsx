@@ -58,6 +58,6 @@ export default async function Page() {
 
 export function generateMetadata(): Metadata {
   return {
-    title: `News & updates | Goldeneye Developers Limited`, // Goldeneye: site name
+    title: `News & updates | GCL Property`, // Goldeneye: site name
   }
 }

@@ -138,9 +138,9 @@ export async function generateMetadata({ params }: Args): Promise<Metadata> {
   const { slug = '' } = await params
   const data = await getProjectPageData(decodeURIComponent(slug), draft)
   const project = data?.project
-  if (!project) return { title: 'Goldeneye Developers Limited' }
+  if (!project) return { title: 'GCL Property' }
 
-  const title = `${project.title} | Goldeneye Developers Limited`
+  const title = `${project.title} | GCL Property`
   const description = (project.secondSection?.text || project.location || '').slice(0, 160)
   const image =
     project.featuredImage && typeof project.featuredImage === 'object'

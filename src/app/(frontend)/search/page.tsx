@@ -83,6 +83,6 @@ export default async function Page({ searchParams: searchParamsPromise }: Args) 
 
 export function generateMetadata(): Metadata {
   return {
-    title: `Search | Goldeneye Developers Limited`, // Goldeneye: site name
+    title: `Search | GCL Property`, // Goldeneye: site name
   }
 }

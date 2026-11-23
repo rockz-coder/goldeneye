@@ -158,7 +158,7 @@ export const HeaderClient: React.FC<HeaderClientProps> = ({ data }) => {
         )}
       >
         <div className="ge-wrap flex h-20 items-center justify-between gap-6">
-          <Link aria-label="Goldeneye Developers Limited — home" className="no-underline" href="/">
+          <Link aria-label="GCL Property — home" className="no-underline" href="/">
             <GoldeneyeLogo markBg={overlay ? 'rgba(13,19,48,.55)' : '#151D45'} />
           </Link>
 

@@ -390,7 +390,7 @@ export const GeCompareBlock: Block = {
   interfaceName: 'GeCompareBlock',
   labels: { singular: 'Comparison table', plural: 'Comparison tables' },
   fields: [
-    eyebrowField('The Goldeneye promise'),
+    eyebrowField('The GCL Property promise'),
     headingField('What’s in writing, not in the brochure.'),
     textField('text', 'Text', undefined, 2),
     {
@@ -400,7 +400,7 @@ export const GeCompareBlock: Block = {
           width: '50%',
           placeholder: 'Typical market practice',
         }),
-        plainText('colB', 'Highlighted column title', { width: '50%', placeholder: 'Goldeneye' }),
+        plainText('colB', 'Highlighted column title', { width: '50%', placeholder: 'GCL Property' }),
       ],
     },
     {
@@ -452,7 +452,7 @@ export const GeTestimonialsBlock: Block = {
             plainText('name', 'Name', { required: true, width: '50%' }),
             plainText('meta', 'Home / city', {
               width: '50%',
-              placeholder: 'Owner, Goldeneye Heights',
+              placeholder: 'Owner, GCL Heights',
             }),
           ],
         },
@@ -565,7 +565,7 @@ export const GeNewsBlock: Block = {
   interfaceName: 'GeNewsBlock',
   labels: { singular: 'Latest news', plural: 'Latest news' },
   fields: [
-    headingField('Latest from Goldeneye'),
+    headingField('Latest from GCL Property'),
     simpleLink('link', 'Link next to the heading (optional)'),
     {
       name: 'count',

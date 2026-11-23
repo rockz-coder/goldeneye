@@ -15,7 +15,7 @@ import { getServerSideURL } from '@/utilities/getURL'
 
 const generateTitle: GenerateTitle<Post | Page> = ({ doc }) => {
   // Goldeneye: site name instead of the template's name
-  return doc?.title ? `${doc.title} | Goldeneye Developers Limited` : 'Goldeneye Developers Limited'
+  return doc?.title ? `${doc.title} | GCL Property` : 'GCL Property'
 }
 
 const generateURL: GenerateURL<Post | Page> = ({ doc }) => {

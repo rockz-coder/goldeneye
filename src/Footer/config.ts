@@ -134,29 +134,29 @@ export const Footer: GlobalConfig = {
                     {
                       link: {
                         type: 'custom',
-                        url: '/projects/goldeneye-heights',
-                        label: 'Goldeneye Heights',
+                        url: '/projects/gcl-heights',
+                        label: 'GCL Heights',
                       },
                     },
                     {
                       link: {
                         type: 'custom',
-                        url: '/projects/goldeneye-riviera',
-                        label: 'Goldeneye Riviera',
+                        url: '/projects/gcl-riviera',
+                        label: 'GCL Riviera',
                       },
                     },
                     {
                       link: {
                         type: 'custom',
-                        url: '/projects/goldeneye-green-valley',
-                        label: 'Goldeneye Green Valley',
+                        url: '/projects/gcl-green-valley',
+                        label: 'GCL Green Valley',
                       },
                     },
                     {
                       link: {
                         type: 'custom',
-                        url: '/projects/goldeneye-orchid',
-                        label: 'Goldeneye Orchid',
+                        url: '/projects/gcl-orchid',
+                        label: 'GCL Orchid',
                       },
                     },
                     {
@@ -240,7 +240,7 @@ export const Footer: GlobalConfig = {
                       name: 'email',
                       type: 'email',
                       label: 'Email',
-                      defaultValue: 'info@goldeneyedev.com',
+                      defaultValue: 'info@gclproperty.com',
                       admin: { width: '50%' },
                     },
                   ],
@@ -265,13 +265,13 @@ export const Footer: GlobalConfig = {
               label: 'Copyright text',
               localized: true,
               defaultValue:
-                '© 2026 Goldeneye Developers Limited. Prices and availability subject to change.',
+                '© 2026 GCL Property. Prices and availability subject to change.',
             },
             {
               name: 'wordmark',
               type: 'text',
               label: 'Big background word',
-              defaultValue: 'Goldeneye',
+              defaultValue: 'GCL Property',
               admin: {
                 description: 'The very large faded word above the bottom bar. Leave empty to hide.',
               },

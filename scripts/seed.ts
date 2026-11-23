@@ -45,7 +45,7 @@ const DEMO_PDF_ALT = 'Demo · sample document (PDF)'
 
 /** A tiny one-page PDF (used for the paperwork “View” buttons in the demo). */
 const makeDemoPdf = (): Buffer => {
-  const text = 'Goldeneye demo document - replace it with the real PDF in the admin.'
+  const text = 'GCL Property demo document - replace it with the real PDF in the admin.'
   const objects = [
     '<< /Type /Catalog /Pages 2 0 R >>',
     '<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
@@ -316,7 +316,7 @@ const makeGrid = (
 const run = async () => {
   const payload = await getPayload({ config })
   const log = (msg: string) => console.log(`  ${msg}`)
-  console.log('Goldeneye demo seed')
+  console.log('GCL Property demo seed')
 
   // 0. Forms for the property page + contact page (created once, never overwritten)
   for (const form of [...leadForms, contactForm, visitForm]) {
@@ -451,10 +451,10 @@ const run = async () => {
   const greenValley = await upsert(
     payload,
     'projects',
-    { slug: { equals: 'goldeneye-green-valley' } },
+    { slug: { equals: 'gcl-green-valley' } },
     {
       ...greenValleyDetails,
-      slug: 'goldeneye-green-valley',
+      slug: 'gcl-green-valley',
       featuredImage: { __img: 'aerial' },
       propertyType: types.land,
       sections: [greenValleyGallery],
@@ -487,16 +487,16 @@ const run = async () => {
       ]),
     },
   )
-  log(`property: Goldeneye Green Valley (id ${greenValley.id}) — Land, own Gallery`)
+  log(`property: GCL Green Valley (id ${greenValley.id}) — Land, own Gallery`)
 
   const flatRow = ['flat-1200', 'flat-1500', 'flat-1500', 'flat-1200']
   const riviera = await upsert(
     payload,
     'projects',
-    { slug: { equals: 'goldeneye-riviera' } },
+    { slug: { equals: 'gcl-riviera' } },
     {
       ...rivieraDetails,
-      slug: 'goldeneye-riviera',
+      slug: 'gcl-riviera',
       featuredImage: { __img: 'towers' },
       propertyType: types.flat,
     },
@@ -509,7 +509,7 @@ const run = async () => {
       ]),
     },
   )
-  log(`property: Goldeneye Riviera (id ${riviera.id}) — Flat, template Gallery`)
+  log(`property: GCL Riviera (id ${riviera.id}) — Flat, template Gallery`)
 
   const hotelRow = [
     'hotel-studio',
@@ -522,10 +522,10 @@ const run = async () => {
   const bay = await upsert(
     payload,
     'projects',
-    { slug: { equals: 'goldeneye-bay-suites' } },
+    { slug: { equals: 'gcl-bay-suites' } },
     {
       ...baySuitesDetails,
-      slug: 'goldeneye-bay-suites',
+      slug: 'gcl-bay-suites',
       featuredImage: { __img: 'tower' },
       propertyType: types.hotel,
     },
@@ -538,7 +538,7 @@ const run = async () => {
       ]),
     },
   )
-  log(`property: Goldeneye Bay Suites (id ${bay.id}) — Hotel`)
+  log(`property: GCL Bay Suites (id ${bay.id}) — Hotel`)
 
   // 4b. All properties page texts — only when nobody has saved that page yet
   const pp = await payload.findGlobal({ slug: 'properties-page', depth: 0, locale: 'en' })

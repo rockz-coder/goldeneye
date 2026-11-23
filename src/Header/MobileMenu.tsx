@@ -45,7 +45,7 @@ export const MobileMenu: React.FC<Props> = ({
       role="dialog"
     >
       <div className="flex items-center justify-between">
-        <span className="ge-disp text-[22px] font-bold">Goldeneye</span>
+        <span className="ge-disp text-[22px] font-bold">GCL Property</span>
         <button
           aria-label="Close menu"
           className="h-11 w-11 cursor-pointer rounded-full border border-[rgba(246,244,239,.25)] bg-transparent text-[22px] text-ge-paper"

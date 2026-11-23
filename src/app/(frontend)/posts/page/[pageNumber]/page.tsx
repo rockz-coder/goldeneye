@@ -65,7 +65,7 @@ export default async function Page({ params: paramsPromise }: Args) {
 export async function generateMetadata({ params: paramsPromise }: Args): Promise<Metadata> {
   const { pageNumber } = await paramsPromise
   return {
-    title: `News & updates, page ${pageNumber || ''} | Goldeneye Developers Limited`, // Goldeneye: site name
+    title: `News & updates, page ${pageNumber || ''} | GCL Property`, // Goldeneye: site name
   }
 }
 

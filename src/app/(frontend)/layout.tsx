@@ -77,8 +77,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
 export const metadata: Metadata = {
   metadataBase: new URL(getServerSideURL()),
   openGraph: mergeOpenGraph(),
+  // Goldeneye: the template's "@payloadcms" creator was removed
   twitter: {
     card: 'summary_large_image',
-    creator: '@payloadcms',
   },
 }

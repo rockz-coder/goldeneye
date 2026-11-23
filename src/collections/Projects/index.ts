@@ -87,7 +87,7 @@ export const Projects: CollectionConfig<'projects'> = {
               localized: true,
               required: true,
               admin: {
-                placeholder: 'Goldeneye Green Valley',
+                placeholder: 'GCL Green Valley',
                 components: {
                   Cell: '@/components/admin/ProjectListCells#ProjectTitleCell',
                 },

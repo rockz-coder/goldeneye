@@ -1,4 +1,6 @@
-# Goldeneye Developers Limited — website
+# GCL Property — website
+
+Brand: **GCL Property** (rebranded from "Goldeneye Developers Limited" in Phase 10; `scripts/rebrand-gcl.ts`). "Goldeneye" stays only as the internal code name (`ge-` classes, `// Goldeneye:` markers, folder). Logo: `src/components/GoldeneyeLogo` (`GclMark`).
 
 Next.js 16 + Payload CMS 3 + PostgreSQL (Neon). Real estate, Dhaka. Built from the Payload **website** template.
 

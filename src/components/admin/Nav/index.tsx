@@ -1,4 +1,5 @@
 import type { ServerProps } from 'payload'
+import { GclMark } from '@/components/GoldeneyeLogo'
 
 import { NavHamburger, NavWrapper } from '@payloadcms/next/client'
 import { Logout } from '@payloadcms/ui'
@@ -119,19 +120,9 @@ export const GoldeneyeNav = async (props: ServerProps) => {
     <NavWrapper baseClass="nav">
       <nav className="nav__wrap ge-nav">
         <a aria-label="Dashboard" className="ge-nav__brand" href={admin}>
-          <svg aria-hidden="true" height="38" viewBox="0 0 42 42" width="38">
-            <rect fill="#1E2A5E" height="42" rx="11" width="42" />
-            <path
-              d="M8 22c4.5-6.5 8.6-9.5 13-9.5s8.5 3 13 9.5c-4.5 6.5-8.6 9.5-13 9.5S12.5 28.5 8 22z"
-              fill="none"
-              stroke="#C9A35C"
-              strokeWidth="2.2"
-            />
-            <circle cx="21" cy="22" fill="#C9A35C" r="4.6" />
-            <path d="M21 6v4" stroke="#C9A35C" strokeLinecap="round" strokeWidth="2.2" />
-          </svg>
+          <GclMark bg="#1E2A5E" size={38} />
           <span>
-            <span className="ge-nav__brand-name">Goldeneye</span>
+            <span className="ge-nav__brand-name">GCL Property</span>
             <span className="ge-nav__brand-sub">Admin</span>
           </span>
         </a>

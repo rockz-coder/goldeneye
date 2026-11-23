@@ -525,7 +525,7 @@ export const GePortfolioBlock: Block = {
         {
           type: 'row',
           fields: [
-            plainText('name', 'Name', { width: '50%', placeholder: 'Goldeneye Tower' }),
+            plainText('name', 'Name', { width: '50%', placeholder: 'GCL Tower' }),
             plainText('location', 'Area', { width: '50%', placeholder: 'Mirpur 10' }),
           ],
         },

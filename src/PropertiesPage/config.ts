@@ -145,7 +145,7 @@ export const PropertiesPage: GlobalConfig = {
               localized: true,
               admin: { rows: 6, description: 'Leave an empty line between paragraphs.' },
               defaultValue:
-                'Goldeneye Developers offers ready and under-construction apartments, RAJUK-approved residential plots and hotel shares. Every listing shows the real price, the handover date and the approval status.\n\nBuying from abroad? Our NRB desk handles video visits, digital signing and power-of-attorney registration.',
+                'GCL Property offers ready and under-construction apartments, RAJUK-approved residential plots and hotel shares. Every listing shows the real price, the handover date and the approval status.\n\nBuying from abroad? Our NRB desk handles video visits, digital signing and power-of-attorney registration.',
             },
             {
               name: 'seoLinks',
@@ -205,7 +205,7 @@ export const PropertiesPage: GlobalConfig = {
               label: 'Meta description',
               localized: true,
               defaultValue:
-                'RAJUK-approved plots, apartments and hotel shares by Goldeneye Developers. Real prices, handover dates and approval status.',
+                'RAJUK-approved plots, apartments and hotel shares by GCL Property. Real prices, handover dates and approval status.',
             },
           ],
         },

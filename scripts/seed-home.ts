@@ -44,7 +44,7 @@ export const visitForm = {
     {
       blockType: 'checkbox',
       name: 'consent',
-      label: 'I agree to be contacted by Goldeneye about this visit by phone or WhatsApp.',
+      label: 'I agree to be contacted by GCL Property about this visit by phone or WhatsApp.',
       required: true,
       defaultValue: false,
       width: 100,
@@ -62,7 +62,7 @@ export const homePage = (ids: Ids, visitFormId: number | null) => ({
   meta: {
     title: 'RAJUK-approved homes and plots in Dhaka',
     description:
-      'Goldeneye Developers: RAJUK-approved apartments, planned plot communities and hotel shares, with every land document, price and construction photo out in the open.',
+      'GCL Property: RAJUK-approved apartments, planned plot communities and hotel shares, with every land document, price and construction photo out in the open.',
   },
   layout: [
     {
@@ -77,7 +77,7 @@ export const homePage = (ids: Ids, visitFormId: number | null) => ({
         'RAJUK-approved apartments and planned plot communities across Dhaka — with every land document, price and construction photo out in the open.',
         'ঢাকা জুড়ে রাজউক অনুমোদিত অ্যাপার্টমেন্ট ও পরিকল্পিত প্লট কমিউনিটি — প্রতিটি জমির কাগজ, দাম ও নির্মাণের ছবি সবার সামনে।',
       ),
-      showSearch: true,
+      showSearch: false, // owner: search hidden on the home page for now
       locations: [
         ['Bashundhara', 'বসুন্ধরা'],
         ['Purbachal', 'পূর্বাচল'],
@@ -158,8 +158,8 @@ export const homePage = (ids: Ids, visitFormId: number | null) => ({
       eyebrow: l('Who we are', 'আমরা কারা'),
       heading: l('More than buildings. We build neighbourhoods.', 'শুধু ভবন নয়। আমরা গড়ি প্রতিবেশ।'),
       text: l(
-        'Goldeneye started in 2009 with one six-storey building in Mirpur. Seventeen years later, 2,500 families live in homes we planned around light, cross-ventilation and the people next door — and most of them came to us through a neighbour.',
-        '২০০৯ সালে মিরপুরের একটি ছয়তলা ভবন দিয়ে গোল্ডেনআইয়ের যাত্রা। সতেরো বছর পর ২,৫০০ পরিবার এমন বাড়িতে থাকে যা আলো, বাতাস ও প্রতিবেশীর কথা ভেবে পরিকল্পিত — আর তাদের বেশিরভাগ এসেছেন একজন প্রতিবেশীর মাধ্যমে।',
+        'GCL Property started in 2009 with one six-storey building in Mirpur. Seventeen years later, 2,500 families live in homes we planned around light, cross-ventilation and the people next door — and most of them came to us through a neighbour.',
+        '২০০৯ সালে মিরপুরের একটি ছয়তলা ভবন দিয়ে জিসিএল প্রপার্টির যাত্রা। সতেরো বছর পর ২,৫০০ পরিবার এমন বাড়িতে থাকে যা আলো, বাতাস ও প্রতিবেশীর কথা ভেবে পরিকল্পিত — আর তাদের বেশিরভাগ এসেছেন একজন প্রতিবেশীর মাধ্যমে।',
       ),
       checklist: [
         ['BNBC 2020 earthquake-resistant design', 'বিএনবিসি ২০২০ ভূমিকম্প সহনশীল নকশা'],
@@ -175,7 +175,7 @@ export const homePage = (ids: Ids, visitFormId: number | null) => ({
       items: [
         ['17', '১৭', '', 'Years building in Dhaka', 'বছর ধরে ঢাকায় নির্মাণ'],
         ['12', '১২', '', 'Projects handed over', 'প্রকল্প হস্তান্তর'],
-        ['2,500', '২,৫০০', '+', 'Families living in a Goldeneye home', 'পরিবার গোল্ডেনআইয়ের বাড়িতে'],
+        ['2,500', '২,৫০০', '+', 'Families living in a GCL Property home', 'পরিবার জিসিএল প্রপার্টির বাড়িতে'],
         ['3.1', '৩.১', 'M', 'Square feet delivered', 'বর্গফুট হস্তান্তর'],
       ].map(([v, vb, s, t, tb]) => ({ value: l(v, vb), suffix: l(s, s), label: l(t, tb) })),
     },
@@ -288,12 +288,12 @@ export const homePage = (ids: Ids, visitFormId: number | null) => ({
       buttons: [
         {
           label: l('Explore plots', 'প্লট দেখুন'),
-          url: '/projects/goldeneye-green-valley#plots',
+          url: '/projects/gcl-green-valley#plots',
           style: 'solid',
         },
         {
           label: l('See the property', 'প্রপার্টি দেখুন'),
-          url: '/projects/goldeneye-green-valley',
+          url: '/projects/gcl-green-valley',
           style: 'outline',
         },
       ],
@@ -312,7 +312,7 @@ export const homePage = (ids: Ids, visitFormId: number | null) => ({
         ['Master bed', 'মাস্টার বেড'],
         ['Balcony', 'বারান্দা'],
       ].map(([en, bn]) => ({ text: l(en, bn) })),
-      link: { label: l('See the show flat', 'শো ফ্ল্যাট দেখুন'), url: '/projects/goldeneye-riviera' },
+      link: { label: l('See the show flat', 'শো ফ্ল্যাট দেখুন'), url: '/projects/gcl-riviera' },
     },
     {
       blockType: 'geTracker',
@@ -423,14 +423,14 @@ export const homePage = (ids: Ids, visitFormId: number | null) => ({
     },
     {
       blockType: 'geCompare',
-      eyebrow: l('The Goldeneye promise', 'গোল্ডেনআইয়ের প্রতিশ্রুতি'),
+      eyebrow: l('The GCL Property promise', 'জিসিএল প্রপার্টির প্রতিশ্রুতি'),
       heading: l('What’s in writing, not in the brochure.', 'যা লিখিত, শুধু ব্রোশিউরে নয়।'),
       text: l(
         'Every line on the right is a clause in your sale agreement. Ask any developer for the same.',
         'ডান পাশের প্রতিটি লাইন আপনার বিক্রয় চুক্তির একটি শর্ত। যেকোনো ডেভেলপারের কাছে একই জিনিস চেয়ে দেখুন।',
       ),
       colA: l('Typical market practice', 'বাজারের সাধারণ চর্চা'),
-      colB: l('Goldeneye', 'গোল্ডেনআই'),
+      colB: l('GCL Property', 'জিসিএল প্রপার্টি'),
       rows: [
         [
           'Price',
@@ -557,7 +557,7 @@ export const homePage = (ids: Ids, visitFormId: number | null) => ({
     },
     {
       blockType: 'geNews',
-      heading: l('Latest from Goldeneye', 'গোল্ডেনআইয়ের সর্বশেষ খবর'),
+      heading: l('Latest from GCL Property', 'জিসিএল প্রপার্টির সর্বশেষ খবর'),
       link: { label: l('All news →', 'সব খবর →'), url: '/posts' },
       count: 3,
     },

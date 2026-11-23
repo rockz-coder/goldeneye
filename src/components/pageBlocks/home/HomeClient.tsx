@@ -542,7 +542,7 @@ export const TrackerTabs: React.FC<{ projects: TrackerProject[]; note?: string |
               role="tab"
               type="button"
             >
-              {x.name.replace(/^Goldeneye\s+/i, '')}
+              {x.name.replace(/^(GCL|Goldeneye)\s+/i, '')}
             </button>
           ))}
         </div>

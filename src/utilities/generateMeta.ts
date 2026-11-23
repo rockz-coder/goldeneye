@@ -8,7 +8,7 @@ import { getServerSideURL } from './getURL'
 const getImageURL = (image?: Media | Config['db']['defaultIDType'] | null) => {
   const serverUrl = getServerSideURL()
 
-  let url = serverUrl + '/website-template-OG.webp'
+  let url = serverUrl + '/gcl-og.png' // Goldeneye: GCL Property share image
 
   if (image && typeof image === 'object' && 'url' in image) {
     const ogUrl = image.sizes?.og?.url
@@ -28,8 +28,8 @@ export const generateMeta = async (args: {
 
   // Goldeneye: site name instead of the template's name
   const title = doc?.meta?.title
-    ? doc?.meta?.title + ' | Goldeneye Developers Limited'
-    : 'Goldeneye Developers Limited'
+    ? doc?.meta?.title + ' | GCL Property'
+    : 'GCL Property'
 
   return {
     description: doc?.meta?.description,

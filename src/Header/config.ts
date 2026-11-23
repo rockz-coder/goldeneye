@@ -45,7 +45,7 @@ export const Header: GlobalConfig = {
                       label: 'Offer text',
                       localized: true,
                       defaultValue:
-                        'Book a Goldeneye Riviera apartment before 31 Dec and save up to 10%',
+                        'Book a GCL Riviera apartment before 31 Dec and save up to 10%',
                       admin: { width: '80%' },
                     },
                   ],
@@ -65,7 +65,7 @@ export const Header: GlobalConfig = {
                       name: 'offerLinkUrl',
                       type: 'text',
                       label: 'Offer link URL',
-                      admin: { width: '50%', placeholder: '/projects/goldeneye-riviera' },
+                      admin: { width: '50%', placeholder: '/projects/gcl-riviera' },
                     },
                   ],
                 },
@@ -93,7 +93,7 @@ export const Header: GlobalConfig = {
                       name: 'email',
                       type: 'email',
                       label: 'Email',
-                      defaultValue: 'info@goldeneyedev.com',
+                      defaultValue: 'info@gclproperty.com',
                       admin: { width: '33%' },
                     },
                     {

@@ -1150,7 +1150,7 @@ export const demoTypes = [
 /* ------------------------------------------------------------------ */
 
 export const greenValleyDetails = {
-  title: l('Goldeneye Green Valley', 'গোল্ডেনআই গ্রিন ভ্যালি'),
+  title: l('GCL Green Valley', 'জিসিএল গ্রিন ভ্যালি'),
   cardLabel: l('Green Valley · Residential plots', 'গ্রিন ভ্যালি · আবাসিক প্লট'),
   location: l(
     'Kanchan, Purbachal · 7 min from the 300-ft expressway',
@@ -1256,7 +1256,7 @@ export const greenValleyGallery = {
 }
 
 export const rivieraDetails = {
-  title: l('Goldeneye Riviera', 'গোল্ডেনআই রিভিয়েরা'),
+  title: l('GCL Riviera', 'জিসিএল রিভিয়েরা'),
   cardLabel: l('Riviera · Apartments', 'রিভিয়েরা · অ্যাপার্টমেন্ট'),
   projectStatus: 'construction',
   location: l('Purbachal · lakeside apartments', 'পূর্বাচল · লেকের পাশে অ্যাপার্টমেন্ট'),
@@ -1295,7 +1295,7 @@ export const rivieraDetails = {
 }
 
 export const baySuitesDetails = {
-  title: l('Goldeneye Bay Suites', 'গোল্ডেনআই বে স্যুটস'),
+  title: l('GCL Bay Suites', 'জিসিএল বে স্যুটস'),
   cardLabel: l('Bay Suites · Hotel shares', 'বে স্যুটস · হোটেল শেয়ার'),
   location: l('Inani, Marine Drive · Cox’s Bazar', 'ইনানী, মেরিন ড্রাইভ · কক্সবাজার'),
   startingPrice: l('৳45 Lakh', '৳৪৫ লাখ'),

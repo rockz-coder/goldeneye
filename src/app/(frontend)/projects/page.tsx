@@ -43,7 +43,7 @@ export default async function PropertiesPage() {
       />
 
       {trust.length > 0 && (
-        <section aria-label="Why buy with Goldeneye" className="bg-ge-ink text-white">
+        <section aria-label="Why buy with GCL Property" className="bg-ge-ink text-white">
           <div className="ge-wrap grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-7 py-14">
             {trust.map((item, i) => (
               <div key={item.id || i}>
@@ -104,7 +104,7 @@ export default async function PropertiesPage() {
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getCachedGlobal('properties-page', 1)()
-  const title = `${settings?.metaTitle || 'Properties'} | Goldeneye Developers Limited`
+  const title = `${settings?.metaTitle || 'Properties'} | GCL Property`
   const description = settings?.metaDescription || undefined
   return {
     title,

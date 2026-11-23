@@ -200,6 +200,16 @@ Not checked by Claude in the browser: the admin Properties list (no admin login)
 - `/projects` also reads `?max=` (budget from the home search).
 - **Seed**: demo **Home** page (slug `home` = the website's `/`), English + Bangla, and the "Site visit request" form.
 
+## Phase 10 — Rebrand to GCL Property + small fixes
+
+**Built**
+- **New brand "GCL Property"** everywhere visitors and admin users look: logo (gold house mark on navy + "GCL / PROPERTY"), header, mobile menu, footer, login screen, admin sidebar, browser-tab icon (`public/favicon.svg` + `favicon.ico`), page titles ("… | GCL Property"), share preview (name, text and a navy image with the mark: `public/gcl-og.png`), emails (@gclproperty.com), demo projects (GCL Riviera, GCL Green Valley, GCL Bay Suites …), English and Bangla (জিসিএল প্রপার্টি).
+- Saved content was updated by `scripts/rebrand-gcl.ts` (pages, properties, forms, Properties page texts; leads untouched). Old addresses `/projects/goldeneye-…` redirect to `/projects/gcl-…`.
+- Code names stay (CSS `ge-…`, `// Goldeneye:` markers, folder name) — visitors never see them.
+- **Home**: the search bar is hidden (the block's "Show the search bar" box is off; tick it to bring it back).
+- **Plot grid**: a road box now shows the word **ROAD**.
+- **Price & instalments**: no corner checkbox any more. A corner plot shows a gold "Corner (+10%)" label and its price already includes the premium, the same as the selected-plot card.
+
 ## Not built yet (plan the next steps)
 - **Front end**: the Bangla front end and language switch; header over the home hero (transparent header); floating WhatsApp / back-to-top buttons; other pages (Services, NRB desk, Careers …) — they can be built from the page blocks.
 - **Forms and leads**: newsletter, site-visit booking, email notifications for the property forms (needs an email service).

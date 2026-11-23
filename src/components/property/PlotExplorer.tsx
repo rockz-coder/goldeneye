@@ -58,7 +58,6 @@ export const PlotExplorer: React.FC<{ tabs: PlotTab[]; baseType: BaseType | null
   const [tabIndex, setTabIndex] = useState(0)
   const [sizeFilter, setSizeFilter] = useState<string | null>(null)
   const [selectedId, setSelectedId] = useState<string | null>(null)
-  const [cornerChoice, setCornerChoice] = useState<boolean | null>(null)
   const [down, setDown] = useState(20)
   const [months, setMonths] = useState(24)
 
@@ -75,7 +74,8 @@ export const PlotExplorer: React.FC<{ tabs: PlotTab[]; baseType: BaseType | null
   }, [boxes])
 
   const selected = boxes.find((b) => b.id === selectedId) || available[0] || boxes[0]
-  const corner = cornerChoice ?? Boolean(selected?.cornerPremium)
+  // Corner premium follows the plot (owner: visitors cannot switch it on or off)
+  const corner = Boolean(selected?.cornerPremium)
 
   // Share the chosen plot with the enquiry and hold forms
   useEffect(() => {
@@ -93,12 +93,10 @@ export const PlotExplorer: React.FC<{ tabs: PlotTab[]; baseType: BaseType | null
     setTabIndex(i)
     setSelectedId(null)
     setSizeFilter(null)
-    setCornerChoice(null)
   }
 
   const pickPlot = (box: Box) => {
     setSelectedId(box.id)
-    setCornerChoice(null)
   }
 
   if (!tab || boxes.length === 0) return null
@@ -199,10 +197,11 @@ export const PlotExplorer: React.FC<{ tabs: PlotTab[]; baseType: BaseType | null
                     if (cell.kind === 'road')
                       return (
                         <span
-                          aria-hidden="true"
-                          className="aspect-square rounded-[10px] bg-[repeating-linear-gradient(-45deg,#E8E4DA,#E8E4DA_6px,#DDD8CC_6px,#DDD8CC_12px)]"
+                          className="grid aspect-square place-items-center rounded-[10px] bg-[repeating-linear-gradient(-45deg,#E8E4DA,#E8E4DA_6px,#DDD8CC_6px,#DDD8CC_12px)] text-[10.5px] font-bold uppercase tracking-[.14em] text-ge-muted"
                           key={cell.id}
-                        />
+                        >
+                          <span className="rounded bg-[#E8E4DA]/90 px-1">{t.road}</span>
+                        </span>
                       )
                     const isSel = selected?.id === cell.id
                     const dim = sizeFilter !== null && cell.categoryId !== sizeFilter
@@ -372,16 +371,11 @@ export const PlotExplorer: React.FC<{ tabs: PlotTab[]; baseType: BaseType | null
                   {selected.price !== null ? ` · ${formatTaka(selected.price)}` : ''}
                 </span>
               </span>
-              {isLand && (
-                <label className="flex cursor-pointer items-center gap-2 text-sm font-semibold">
-                  <input
-                    checked={corner}
-                    className="h-[18px] w-[18px] accent-ge-navy"
-                    onChange={() => setCornerChoice(!corner)}
-                    type="checkbox"
-                  />
-                  {t.cornerPremium}
-                </label>
+              {isLand && corner && (
+                <span className="flex shrink-0 items-center gap-2 rounded-full bg-ge-gold-soft px-3 py-1.5 text-[13px] font-semibold text-ge-ink">
+                  <span aria-hidden="true" className="h-2 w-2 rotate-45 bg-ge-gold" />
+                  {t.cornerPlus(pct(CORNER_PREMIUM_RATE))}
+                </span>
               )}
             </div>
             <div>
