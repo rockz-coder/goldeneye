@@ -1,24 +1,47 @@
-# Goldeneye Developers Limited — website
+# GCL Property — website
 
+Real estate website + admin for GCL Property, Dhaka.
 Next.js 16 + Payload CMS 3 + PostgreSQL. Built on the Payload website template (template notes are further below).
 
-## How to run
+## Install on a new computer
 
-1. **Node:** use Node `24.22.3` or newer 24.x (or `22.23.5`+). Check with `node -v`.
-2. **Install:** `npm install`
-3. **Environment:** copy `.env.example` to `.env` and fill it in:
+You need: **Node 24** (`24.22.3` or newer 24.x; or `22.23.5`+) and an **empty PostgreSQL database** (for example a free [Neon](https://neon.tech) project, or PostgreSQL on your computer).
+
+1. **Download:** `git clone https://github.com/rockz-coder/goldeneye.git` and open the folder.
+2. **Install packages:** `npm install`
+3. **Settings:** copy `.env.example` to `.env` and fill it in:
    - `DATABASE_URL` — your PostgreSQL connection string (Neon: the *direct*, non-pooled URL; change `sslmode=require` to `sslmode=verify-full`)
    - `PAYLOAD_SECRET` — any long random text
    - `NEXT_PUBLIC_SERVER_URL` — `http://localhost:3000` on your computer
    - `CRON_SECRET`, `PREVIEW_SECRET` — any random text
-4. **Run:** `npm run dev`, then open http://localhost:3000 (website) and http://localhost:3000/admin (admin). The first visit to `/admin` asks you to create the first admin user.
-5. **Build (production check):** `npm run build`, then `npm start`.
+4. **Start:** `npm run dev`. The first start creates all database tables (this can take a few minutes on a remote database).
+5. **Admin user:** open http://localhost:3000/admin and create the first admin user.
+6. **Demo content:** stop the server (Ctrl + C) and run `npm run seed`, then `npm run dev` again. Open http://localhost:3000.
 
-After changing collections or admin components: `npm run generate:types` and `npm run generate:importmap`.
+### Demo content
 
-Demo content: `npm run seed` (safe to run twice; see `docs/ADMIN-GUIDE.md` to remove it). Resolver checks: `npm run check:resolver`.
+| Command | What it does |
+|---|---|
+| `npm run seed` | Templates, categories, 3 detailed properties + **9 generated properties**, the pages (Home, About, Contact, Book a visit, EMI, Buyer's guide, After-sales, Stories, Privacy, Terms) and the forms. Safe to run again. |
+| `npm run seed -- --properties=25` | Same, with 25 generated properties (0–60). |
+| `npm run seed:remove -- --dry-run` | Shows what would be removed. Nothing is deleted. |
+| `npm run seed:remove` | Removes demo properties, templates, categories and gallery tags. Pages and images stay. |
+| `npm run seed:remove -- --all` | Also removes the demo pages and demo images. |
 
-Project rules: see `CLAUDE.md`. Progress per phase: see `docs/PROGRESS.md`.
+- Everything the seed makes is marked **Demo content** (filter by it in the admin lists). Forms, leads (Form Submissions), users and your own documents are never removed.
+- Pages are created only once: the seed never overwrites a page that already exists.
+- Demo photos: put real photos named `aerial.jpg`, `masterplan.jpg`, `towers.jpg`, `tower.jpg`, `villa.jpg`, `interior.jpg` and `family.jpg` in a folder `.seed-images/` before seeding. Without that folder the template's sample images are used.
+
+### Everyday commands
+
+- `npm run dev` — website + admin on http://localhost:3000
+- `npm run build` then `npm start` — production check
+- After changing collections or admin components: `npm run generate:types` and `npm run generate:importmap`
+- `npm run lint` — code check; `npm run check:resolver` — page-section checks
+
+Notes: the development server creates and updates database tables by itself. For a live (production) server, use Payload migrations (`npm run payload migrate:create` / `migrate`) — see the Payload docs.
+
+Project rules: see `CLAUDE.md`. Progress per phase: see `docs/PROGRESS.md`. Admin how-to: `docs/ADMIN-GUIDE.md`.
 
 ---
 

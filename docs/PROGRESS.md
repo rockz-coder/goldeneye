@@ -223,6 +223,13 @@ Not checked by Claude in the browser: the admin Properties list (no admin login)
 - Form reference numbers now start with **GCL-** (e.g. GCL-00012).
 - `npm run seed` now creates pages only once: an existing page is never overwritten.
 
+## Phase 12 — Demo generator and fresh install
+
+**Built**
+- `npm run seed` now also **generates 9 more demo properties** (Land, Flat and Hotel mixed: GCL Heights, Orchid, Sunrise Plots, Sea Pearl Suites, Lakeview, Garden City, Skyline, Hill Resort, Palm Grove …), each with its own prices, plot grid (available / reserved / sold, corner plots), area, handover date, project status (flats), image, English + Bangla texts. Choose the number: `npm run seed -- --properties=25` (0–60). Generator: `scripts/seed-extra.ts`.
+- `npm run seed:remove` removes demo properties, templates, categories and gallery tags; `-- --all` also demo pages and images; `-- --dry-run` only lists. Demo templates / categories used by your own properties are kept. Forms, leads, users and your own documents are never touched.
+- **README**: step-by-step install on a new computer (Node 24, empty PostgreSQL, `.env`, first admin user, seed).
+
 ## Not built yet (plan the next steps)
 - **Front end**: the Bangla front end and language switch; header over the home hero (transparent header); floating WhatsApp / back-to-top buttons; other pages (Services, NRB desk, Careers …) — they can be built from the page blocks.
 - **Forms and leads**: newsletter, site-visit booking, email notifications for the property forms (needs an email service).

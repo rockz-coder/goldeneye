@@ -28,6 +28,7 @@ import {
   greenValleyGallery,
   rivieraDetails,
 } from './seed-data'
+import { extraCountFromArgs, extraProperties } from './seed-extra'
 import { VISIT_FORM_TITLE, homePage, visitForm } from './seed-home'
 import { SERVICE_FORM_TITLE, morePages, serviceForm } from './seed-more'
 import { CONTACT_FORM_TITLE, aboutPage, contactForm, contactPage } from './seed-pages'
@@ -542,6 +543,20 @@ const run = async () => {
     },
   )
   log(`property: GCL Bay Suites (id ${bay.id}) — Hotel`)
+
+  // 4a. More generated demo properties (npm run seed -- --properties=N, default 9)
+  const extraCount = extraCountFromArgs(process.argv)
+  for (const extra of extraProperties(extraCount, cats)) {
+    const doc = await upsert(
+      payload,
+      'projects',
+      { slug: { equals: extra.slug } },
+      { ...extra.tree, slug: extra.slug, propertyType: types[extra.template] },
+      refs,
+      { _status: 'published', sections: [], propertySection: extra.propertySection },
+    )
+    log(`property: ${extra.slug} (id ${doc.id}) — ${extra.type}, generated`)
+  }
 
   // 4b. All properties page texts — only when nobody has saved that page yet
   const pp = await payload.findGlobal({ slug: 'properties-page', depth: 0, locale: 'en' })

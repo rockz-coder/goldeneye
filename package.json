@@ -21,6 +21,7 @@
     "test:e2e": "cross-env NODE_OPTIONS=\"--no-deprecation --import=tsx/esm\" playwright test --config=playwright.config.ts",
     "test:int": "cross-env NODE_OPTIONS=--no-deprecation vitest run --config ./vitest.config.mts",
     "seed": "node --env-file=.env --import tsx scripts/seed.ts",
+    "seed:remove": "node --env-file=.env --import tsx scripts/seed-remove.ts",
     "check:resolver": "tsx scripts/check-resolver.ts"
   },
   "dependencies": {

@@ -136,8 +136,10 @@ Pages → Book a site visit, EMI calculator, Buyer's guide, After-sales service,
 
 ## 8. Demo content
 
-`npm run seed` adds demo data: Land / Flat / Hotel templates (all sections filled), 7 categories, three properties — "Goldeneye Green Valley" (Land, with its own Gallery), "Goldeneye Riviera" (Flat) and "Goldeneye Bay Suites" (Hotel) — plus 6 images whose alt text starts with "Demo ·". It also creates the three forms above (not demo; keep them).
+`npm run seed` adds demo data (plus 9 generated demo properties — choose another number with `npm run seed -- --properties=25`): Land / Flat / Hotel templates (all sections filled), 7 categories, three properties — "Goldeneye Green Valley" (Land, with its own Gallery), "Goldeneye Riviera" (Flat) and "Goldeneye Bay Suites" (Hotel) — plus 6 images whose alt text starts with "Demo ·". It also creates the three forms above (not demo; keep them).
 
 It also makes the demo pages **Home**, **/about** and **/contact** and the forms "Contact message" and "Site visit request" (not demo).
 
-To remove it: in each list (Properties, Property Types, Property Categories, Pages) click **Filters → Demo content → is true**, select all, **Delete**. Delete the properties first, then the templates and categories. In **Media**, delete the images whose alt text starts with "Demo ·".
+Quickest way to remove it: `npm run seed:remove` (properties, templates, categories, tags) or `npm run seed:remove -- --all` (also demo pages and images); add `-- --dry-run` first to see the list.
+
+By hand: in each list (Properties, Property Types, Property Categories, Pages) click **Filters → Demo content → is true**, select all, **Delete**. Delete the properties first, then the templates and categories. In **Media**, delete the images whose alt text starts with "Demo ·".
