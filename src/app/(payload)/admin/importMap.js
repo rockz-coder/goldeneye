@@ -37,8 +37,8 @@ import { PropertyTypeButtons as PropertyTypeButtons_f1571e3bd5c8477cad392129e1f0
 import { ButtonGroupField as ButtonGroupField_4a3e89460e7fb8f238835ed4487cfea4 } from '@/components/admin/ButtonGroupField'
 import { PropertySectionBuilder as PropertySectionBuilder_b1c2fbe6f71e9d6251a6bcc26a1da169 } from '@/components/admin/PropertySectionBuilder'
 import { ResolvedSections as ResolvedSections_5b2f125c8da0d27dcb2756ecaf5200c1 } from '@/components/admin/ResolvedSections'
-import { HotspotEditor as HotspotEditor_339b1ef70b756eeaf84adf1b38ceaad5 } from '@/components/admin/HotspotEditor'
 import { SectionRowLabel as SectionRowLabel_76f6ffac4c9b5e6b3dc508ff293e95b2 } from '@/components/admin/SectionRowLabel'
+import { HotspotEditor as HotspotEditor_339b1ef70b756eeaf84adf1b38ceaad5 } from '@/components/admin/HotspotEditor'
 import { ProjectActionsCell as ProjectActionsCell_0ab8f253dc84dbdc0d6859e015d4ed90 } from '@/components/admin/ProjectListCells'
 import { LinkToDoc as LinkToDoc_aead06e4cbf6b2620c5c51c9ab283634 } from '@payloadcms/plugin-search/client'
 import { ReindexButton as ReindexButton_aead06e4cbf6b2620c5c51c9ab283634 } from '@payloadcms/plugin-search/client'
@@ -95,8 +95,8 @@ export const importMap = {
   "@/components/admin/ButtonGroupField#ButtonGroupField": ButtonGroupField_4a3e89460e7fb8f238835ed4487cfea4,
   "@/components/admin/PropertySectionBuilder#PropertySectionBuilder": PropertySectionBuilder_b1c2fbe6f71e9d6251a6bcc26a1da169,
   "@/components/admin/ResolvedSections#ResolvedSections": ResolvedSections_5b2f125c8da0d27dcb2756ecaf5200c1,
-  "@/components/admin/HotspotEditor#HotspotEditor": HotspotEditor_339b1ef70b756eeaf84adf1b38ceaad5,
   "@/components/admin/SectionRowLabel#SectionRowLabel": SectionRowLabel_76f6ffac4c9b5e6b3dc508ff293e95b2,
+  "@/components/admin/HotspotEditor#HotspotEditor": HotspotEditor_339b1ef70b756eeaf84adf1b38ceaad5,
   "@/components/admin/ProjectListCells#ProjectActionsCell": ProjectActionsCell_0ab8f253dc84dbdc0d6859e015d4ed90,
   "@payloadcms/plugin-search/client#LinkToDoc": LinkToDoc_aead06e4cbf6b2620c5c51c9ab283634,
   "@payloadcms/plugin-search/client#ReindexButton": ReindexButton_aead06e4cbf6b2620c5c51c9ab283634,

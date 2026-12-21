@@ -10,6 +10,7 @@ import { PaperworkBlock } from './Paperwork'
 import { PaymentPlansBlock } from './PaymentPlans'
 import { PlotLayoutsBlock } from './PlotLayouts'
 import { RelatedProjectsBlock } from './RelatedProjects'
+import { VirtualTourBlock } from './VirtualTour'
 import { WhyBuyBlock } from './WhyBuy'
 
 /**
@@ -21,6 +22,7 @@ import { WhyBuyBlock } from './WhyBuy'
  * are NOT blocks: they come from the Property form and the Property Section builder.
  */
 export const propertySectionBlocks: Block[] = [
+  VirtualTourBlock,
   MasterPlanBlock,
   PlotLayoutsBlock,
   GalleryBlock,
@@ -57,5 +59,6 @@ export {
   PaymentPlansBlock,
   PlotLayoutsBlock,
   RelatedProjectsBlock,
+  VirtualTourBlock,
   WhyBuyBlock,
 }

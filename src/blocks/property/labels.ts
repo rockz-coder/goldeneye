@@ -1,5 +1,6 @@
 /** Goldeneye: display names of the page-section blocks (safe to import in client components). */
 export const propertySectionLabels: Record<string, string> = {
+  virtualTour: 'Virtual tour',
   masterPlan: 'Master plan',
   plotLayouts: 'Plot layouts',
   gallery: 'Gallery',

@@ -45,6 +45,7 @@ const hasValue = (value: unknown): boolean => {
  * these has a value. Types not listed (e.g. holdPlot, relatedProjects) use any non-meta field.
  */
 const CONTENT_KEYS: Record<string, string[]> = {
+  virtualTour: ['tourUrl'],
   masterPlan: ['image', 'hotspots', 'brochure'],
   plotLayouts: ['items'],
   gallery: ['images', 'videoUrl', 'tourUrl'],

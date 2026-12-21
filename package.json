@@ -22,6 +22,7 @@
     "test:int": "cross-env NODE_OPTIONS=--no-deprecation vitest run --config ./vitest.config.mts",
     "seed": "node --env-file=.env --import tsx scripts/seed.ts",
     "seed:remove": "node --env-file=.env --import tsx scripts/seed-remove.ts",
+    "user:password": "node --env-file=.env --import tsx scripts/set-password.ts",
     "check:resolver": "tsx scripts/check-resolver.ts"
   },
   "dependencies": {

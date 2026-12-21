@@ -1261,6 +1261,7 @@ export interface Project {
    */
   sections?:
     | (
+        | VirtualTourBlock
         | MasterPlanBlock
         | PlotLayoutsBlock
         | GalleryBlock
@@ -1318,6 +1319,7 @@ export interface PropertyType {
    */
   sections?:
     | (
+        | VirtualTourBlock
         | MasterPlanBlock
         | PlotLayoutsBlock
         | GalleryBlock
@@ -1342,6 +1344,36 @@ export interface PropertyType {
   demo?: boolean | null;
   updatedAt: string;
   createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "VirtualTourBlock".
+ */
+export interface VirtualTourBlock {
+  enabled?: boolean | null;
+  heading?: string | null;
+  text?: string | null;
+  /**
+   * The share link of a Matterport, Kuula or other 3D tour, or a YouTube video. It is shown inside the page.
+   */
+  tourUrl?: string | null;
+  /**
+   * Shown before the tour starts. Empty = the property image.
+   */
+  coverImage?: (number | null) | Media;
+  buttonLabel?: string | null;
+  /**
+   * E.g. Living room, Kitchen, 3 bedrooms.
+   */
+  rooms?:
+    | {
+        label: string;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'virtualTour';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -3343,6 +3375,7 @@ export interface ProjectsSelect<T extends boolean = true> {
   sections?:
     | T
     | {
+        virtualTour?: T | VirtualTourBlockSelect<T>;
         masterPlan?: T | MasterPlanBlockSelect<T>;
         plotLayouts?: T | PlotLayoutsBlockSelect<T>;
         gallery?: T | GalleryBlockSelect<T>;
@@ -3368,6 +3401,26 @@ export interface ProjectsSelect<T extends boolean = true> {
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "VirtualTourBlock_select".
+ */
+export interface VirtualTourBlockSelect<T extends boolean = true> {
+  enabled?: T;
+  heading?: T;
+  text?: T;
+  tourUrl?: T;
+  coverImage?: T;
+  buttonLabel?: T;
+  rooms?:
+    | T
+    | {
+        label?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -3627,6 +3680,7 @@ export interface PropertyTypesSelect<T extends boolean = true> {
   sections?:
     | T
     | {
+        virtualTour?: T | VirtualTourBlockSelect<T>;
         masterPlan?: T | MasterPlanBlockSelect<T>;
         plotLayouts?: T | PlotLayoutsBlockSelect<T>;
         gallery?: T | GalleryBlockSelect<T>;

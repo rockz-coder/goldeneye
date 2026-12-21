@@ -10,6 +10,8 @@ import type {
   PaperworkBlock,
   PaymentPlansBlock,
   PlotLayoutsBlock,
+  Media as MediaType,
+  VirtualTourBlock,
   WhyBuyBlock,
 } from '@/payload-types'
 
@@ -32,6 +34,7 @@ import {
   ProgressSection,
   WhyBuySection,
 } from './ServerSections'
+import { VirtualTourSection } from './VirtualTourSection'
 
 /**
  * Goldeneye: draws the page sections in template order (from resolveSections()).
@@ -45,11 +48,30 @@ export const RenderSections: React.FC<{
   forms: LeadFormIds
   baseType: BaseType | null
   t: PropertyStrings
-}> = ({ sections, projectTitle, availableCount, availableByCategory, forms, baseType, t }) => (
+  /** cover of the virtual tour when it has none of its own */
+  projectImage?: MediaType | null
+}> = ({
+  sections,
+  projectTitle,
+  availableCount,
+  availableByCategory,
+  forms,
+  baseType,
+  t,
+  projectImage,
+}) => (
   <>
     {sections.map(({ type, data }, i) => {
       const key = `${type}-${i}`
       switch (type) {
+        case 'virtualTour':
+          return (
+            <VirtualTourSection
+              block={data as unknown as VirtualTourBlock}
+              fallbackImage={projectImage}
+              key={key}
+            />
+          )
         case 'masterPlan':
           return (
             <MasterPlanSection
@@ -114,6 +136,7 @@ export const RenderSections: React.FC<{
 
 /** Section type → in-page anchor id (for the sticky "On this page" bar). */
 export const SECTION_ANCHORS: Record<string, string> = {
+  virtualTour: 'tour',
   masterPlan: 'masterplan',
   plotLayouts: 'layouts',
   gallery: 'gallery',

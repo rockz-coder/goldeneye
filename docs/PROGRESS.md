@@ -230,6 +230,19 @@ Not checked by Claude in the browser: the admin Properties list (no admin login)
 - `npm run seed:remove` removes demo properties, templates, categories and gallery tags; `-- --all` also demo pages and images; `-- --dry-run` only lists. Demo templates / categories used by your own properties are kept. Forms, leads, users and your own documents are never touched.
 - **README**: step-by-step install on a new computer (Node 24, empty PostgreSQL, `.env`, first admin user, seed).
 
+## Phase 13 — Virtual tour, sticky enquiry card, fixes
+
+**Built**
+- New page section **Virtual tour** (Property Types / Properties → Page sections). Paste the share link of a Matterport, Kuula or other 3D tour (or a YouTube video). The page shows a cover image with a "Start the 3D tour" button; the tour only loads after the click. Small labels (rooms), "Open full screen" link, "3D tour" in the page menu.
+- Demo tours in the templates, first section after "Pick your apartment / plot": **Flat** = a public 3-bedroom apartment tour, **Land** = a public site tour (Matterport sample spaces), **Hotel** = section added but switched off. Replace the links with your own tours later.
+- Single property page: the enquiry card on the right now stays in view while scrolling (desktop).
+- Home "Properties slider": the first card now starts in line with the heading (it jumped left on load).
+- Old "Goldeneye" texts on the site (footer project names, copyright, big footer word, offer bar) came from an old cached copy; the cache was cleared. The saved content was already "GCL".
+- `npm run user:password -- you@example.com [new@example.com]`: set a new admin password (asked twice, hidden), optionally change the email.
+
+**Not done**
+- Blurry big images: the demo photos are small (about 400 px wide; the home photo 1069 px). They need larger photos (1920 px or wider) — upload your own in Media, or replace the demo photos.
+
 ## Not built yet (plan the next steps)
 - **Front end**: the Bangla front end and language switch; header over the home hero (transparent header); floating WhatsApp / back-to-top buttons; other pages (Services, NRB desk, Careers …) — they can be built from the page blocks.
 - **Forms and leads**: newsletter, site-visit booking, email notifications for the property forms (needs an email service).

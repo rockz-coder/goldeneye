@@ -251,7 +251,8 @@ export const ProjectsSlider: React.FC<{
         </div>
       </div>
       <div
-        className="ge-noscroll mt-10 cursor-grab snap-x snap-mandatory overflow-x-auto active:cursor-grabbing"
+        // Goldeneye: scroll-padding = the track padding, so the first card snaps in line with the page
+        className="ge-noscroll mt-10 cursor-grab snap-x snap-mandatory scroll-pl-5 overflow-x-auto active:cursor-grabbing min-[860px]:scroll-pl-[max(40px,calc((100%-1280px)/2))]"
         onClickCapture={drag.onClickCapture}
         onPointerDown={drag.onPointerDown}
         onPointerLeave={drag.onPointerLeave}
@@ -259,7 +260,7 @@ export const ProjectsSlider: React.FC<{
         onPointerUp={drag.onPointerUp}
         ref={drag.ref}
       >
-        <div className="flex w-max gap-6 px-5 pb-5 pt-1 md:px-[max(40px,calc((100vw-1280px)/2))]">
+        <div className="flex w-max gap-6 px-5 pb-5 pt-1 min-[860px]:px-[max(40px,calc((100%-1280px)/2))]">
           {shown.map((c) => (
             <SliderCard card={c} key={c.id} />
           ))}

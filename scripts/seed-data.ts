@@ -240,7 +240,53 @@ const stats = [
 /* LAND template (Green Valley design)                                 */
 /* ------------------------------------------------------------------ */
 
+/**
+ * Demo 3D tours (public Matterport sample spaces) until the owner uploads their own.
+ * Flat: a 3-bedroom apartment. Land: a site walk. Hotel: off (no tour yet).
+ */
+export const DEMO_TOUR_FLAT = 'https://my.matterport.com/show/?m=2d4qKTnekg7'
+export const DEMO_TOUR_LAND = 'https://my.matterport.com/show/?m=SxQL3iGyoDo'
+
+export const flatTour = {
+  blockType: 'virtualTour',
+  enabled: true,
+  heading: l('Walk through a 3-bedroom flat', '৩ বেডরুমের ফ্ল্যাট ঘুরে দেখুন'),
+  text: l(
+    'A 360° tour of a finished 3-bedroom home. Walk room to room, open the floor plan or the dollhouse view — from your phone or laptop.',
+    'একটি তৈরি ৩ বেডরুমের বাড়ির ৩৬০° ট্যুর। ঘর থেকে ঘরে হাঁটুন, ফ্লোর প্ল্যান বা ডলহাউস ভিউ খুলুন — ফোন বা ল্যাপটপ থেকেই।',
+  ),
+  tourUrl: DEMO_TOUR_FLAT,
+  buttonLabel: l('Start the 3D tour', '৩ডি ট্যুর শুরু করুন'),
+  rooms: [
+    ['Living & dining', 'বসার ও খাবার ঘর'],
+    ['Kitchen', 'রান্নাঘর'],
+    ['3 bedrooms', '৩টি বেডরুম'],
+    ['2 bathrooms', '২টি বাথরুম'],
+    ['Balcony', 'বারান্দা'],
+  ].map(([en, bn]) => ({ label: l(en, bn) })),
+}
+
+export const landTour = {
+  blockType: 'virtualTour',
+  enabled: true,
+  heading: l('Walk the site in 3D', 'সাইটটি ৩ডি-তে ঘুরে দেখুন'),
+  text: l(
+    'A 360° walk around the project site — roads, plots and the work on the ground, before you visit.',
+    'প্রকল্পের সাইটে ৩৬০° হাঁটা — রাস্তা, প্লট ও মাঠের কাজ, ভিজিটের আগেই।',
+  ),
+  tourUrl: DEMO_TOUR_LAND,
+  buttonLabel: l('Start the site tour', 'সাইট ট্যুর শুরু করুন'),
+  rooms: [
+    ['Entrance road', 'প্রবেশ সড়ক'],
+    ['Plots', 'প্লট'],
+    ['Work on site', 'সাইটের কাজ'],
+  ].map(([en, bn]) => ({ label: l(en, bn) })),
+}
+
+export const hotelTour = { blockType: 'virtualTour', enabled: false }
+
 export const landSections = [
+  landTour,
   {
     blockType: 'masterPlan',
     enabled: true,
@@ -593,6 +639,7 @@ export const landSections = [
 /* ------------------------------------------------------------------ */
 
 export const flatSections = [
+  flatTour,
   {
     blockType: 'masterPlan',
     enabled: true,
@@ -881,6 +928,7 @@ export const flatSections = [
 /* ------------------------------------------------------------------ */
 
 export const hotelSections = [
+  hotelTour,
   {
     blockType: 'masterPlan',
     enabled: true,

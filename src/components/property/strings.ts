@@ -33,6 +33,7 @@ export const getPropertyStrings = (baseType: BaseType | null | undefined) => {
       overview: 'Overview',
       plots: Many,
       calc: 'Calculator',
+      virtualTour: '3D tour',
       masterPlan: 'Master plan',
       plotLayouts: 'Layouts',
       gallery: 'Gallery',

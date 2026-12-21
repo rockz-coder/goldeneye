@@ -35,7 +35,7 @@ import { getCachedGlobal } from '@/utilities/getGlobals'
  */
 
 /** Nav order of the design: Overview, Plots, Calculator, Gallery, Location, Documents, FAQ */
-const NAV_SECTIONS = ['gallery', 'location', 'paperwork', 'faq']
+const NAV_SECTIONS = ['virtualTour', 'gallery', 'location', 'paperwork', 'faq']
 
 export async function generateStaticParams() {
   const slugs = await getPublishedProjectSlugs()
@@ -80,7 +80,10 @@ export default async function ProjectPage({ params }: Args) {
           { id: 'calc', label: t.nav.calc },
         ]
       : []),
-    ...NAV_SECTIONS.filter((type) => sections.some((s) => s.type === type)).map((type) => ({
+    ...NAV_SECTIONS.filter((type) =>
+      // a virtual tour without a link is not shown, so it gets no link in the bar either
+      sections.some((s) => s.type === type && (type !== 'virtualTour' || Boolean(s.data.tourUrl))),
+    ).map((type) => ({
       id: SECTION_ANCHORS[type],
       label: t.nav[type],
     })),
@@ -106,12 +109,18 @@ export default async function ProjectPage({ params }: Args) {
               availableCount={project.availableCount || 0}
               baseType={baseType}
               forms={forms}
+              projectImage={
+                project.featuredImage && typeof project.featuredImage === 'object'
+                  ? project.featuredImage
+                  : null
+              }
               projectTitle={project.title}
               sections={sections}
               t={t}
             />
           </main>
-          <div className="min-w-0 flex-[1_1_340px] lg:max-w-[420px]">
+          {/* Goldeneye: stretch the column to the full height so the card can stay in view (sticky) */}
+          <div className="min-w-0 flex-[1_1_340px] lg:max-w-[420px] lg:self-stretch">
             <EnquiryCard
               baseType={baseType}
               contact={header?.contact}
