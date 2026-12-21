@@ -243,6 +243,14 @@ Not checked by Claude in the browser: the admin Properties list (no admin login)
 - Blurry big images: the demo photos were tiny (about 400 px wide). Six demo photos (tower, towers, villa, interior, family, aerial) were replaced with free Unsplash photos, 2400 px wide (Unsplash License, no credit needed). Same Media items, so every page kept its photo. The large files are also in `.seed-images/` (old small ones in `.seed-images/small-originals/`). The site-plan drawing (`demo-masterplan.jpg`, 480 px) is unchanged.
 - For your own photos: upload them 1920 px wide or more.
 
+## Deploy — Vercel
+
+- Images: package `@payloadcms/storage-vercel-blob` (owner approved). When `BLOB_READ_WRITE_TOKEN` is set, Media files are saved in **Vercel Blob**; without it they stay in `public/media` (local only). Big uploads go straight from the browser to Blob.
+- `npm run media:to-blob` copies the files in `public/media` to Blob (same names; files already there are skipped). Needs `BLOB_READ_WRITE_TOKEN` in `.env`.
+- Vercel settings: `DATABASE_URL`, `PAYLOAD_SECRET`, `CRON_SECRET`, `PREVIEW_SECRET` (same as `.env`), `NEXT_PUBLIC_SERVER_URL` = the live address, `BLOB_READ_WRITE_TOKEN` (added by Vercel when the Blob store is connected).
+- The live site does not change database tables by itself. Run new schema changes from a local `npm run dev` first (same Neon database), or add Payload migrations.
+- Vercel's free Hobby plan is for non-commercial use; a company site should use Pro.
+
 ## Not built yet (plan the next steps)
 - **Front end**: the Bangla front end and language switch; header over the home hero (transparent header); floating WhatsApp / back-to-top buttons; other pages (Services, NRB desk, Careers …) — they can be built from the page blocks.
 - **Forms and leads**: newsletter, site-visit booking, email notifications for the property forms (needs an email service).

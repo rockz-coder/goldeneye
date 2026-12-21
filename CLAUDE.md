@@ -8,7 +8,7 @@ Next.js 16 + Payload CMS 3 + PostgreSQL (Neon). Real estate, Dhaka. Built from t
 - Work in phases (see `docs/PROGRESS.md`). After each phase: stop, commit, tag `phase-N`, wait for "go on".
 - Report in short, easy English: what was built, where to click in the admin, what was assumed. The owner is a WordPress developer.
 - **Keep everything from the default template** (Pages, Posts, Media, Categories, Users, Header/Footer, plugins, folder layout). Only ADD. Mark Goldeneye changes inside template files with a `// Goldeneye:` comment.
-- **No extra packages** without asking. Allowed: `@dnd-kit/core`, `@dnd-kit/sortable`, `@dnd-kit/utilities` (Phase 3 builder).
+- **No extra packages** without asking. Allowed: `@dnd-kit/core`, `@dnd-kit/sortable`, `@dnd-kit/utilities` (Phase 3 builder), `@payloadcms/storage-vercel-blob` (Vercel deploy; Media in Blob when `BLOB_READ_WRITE_TOKEN` is set, `npm run media:to-blob`). Hosted on Vercel; see docs/PROGRESS.md "Deploy".
 - Single website. No multi-site, no `SITE_ID`.
 - Localization: `en` (default) and `bn`, fallback to `en`. All human-readable text fields `localized: true`. Numbers, images, status and codes are not localized.
 - TypeScript. After changing collections/fields/admin components run `npm run generate:types` and `npm run generate:importmap`; `npm run build` must pass, `npm run lint` must have no errors.
