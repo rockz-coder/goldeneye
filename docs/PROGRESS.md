@@ -250,6 +250,8 @@ Not checked by Claude in the browser: the admin Properties list (no admin login)
 - Vercel settings: `DATABASE_URL`, `PAYLOAD_SECRET`, `CRON_SECRET`, `PREVIEW_SECRET` (same as `.env`), `NEXT_PUBLIC_SERVER_URL` = the live address, `BLOB_READ_WRITE_TOKEN` (added by Vercel when the Blob store is connected).
 - The live site does not change database tables by itself. Run new schema changes from a local `npm run dev` first (same Neon database), or add Payload migrations.
 - Vercel's free Hobby plan is for non-commercial use; a company site should use Pro.
+- Demo address: https://gcl-property.vercel.app (Vercel project `gcl-property`, Blob store `gcl-property-blob`, public). Every push to `main` on GitHub deploys it again.
+- While the address is a `*.vercel.app` one (or localhost), every page sends `X-Robots-Tag: noindex, nofollow` (set in `next.config.ts`), so Google does not list the demo. When `NEXT_PUBLIC_SERVER_URL` is the real domain, indexing is normal again.
 
 ## Not built yet (plan the next steps)
 - **Front end**: the Bangla front end and language switch; header over the home hero (transparent header); floating WhatsApp / back-to-top buttons; other pages (Services, NRB desk, Careers …) — they can be built from the page blocks.
