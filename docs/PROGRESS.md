@@ -240,8 +240,8 @@ Not checked by Claude in the browser: the admin Properties list (no admin login)
 - Old "Goldeneye" texts on the site (footer project names, copyright, big footer word, offer bar) came from an old cached copy; the cache was cleared. The saved content was already "GCL".
 - `npm run user:password -- you@example.com [new@example.com]`: set a new admin password (asked twice, hidden), optionally change the email.
 
-**Not done**
-- Blurry big images: the demo photos are small (about 400 px wide; the home photo 1069 px). They need larger photos (1920 px or wider) — upload your own in Media, or replace the demo photos.
+- Blurry big images: the demo photos were tiny (about 400 px wide). Six demo photos (tower, towers, villa, interior, family, aerial) were replaced with free Unsplash photos, 2400 px wide (Unsplash License, no credit needed). Same Media items, so every page kept its photo. The large files are also in `.seed-images/` (old small ones in `.seed-images/small-originals/`). The site-plan drawing (`demo-masterplan.jpg`, 480 px) is unchanged.
+- For your own photos: upload them 1920 px wide or more.
 
 ## Not built yet (plan the next steps)
 - **Front end**: the Bangla front end and language switch; header over the home hero (transparent header); floating WhatsApp / back-to-top buttons; other pages (Services, NRB desk, Careers …) — they can be built from the page blocks.
