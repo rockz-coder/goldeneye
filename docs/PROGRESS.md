@@ -253,6 +253,14 @@ Not checked by Claude in the browser: the admin Properties list (no admin login)
 - Demo address: https://gcl-property.vercel.app (Vercel project `gcl-property`, Blob store `gcl-property-blob`, public). Every push to `main` on GitHub deploys it again.
 - While the address is a `*.vercel.app` one (or localhost), every page sends `X-Robots-Tag: noindex, nofollow` (set in `next.config.ts`), so Google does not list the demo. When `NEXT_PUBLIC_SERVER_URL` is the real domain, indexing is normal again.
 
+## Projects menu
+- The "Projects" dropdown in the header lists the published projects automatically (`src/Header/menuProjects.ts`, newest 12). Cards typed in Admin → Header → Projects dropdown replace the automatic list. The cache tag `header-projects` is cleared when a project is saved.
+
+## Home hero redesign
+- New home hero: floor-by-floor building progress. "Floor 11 of 18" in the small note of the "Now building" card drives the floor ruler (`HomeHeroNew.tsx`). The classic hero is still in `HomeBlocks.tsx` (`HomeHeroClassic`). Switch: Admin → Pages → Home → first block → "Use the new hero design".
+- To get the old hero back with its own text and photo: Admin → Pages → Home → Versions → open the older version → Restore. Git tag of the code before the change: `hero-before-redesign`.
+- `npm run hero:new` saves the new hero as a draft, `npm run hero:new -- --publish` publishes it.
+
 ## Not built yet (plan the next steps)
 - **Front end**: the Bangla front end and language switch; header over the home hero (transparent header); floating WhatsApp / back-to-top buttons; other pages (Services, NRB desk, Careers …) — they can be built from the page blocks.
 - **Forms and leads**: newsletter, site-visit booking, email notifications for the property forms (needs an email service).

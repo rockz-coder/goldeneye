@@ -1803,6 +1803,10 @@ export interface GeTextBlock {
  * via the `definition` "GeHomeHeroBlock".
  */
 export interface GeHomeHeroBlock {
+  /**
+   * Ticked = floor-by-floor building progress next to a tall photo. Unticked = the classic hero (large photo with the text on top).
+   */
+  newDesign?: boolean | null;
   image: number | Media;
   eyebrow?: string | null;
   /**
@@ -1813,6 +1817,18 @@ export interface GeHomeHeroBlock {
    * Put words between **two stars** to make them bold.
    */
   text?: string | null;
+  buttons?:
+    | {
+        label: string;
+        url: string;
+        style?: ('solid' | 'outline' | 'gold' | 'white' | 'green') | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Up to 3. Leave empty = the "Now building" property, one upcoming and one ready project.
+   */
+  heroProjects?: (number | Project)[] | null;
   showSearch?: boolean | null;
   /**
    * The visitor’s choice is searched in the property title, location and card label.
@@ -2925,10 +2941,20 @@ export interface GeTextBlockSelect<T extends boolean = true> {
  * via the `definition` "GeHomeHeroBlock_select".
  */
 export interface GeHomeHeroBlockSelect<T extends boolean = true> {
+  newDesign?: T;
   image?: T;
   eyebrow?: T;
   heading?: T;
   text?: T;
+  buttons?:
+    | T
+    | {
+        label?: T;
+        url?: T;
+        style?: T;
+        id?: T;
+      };
+  heroProjects?: T;
   showSearch?: T;
   locations?:
     | T
@@ -4055,13 +4081,16 @@ export interface Header {
       }[]
     | null;
   /**
-   * The panel that opens from the "Projects" menu item. Later this can list properties automatically.
+   * The panel that opens from the "Projects" menu item. It lists your published projects automatically.
    */
   projectsMenu?: {
     eyebrow?: string | null;
     heading?: string | null;
     linkLabel?: string | null;
     linkUrl?: string | null;
+    /**
+     * Leave empty = your published projects are listed automatically. Add cards only to show your own list instead.
+     */
     items?:
       | {
           image?: (number | null) | Media;

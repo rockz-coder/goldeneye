@@ -30,16 +30,40 @@ export const GeHomeHeroBlock: Block = {
   interfaceName: 'GeHomeHeroBlock',
   labels: { singular: 'Big hero with search', plural: 'Big heroes with search' },
   fields: [
+    // Goldeneye: new hero design (HomeHeroNew.tsx); unticked = the classic hero
+    {
+      name: 'newDesign',
+      type: 'checkbox',
+      label: 'Use the new hero design',
+      admin: {
+        description:
+          'Ticked = floor-by-floor building progress next to a tall photo. Unticked = the classic hero (large photo with the text on top).',
+      },
+    },
     {
       name: 'image',
       type: 'upload',
       relationTo: 'media',
-      label: 'Background image',
+      label: 'Photo',
       required: true,
     },
     eyebrowField('Since 2009 · 12 projects handed over'),
     headingField('Homes built\non *proof*,\nnot promises.', true),
     textField('text', 'Text', undefined, 3),
+    // Goldeneye: used by the new hero design
+    buttonsField('buttons', 'Buttons under the text (new design)'),
+    {
+      name: 'heroProjects',
+      type: 'relationship',
+      relationTo: 'projects',
+      hasMany: true,
+      maxRows: 3,
+      label: 'Projects with progress bars (new design)',
+      admin: {
+        description:
+          'Up to 3. Leave empty = the "Now building" property, one upcoming and one ready project.',
+      },
+    },
     {
       type: 'collapsible',
       label: 'Search bar',
