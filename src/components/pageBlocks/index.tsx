@@ -41,6 +41,7 @@ import {
   VisitFormBlock,
   toFormFields,
 } from './home/HomeBlocks'
+import { SitesBlock } from './home/SitesBlock'
 import { asMedia } from './text'
 
 /* Goldeneye: renders one of our full-width page blocks (slug starts with "ge"). */
@@ -157,6 +158,8 @@ export const RenderGoldeneyeBlock: React.FC<{ block: GeBlock }> = async ({ block
       return <HomeHeroBlock {...block} />
     case 'geProjects':
       return <ProjectsBlock {...block} />
+    case 'geSites':
+      return <SitesBlock {...block} />
     case 'geBento':
       return <BentoBlock {...block} />
     case 'geMasterPlan':

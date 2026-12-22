@@ -229,36 +229,36 @@ html[data-theme='light'] {
    Use as Tailwind classes, e.g. bg-ge-ink, text-ge-gold, border-ge-line
 ------------------------------------------------------------------- */
 @theme {
-  --color-ge-ink: #0d1330;
-  --color-ge-navy: #151d45;
-  --color-ge-navy-2: #1e2a5e;
-  --color-ge-gold: #c9a35c;
-  --color-ge-gold-soft: #ebddbf;
-  --color-ge-gold-ink: #7a5a1f;
-  --color-ge-paper: #f6f4ef;
-  --color-ge-paper-2: #eeeae1;
-  --color-ge-line: #e2ddd1;
-  --color-ge-muted: #565b6e;
+  --color-ge-ink: #07303b;
+  --color-ge-navy: #0b3f4d;
+  --color-ge-navy-2: #125a6b;
+  --color-ge-gold: #ff8066;
+  --color-ge-gold-soft: #ffd6cb;
+  --color-ge-gold-ink: #b93d25;
+  --color-ge-paper: #f3f8f8;
+  --color-ge-paper-2: #e3eeee;
+  --color-ge-line: #d0dfe0;
+  --color-ge-muted: #4f686e;
   --color-ge-ok: #1f6b4a;
   --color-ge-ok-bg: #e3f1e9;
   --color-ge-warn: #8f4e10;
   --color-ge-warn-bg: #f8ead9;
-  --color-ge-sold: #6b6f7e;
-  --color-ge-sold-bg: #e6e6ea;
-  --font-display: var(--font-bricolage), var(--font-instrument), var(--font-hind), sans-serif;
+  --color-ge-sold: #5f757a;
+  --color-ge-sold-bg: #e2e9ea;
+  --font-display: var(--font-outfit), var(--font-instrument), var(--font-hind), sans-serif;
   --font-body: var(--font-instrument), system-ui, var(--font-hind), sans-serif;
   --font-bangla: var(--font-hind), sans-serif;
   --ease-ge: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @layer components {
-  /* Display headings (Bricolage Grotesque) */
+  /* Display headings (Outfit) */
   .ge-disp {
     font-family: var(--font-display);
-    letter-spacing: -0.035em;
+    letter-spacing: -0.028em;
     font-optical-sizing: auto;
   }
-  /* Nav link with gold underline on hover / active */
+  /* Nav link with coral underline on hover / active */
   .ge-navlink {
     position: relative;
     text-decoration: none;
@@ -305,7 +305,7 @@ html[data-theme='light'] {
   }
   .ge-lift:hover {
     transform: translateY(-4px);
-    box-shadow: 0 28px 56px -30px rgba(13, 19, 48, 0.45);
+    box-shadow: 0 28px 56px -30px rgba(7, 48, 59, 0.45);
   }
   .ge-zoom {
     overflow: hidden;
@@ -375,10 +375,10 @@ html[data-theme='light'] {
 /* Goldeneye: pulsing ring (master plan hotspot, "only N remain" dot) — design: .pulse */
 @keyframes ge-pulse {
   0% {
-    box-shadow: 0 0 0 0 rgba(201, 163, 92, 0.55);
+    box-shadow: 0 0 0 0 rgba(255, 128, 102, 0.55);
   }
   100% {
-    box-shadow: 0 0 0 14px rgba(201, 163, 92, 0);
+    box-shadow: 0 0 0 14px rgba(255, 128, 102, 0);
   }
 }
 @layer components {
@@ -421,5 +421,61 @@ html[data-theme='light'] {
 @media (prefers-reduced-motion: reduce) {
   .ge-marquee {
     animation: none !important;
+  }
+}
+
+/* Goldeneye: "Our other websites" panels (SitesBlock.tsx) */
+@layer components {
+  .ge-site-tint {
+    background: linear-gradient(
+      180deg,
+      transparent 28%,
+      color-mix(in srgb, var(--site) 78%, transparent) 62%,
+      var(--site) 100%
+    );
+  }
+  .ge-site-img {
+    transition: transform 1.1s var(--ease-ge);
+  }
+  .ge-site:hover .ge-site-img {
+    transform: scale(1.04);
+  }
+  .ge-site {
+    flex: 1 1 0;
+  }
+  .ge-site-more {
+    display: grid;
+    grid-template-rows: 1fr;
+  }
+  @media (min-width: 1280px) {
+    .ge-site {
+      transition: flex-grow 0.7s var(--ease-ge);
+    }
+    .ge-site-more {
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition:
+        grid-template-rows 0.6s var(--ease-ge),
+        opacity 0.35s;
+    }
+    /* open = under the mouse / focused; otherwise the first one */
+    .ge-site:hover,
+    .ge-sites:not(:hover) .ge-site:has(a:focus-visible),
+    .ge-sites:not(:hover):not(:has(a:focus-visible)) .ge-site:first-child {
+      flex-grow: 2.3;
+    }
+    .ge-site:hover .ge-site-more,
+    .ge-sites:not(:hover) .ge-site:has(a:focus-visible) .ge-site-more,
+    .ge-sites:not(:hover):not(:has(a:focus-visible)) .ge-site:first-child .ge-site-more {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ge-site,
+  .ge-site-img,
+  .ge-site-more {
+    transition: none !important;
   }
 }

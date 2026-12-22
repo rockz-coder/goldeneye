@@ -48,7 +48,7 @@ export const MobileMenu: React.FC<Props> = ({
         <span className="ge-disp text-[22px] font-bold">GCL Property</span>
         <button
           aria-label="Close menu"
-          className="h-11 w-11 cursor-pointer rounded-full border border-[rgba(246,244,239,.25)] bg-transparent text-[22px] text-ge-paper"
+          className="h-11 w-11 cursor-pointer rounded-full border border-[rgba(243,248,248,.25)] bg-transparent text-[22px] text-ge-paper"
           onClick={onClose}
           type="button"
         >
@@ -76,7 +76,7 @@ export const MobileMenu: React.FC<Props> = ({
       <div className="mt-auto grid grid-cols-2 gap-2.5 pt-8">
         {phoneHref && (
           <a
-            className="grid h-[52px] place-items-center rounded-full border border-[rgba(246,244,239,.3)] font-semibold no-underline"
+            className="grid h-[52px] place-items-center rounded-full border border-[rgba(243,248,248,.3)] font-semibold no-underline"
             href={phoneHref}
           >
             Call

@@ -5,7 +5,7 @@ import { cn } from '@/utilities/ui'
 
 import { isExternal } from './text'
 
-/* Goldeneye: buttons used by the page blocks (Navy / Outline / Gold / White / Green). */
+/* Goldeneye: buttons used by the page blocks (Petrol / Outline / Coral / White / Green). */
 
 export type ButtonItem = {
   id?: string | null

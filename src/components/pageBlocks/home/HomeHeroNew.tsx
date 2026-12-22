@@ -88,7 +88,7 @@ export const HomeHeroNew: React.FC<GeHomeHeroBlock> = async (block) => {
     : null
 
   return (
-    <section className="overflow-hidden bg-[radial-gradient(ellipse_at_80%_20%,#24306a_0,var(--color-ge-ink)_60%)] text-white">
+    <section className="overflow-hidden bg-[radial-gradient(ellipse_at_82%_18%,#14748a_0,#0a4555_45%,var(--color-ge-ink)_85%)] text-white">
       <div className="ge-wrap grid items-center gap-12 py-14 md:py-[60px] lg:grid-cols-[minmax(0,1fr)_minmax(0,45%)] lg:gap-[60px]">
         <div>
           {block.eyebrow && (
@@ -191,9 +191,9 @@ export const HomeHeroNew: React.FC<GeHomeHeroBlock> = async (block) => {
                 size="(max-width: 1024px) 100vw, 560px"
               />
             )}
-            <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_60%,rgba(13,19,48,.7))]" />
+            <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_60%,rgba(7,48,59,.7))]" />
             {block.featuredLabel && (
-              <span className="absolute right-4 top-4 inline-flex items-center gap-2 rounded-full bg-[rgba(13,19,48,.78)] px-3.5 py-2 text-xs font-bold backdrop-blur-[6px]">
+              <span className="absolute right-4 top-4 inline-flex items-center gap-2 rounded-full bg-[rgba(7,48,59,.78)] px-3.5 py-2 text-xs font-bold backdrop-blur-[6px]">
                 <span className="h-2 w-2 rounded-full bg-[#7ad0a0] shadow-[0_0_0_4px_rgba(122,208,160,.25)]" />
                 {block.featuredLabel}
               </span>

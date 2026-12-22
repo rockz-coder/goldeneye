@@ -31,4 +31,5 @@ Next.js 16 + Payload CMS 3 + PostgreSQL (Neon). Real estate, Dhaka. Built from t
 
 ## Design
 - Tokens live in `src/app/(frontend)/globals.css` (`--color-ge-*`, classes `ge-disp`, `ge-btn`, `ge-wrap`, …).
-- Fonts: Bricolage Grotesque (display), Instrument Sans (body), Hind Siliguri (Bangla) via `next/font/google`.
+- Colours: petrol + coral. Token names are old (`--color-ge-navy` = petrol, `--color-ge-gold` = coral).
+- Fonts: Outfit (display), Instrument Sans (body), Hind Siliguri (Bangla) via `next/font/google`.

@@ -3,7 +3,7 @@ import type { Metadata } from 'next'
 import { cn } from '@/utilities/ui'
 import { GeistMono } from 'geist/font/mono'
 import { GeistSans } from 'geist/font/sans'
-import { Bricolage_Grotesque, Hind_Siliguri, Instrument_Sans } from 'next/font/google'
+import { Hind_Siliguri, Instrument_Sans, Outfit } from 'next/font/google'
 import React from 'react'
 
 import { AdminBar } from '@/components/AdminBar'
@@ -18,10 +18,10 @@ import './globals.css'
 import { getServerSideURL } from '@/utilities/getURL'
 
 // Goldeneye brand fonts (from the design). Loaded by Next.js itself, no extra package.
-const bricolage = Bricolage_Grotesque({
+const outfit = Outfit({
   subsets: ['latin'],
   weight: 'variable',
-  variable: '--font-bricolage',
+  variable: '--font-outfit',
   display: 'swap',
 })
 const instrument = Instrument_Sans({
@@ -45,7 +45,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       className={cn(
         GeistSans.variable,
         GeistMono.variable,
-        bricolage.variable,
+        outfit.variable,
         instrument.variable,
         hind.variable,
       )}

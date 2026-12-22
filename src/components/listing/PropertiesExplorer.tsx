@@ -259,7 +259,7 @@ export const PropertiesExplorer: React.FC<Props> = ({
           aria-hidden="true"
           fill="none"
           height="16"
-          stroke="#565B6E"
+          stroke="#4f686e"
           strokeWidth="2"
           viewBox="0 0 24 24"
           width="16"
@@ -456,7 +456,7 @@ export const PropertiesExplorer: React.FC<Props> = ({
       </section>
 
       {/* Tablet / mobile: sticky Filters button + chips */}
-      <div className="ge-wrap sticky top-0 z-30 flex items-center gap-2 overflow-x-auto bg-[rgba(246,244,239,.94)] py-3 backdrop-blur-md lg:hidden">
+      <div className="ge-wrap sticky top-0 z-30 flex items-center gap-2 overflow-x-auto bg-[rgba(243,248,248,.94)] py-3 backdrop-blur-md lg:hidden">
         <button
           className="inline-flex h-[46px] shrink-0 cursor-pointer items-center gap-2 rounded-full border-0 bg-ge-ink px-[18px] font-semibold text-white"
           onClick={() => setSheet(true)}
@@ -481,7 +481,7 @@ export const PropertiesExplorer: React.FC<Props> = ({
         {chips.map((c) => (
           <button
             aria-label={t.removeFilter(c.label)}
-            className="h-10 shrink-0 cursor-pointer whitespace-nowrap rounded-full border border-[#CFC8B8] bg-white px-3.5 text-[13.5px] font-semibold"
+            className="h-10 shrink-0 cursor-pointer whitespace-nowrap rounded-full border border-[#bcd0d2] bg-white px-3.5 text-[13.5px] font-semibold"
             key={c.label}
             onClick={c.remove}
             type="button"
@@ -495,7 +495,7 @@ export const PropertiesExplorer: React.FC<Props> = ({
         {sheet && (
           <div
             aria-hidden="true"
-            className="fixed inset-0 z-[89] bg-[rgba(13,19,48,.5)] lg:hidden"
+            className="fixed inset-0 z-[89] bg-[rgba(7,48,59,.5)] lg:hidden"
             onClick={() => setSheet(false)}
           />
         )}
@@ -506,7 +506,7 @@ export const PropertiesExplorer: React.FC<Props> = ({
             'overflow-auto',
             sheet
               ? 'fixed inset-x-0 bottom-0 z-[90] max-h-[88vh] rounded-t-[26px] bg-ge-paper px-5 pb-5 pt-[22px] shadow-[0_-20px_40px_-20px_rgba(0,0,0,.4)] lg:hidden'
-              : 'sticky top-6 hidden max-h-[calc(100vh-48px)] flex-[0_0_300px] rounded-[24px] border border-ge-line bg-[#FBFAF7] p-[22px] lg:block',
+              : 'sticky top-6 hidden max-h-[calc(100vh-48px)] flex-[0_0_300px] rounded-[24px] border border-ge-line bg-[#fafdfd] p-[22px] lg:block',
           )}
           role={sheet ? 'dialog' : undefined}
         >
@@ -519,7 +519,7 @@ export const PropertiesExplorer: React.FC<Props> = ({
               {chips.map((c) => (
                 <button
                   aria-label={t.removeFilter(c.label)}
-                  className="h-9 cursor-pointer rounded-full border border-[#CFC8B8] bg-white px-3.5 text-[13.5px] font-semibold"
+                  className="h-9 cursor-pointer rounded-full border border-[#bcd0d2] bg-white px-3.5 text-[13.5px] font-semibold"
                   key={c.label}
                   onClick={c.remove}
                   type="button"
@@ -541,12 +541,12 @@ export const PropertiesExplorer: React.FC<Props> = ({
           )}
 
           {results.length === 0 && (
-            <div className="flex flex-col items-center gap-3.5 rounded-[24px] border-[1.5px] border-dashed border-[#CFC8B8] px-8 py-16 text-center">
+            <div className="flex flex-col items-center gap-3.5 rounded-[24px] border-[1.5px] border-dashed border-[#bcd0d2] px-8 py-16 text-center">
               <svg
                 aria-hidden="true"
                 fill="none"
                 height="48"
-                stroke="#7A5A1F"
+                stroke="#b93d25"
                 strokeWidth="1.5"
                 viewBox="0 0 24 24"
                 width="48"

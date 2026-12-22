@@ -35,11 +35,11 @@ export async function Footer() {
   const navItems = footerData?.navItems || []
 
   return (
-    <footer className="relative mt-auto overflow-hidden bg-ge-ink font-body text-[#D9D6CC]">
+    <footer className="relative mt-auto overflow-hidden bg-ge-ink font-body text-[#d3e0e1]">
       <div className="ge-wrap pt-[88px]">
         {/* ---------- Newsletter band ---------- */}
         {newsletter?.enabled !== false && (
-          <div className="flex flex-wrap items-end justify-between gap-8 border-b border-[rgba(217,214,204,.16)] pb-14">
+          <div className="flex flex-wrap items-end justify-between gap-8 border-b border-[rgba(211,224,225,.16)] pb-14">
             <div className="max-w-[560px]">
               {newsletter?.eyebrow && (
                 <p className="mb-3.5 mt-0 text-xs font-bold uppercase tracking-[.16em] text-ge-gold">
@@ -58,7 +58,7 @@ export async function Footer() {
                 Email address
               </label>
               <input
-                className="h-[54px] flex-[1_1_240px] rounded-full border border-[rgba(217,214,204,.28)] bg-white/[.04] px-[22px] text-[15px] text-white placeholder:text-[#A9A79F]"
+                className="h-[54px] flex-[1_1_240px] rounded-full border border-[rgba(211,224,225,.28)] bg-white/[.04] px-[22px] text-[15px] text-white placeholder:text-[#9db3b6]"
                 id="ge-nl-email"
                 placeholder={newsletter?.placeholder || ''}
                 type="email"
@@ -77,7 +77,7 @@ export async function Footer() {
         <div className="grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-10 py-14">
           <div className="flex flex-col gap-[18px]">
             <Link className="text-white no-underline" href="/">
-              <GoldeneyeLogo markBg="#1E2A5E" showTagline={false} size={40} />
+              <GoldeneyeLogo markBg="#125a6b" showTagline={false} size={40} />
             </Link>
             {about && <p className="m-0 max-w-[280px] text-[14.5px] leading-[1.65]">{about}</p>}
             {social && social.length > 0 && (
@@ -87,7 +87,7 @@ export async function Footer() {
                   return (
                     <a
                       aria-label={socialNames[item.platform]}
-                      className="grid h-10 w-10 place-items-center rounded-full border border-[rgba(217,214,204,.25)] transition-colors hover:border-ge-gold hover:text-ge-gold"
+                      className="grid h-10 w-10 place-items-center rounded-full border border-[rgba(211,224,225,.25)] transition-colors hover:border-ge-gold hover:text-ge-gold"
                       href={item.url}
                       key={item.id || i}
                       rel="noopener noreferrer"
@@ -147,7 +147,7 @@ export async function Footer() {
                 </a>
               )}
               {headOffice.hours && (
-                <p className="m-0 text-[13.5px] text-[#A9A79F]">{headOffice.hours}</p>
+                <p className="m-0 text-[13.5px] text-[#9db3b6]">{headOffice.hours}</p>
               )}
             </div>
           )}
@@ -158,15 +158,15 @@ export async function Footer() {
       {wordmark && (
         <p
           aria-hidden="true"
-          className="ge-disp m-0 mb-[-0.2em] select-none whitespace-nowrap text-center text-[19.5vw] font-bold leading-[.8] tracking-[-0.06em] text-ge-navy"
+          className="ge-disp m-0 mb-[-0.2em] select-none whitespace-nowrap text-center text-[17.4vw] font-bold leading-[.8] tracking-[-0.06em] text-ge-navy"
         >
           {wordmark}
         </p>
       )}
 
       {/* ---------- Bottom bar ---------- */}
-      <div className="relative border-t border-[rgba(217,214,204,.16)] bg-ge-ink">
-        <div className="ge-wrap flex flex-wrap items-center justify-between gap-3 py-[22px] text-[13px] text-[#A9A79F]">
+      <div className="relative border-t border-[rgba(211,224,225,.16)] bg-ge-ink">
+        <div className="ge-wrap flex flex-wrap items-center justify-between gap-3 py-[22px] text-[13px] text-[#9db3b6]">
           {copyright && <p className="m-0">{copyright}</p>}
           <div className="flex flex-wrap items-center gap-[22px]">
             {navItems.map(({ link }, i) => (

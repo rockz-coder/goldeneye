@@ -75,7 +75,7 @@ export const HeaderClient: React.FC<HeaderClientProps> = ({ data, projects }) =>
     >
       {/* ---------- Top bar ---------- */}
       {topBar?.enabled !== false && (
-        <div className="bg-ge-ink text-[13px] text-[#E9E6DD]">
+        <div className="bg-ge-ink text-[13px] text-[#e3eeee]">
           <div className="ge-wrap flex items-center justify-between gap-4 py-[9px]">
             <p className="m-0 flex min-w-0 items-center gap-2.5">
               {topBar?.offerBadge && (
@@ -126,12 +126,12 @@ export const HeaderClient: React.FC<HeaderClientProps> = ({ data, projects }) =>
               {/* Language switch: the Bangla front end is built later, so বাংলা is disabled for now. */}
               <div
                 aria-label="Language"
-                className="inline-flex rounded-full border border-[rgba(233,230,221,.3)] p-0.5"
+                className="inline-flex rounded-full border border-[rgba(227,238,238,.3)] p-0.5"
                 role="group"
               >
                 <button
                   aria-pressed="true"
-                  className="rounded-full bg-[#E9E6DD] px-2.5 py-0.5 text-xs font-bold text-ge-ink"
+                  className="rounded-full bg-[#e3eeee] px-2.5 py-0.5 text-xs font-bold text-ge-ink"
                   type="button"
                 >
                   EN
@@ -157,12 +157,12 @@ export const HeaderClient: React.FC<HeaderClientProps> = ({ data, projects }) =>
           'border-b',
           overlay
             ? 'border-white/20 bg-transparent'
-            : 'border-ge-line bg-[rgba(246,244,239,.92)] backdrop-blur-[14px] backdrop-saturate-[1.4]',
+            : 'border-ge-line bg-[rgba(243,248,248,.92)] backdrop-blur-[14px] backdrop-saturate-[1.4]',
         )}
       >
         <div className="ge-wrap flex h-20 items-center justify-between gap-6">
           <Link aria-label="GCL Property — home" className="no-underline" href="/">
-            <GoldeneyeLogo markBg={overlay ? 'rgba(13,19,48,.55)' : '#151D45'} />
+            <GoldeneyeLogo markBg={overlay ? 'rgba(7,48,59,.55)' : '#0b3f4d'} />
           </Link>
 
           <HeaderNav

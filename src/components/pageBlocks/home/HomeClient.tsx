@@ -417,7 +417,7 @@ export const MasterPlanViewer: React.FC<{
             <p className="m-0 text-xs font-bold uppercase tracking-[.12em] text-ge-gold">{tag}</p>
           )}
           <p className="ge-disp m-0 mb-1.5 mt-1 text-[22px] font-semibold">{spot.label}</p>
-          {spot.note && <p className="m-0 text-sm leading-normal text-[#C7C5BD]">{spot.note}</p>}
+          {spot.note && <p className="m-0 text-sm leading-normal text-[#bfd0d2]">{spot.note}</p>}
         </div>
       )}
     </div>
@@ -444,7 +444,7 @@ export const VideoPlay: React.FC<{ url: string; title: string }> = ({ url, title
 
   const button = (
     <span className="ge-btn ge-pulse absolute left-1/2 top-[42%] -ml-14 -mt-14 grid size-28 place-items-center rounded-full bg-white">
-      <svg aria-hidden="true" fill="#0D1330" height="34" viewBox="0 0 24 24" width="34">
+      <svg aria-hidden="true" fill="#07303b" height="34" viewBox="0 0 24 24" width="34">
         <path d="M8 5v14l11-7z" />
       </svg>
     </span>
@@ -471,7 +471,7 @@ export const VideoPlay: React.FC<{ url: string; title: string }> = ({ url, title
         <div
           aria-label={title}
           aria-modal="true"
-          className="fixed inset-0 z-[95] grid place-items-center bg-[rgba(13,19,48,.85)] p-4"
+          className="fixed inset-0 z-[95] grid place-items-center bg-[rgba(7,48,59,.85)] p-4"
           onClick={() => setOpen(false)}
           role="dialog"
         >
@@ -559,13 +559,13 @@ export const TrackerTabs: React.FC<{ projects: TrackerProject[]; note?: string |
                 viewBox="0 0 120 120"
                 width="160"
               >
-                <circle cx="60" cy="60" fill="none" r={R} stroke="#EEEAE1" strokeWidth="8" />
+                <circle cx="60" cy="60" fill="none" r={R} stroke="#e3eeee" strokeWidth="8" />
                 <circle
                   cx="60"
                   cy="60"
                   fill="none"
                   r={R}
-                  stroke="#C9A35C"
+                  stroke="#ff8066"
                   strokeDasharray={dash}
                   strokeLinecap="round"
                   strokeWidth="8"
@@ -773,7 +773,7 @@ export const EmiCalculator: React.FC<{
       </div>
       <div className="flex flex-[1_1_420px] flex-col gap-7 rounded-[28px] bg-ge-ink p-8 text-white md:p-10">
         <div>
-          <p className="m-0 text-sm text-[#C7C5BD]">Estimated monthly instalment</p>
+          <p className="m-0 text-sm text-[#bfd0d2]">Estimated monthly instalment</p>
           <p
             aria-live="polite"
             className="ge-disp m-0 mt-1.5 text-[52px] font-semibold leading-none tabular-nums md:text-[76px]"
@@ -784,15 +784,15 @@ export const EmiCalculator: React.FC<{
         <div>
           <div className="flex h-2.5 overflow-hidden rounded-full bg-ge-navy-2">
             <span className="bg-ge-gold" style={{ width: `${pPct}%` }} />
-            <span className="flex-1 bg-[#6F7BB8]" />
+            <span className="flex-1 bg-[#7fb6c2]" />
           </div>
-          <div className="mt-2.5 flex gap-5 text-[13px] text-[#C7C5BD]">
+          <div className="mt-2.5 flex gap-5 text-[13px] text-[#bfd0d2]">
             <span className="inline-flex items-center gap-1.5">
               <span className="size-2.5 rounded-[3px] bg-ge-gold" />
               Principal
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <span className="size-2.5 rounded-[3px] bg-[#6F7BB8]" />
+              <span className="size-2.5 rounded-[3px] bg-[#7fb6c2]" />
               Interest
             </span>
           </div>
@@ -804,7 +804,7 @@ export const EmiCalculator: React.FC<{
             ['Total payable', formatTaka(total)],
           ].map(([k, v], i) => (
             <div className="flex justify-between border-t border-white/10 py-3.5" key={k}>
-              <dt className="text-[#C7C5BD]">{k}</dt>
+              <dt className="text-[#bfd0d2]">{k}</dt>
               <dd className={cn('m-0 font-semibold tabular-nums', i === 2 && 'text-ge-gold-soft')}>
                 {v}
               </dd>
@@ -883,7 +883,7 @@ export const TestimonialsSwitcher: React.FC<{ heading?: string | null; items: Te
           <svg aria-hidden="true" height="44" viewBox="0 0 56 44" width="56">
             <path
               d="M0 44V26C0 11 8 2 22 0l2 6c-8 2-12 8-12 16h10v22zm32 0V26c0-15 8-24 22-26l2 6c-8 2-12 8-12 16h10v22z"
-              fill="#C9A35C"
+              fill="#ff8066"
             />
           </svg>
           <blockquote

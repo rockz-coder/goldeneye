@@ -177,6 +177,80 @@ export const GeProjectsBlock: Block = {
   ],
 }
 
+/* ---------------- Our other websites ---------------- */
+export const GeSitesBlock: Block = {
+  slug: 'geSites',
+  interfaceName: 'GeSitesBlock',
+  labels: { singular: 'Our other websites', plural: 'Our other websites' },
+  fields: [
+    eyebrowField('Our other websites'),
+    headingField('Four more places\nto *call your own.*'),
+    textField('text', 'Text next to the heading (optional)'),
+    {
+      name: 'items',
+      type: 'array',
+      label: 'Websites',
+      labels: { singular: 'Website', plural: 'Websites' },
+      minRows: 1,
+      maxRows: 6,
+      admin: { description: 'Four look best. The first one is open when the page loads.' },
+      fields: [
+        {
+          type: 'row',
+          fields: [
+            plainText('name', 'Name', { required: true, width: '50%' }),
+            plainText('kind', 'Small line', { width: '50%', placeholder: 'Flats in Dhaka' }),
+          ],
+        },
+        textField('text', 'Short text'),
+        {
+          type: 'row',
+          fields: [
+            {
+              name: 'url',
+              type: 'text',
+              label: 'Website address',
+              required: true,
+              admin: { width: '50%', placeholder: 'https://…' },
+            },
+            plainText('buttonLabel', 'Button text', {
+              width: '25%',
+              placeholder: 'Visit website',
+            }),
+            {
+              name: 'color',
+              type: 'text',
+              label: 'Brand colour',
+              validate: (value: string | null | undefined) =>
+                !value || /^#[0-9a-f]{6}$/i.test(value) || 'Use a colour code like #0d5f51',
+              admin: { width: '25%', placeholder: '#0d5f51' },
+            },
+          ],
+        },
+        {
+          type: 'row',
+          fields: [
+            {
+              name: 'image',
+              type: 'upload',
+              relationTo: 'media',
+              label: 'Photo',
+              admin: { width: '50%' },
+            },
+            {
+              name: 'logo',
+              type: 'upload',
+              relationTo: 'media',
+              label: 'Logo (shown on a white box)',
+              admin: { width: '50%' },
+            },
+          ],
+        },
+      ],
+    },
+  ],
+}
+
 /* ---------------- Bento tiles ---------------- */
 export const BENTO_ICONS = [
   'dumbbell',
@@ -506,7 +580,7 @@ export const GeMarqueeBlock: Block = {
             {
               name: 'star',
               type: 'checkbox',
-              label: 'Gold star',
+              label: 'Coral star',
               defaultValue: false,
               admin: { width: '20%', style: { alignSelf: 'flex-end' } },
             },
@@ -606,6 +680,7 @@ export const GeNewsBlock: Block = {
 export const goldeneyeHomeBlocks: Block[] = [
   GeHomeHeroBlock,
   GeProjectsBlock,
+  GeSitesBlock,
   GeBentoBlock,
   GeMasterPlanBlock,
   GeVideoBlock,

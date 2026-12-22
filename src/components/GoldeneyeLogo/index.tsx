@@ -15,13 +15,13 @@ type MarkProps = {
 }
 
 /** The square mark alone (header, footer, admin, favicon use the same shape). */
-export const GclMark: React.FC<MarkProps> = ({ size = 42, bg = '#151D45' }) => (
+export const GclMark: React.FC<MarkProps> = ({ size = 42, bg = '#0b3f4d' }) => (
   <svg aria-hidden="true" height={size} viewBox="0 0 42 42" width={size}>
     <rect fill={bg} height="42" rx="11" width="42" />
     <path
       d="M9.5 20.5 21 11l11.5 9.5"
       fill="none"
-      stroke="#C9A35C"
+      stroke="#ff8066"
       strokeLinecap="round"
       strokeLinejoin="round"
       strokeWidth="2.6"
@@ -29,11 +29,11 @@ export const GclMark: React.FC<MarkProps> = ({ size = 42, bg = '#151D45' }) => (
     <path
       d="M13.5 18.5V31h15V18.5"
       fill="none"
-      stroke="#C9A35C"
+      stroke="#ff8066"
       strokeLinejoin="round"
       strokeWidth="2.2"
     />
-    <path d="M18.5 31v-6.5h5V31" fill="#C9A35C" />
+    <path d="M18.5 31v-6.5h5V31" fill="#ff8066" />
   </svg>
 )
 
@@ -48,7 +48,7 @@ type Props = {
 
 export const GoldeneyeLogo: React.FC<Props> = ({
   className,
-  markBg = '#151D45',
+  markBg = '#0b3f4d',
   showTagline = true,
   size = 42,
 }) => (

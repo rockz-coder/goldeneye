@@ -67,7 +67,7 @@ const BrochureModal: React.FC<{
 
   return (
     <div
-      className="fixed inset-0 z-[99] grid place-items-center bg-[rgba(13,19,48,.6)] p-5"
+      className="fixed inset-0 z-[99] grid place-items-center bg-[rgba(7,48,59,.6)] p-5"
       onMouseDown={(e) => e.target === e.currentTarget && onClose()}
       role="presentation"
     >
@@ -246,7 +246,7 @@ export const MasterPlanSection: React.FC<{
             aria-live="polite"
           >
             <p className="ge-disp m-0 text-[19px] font-semibold">{spot.label}</p>
-            {spot.note && <p className="m-0 mt-1 text-[13.5px] text-[#C7C5BD]">{spot.note}</p>}
+            {spot.note && <p className="m-0 mt-1 text-[13.5px] text-[#bfd0d2]">{spot.note}</p>}
           </div>
         )}
       </div>
@@ -338,7 +338,7 @@ export const PlotLayoutsSection: React.FC<{
             />
           ) : item.frontFt && item.depthFt ? (
             <div
-              className="relative rounded border-2 border-dashed border-ge-ink bg-[#F7F0E1]"
+              className="relative rounded border-2 border-dashed border-ge-ink bg-[#fff1ec]"
               style={{ width: `${width}%`, aspectRatio: `${item.frontFt} / ${item.depthFt}` }}
             >
               <span className="absolute -top-[26px] left-1/2 -translate-x-1/2 text-[13px] font-bold tabular-nums">
@@ -478,7 +478,7 @@ export const GallerySection: React.FC<{ block: GalleryBlock; baseType: BaseType 
                   'h-[38px] cursor-pointer rounded-full border px-3.5 text-[13.5px] font-semibold transition-colors',
                   filter === c
                     ? 'border-ge-ink bg-ge-ink text-white'
-                    : 'border-[#CFC8B8] bg-transparent text-ge-ink',
+                    : 'border-[#bcd0d2] bg-transparent text-ge-ink',
                 )}
                 key={c ?? 'all'}
                 onClick={() => setFilter(c)}
@@ -511,7 +511,7 @@ export const GallerySection: React.FC<{ block: GalleryBlock; baseType: BaseType 
                 size="(max-width: 860px) 50vw, 400px"
               />
               {p.tagLabel && (
-                <span className="absolute bottom-2.5 left-2.5 rounded-full bg-[rgba(13,19,48,.7)] px-2.5 py-1 text-xs font-semibold text-white">
+                <span className="absolute bottom-2.5 left-2.5 rounded-full bg-[rgba(7,48,59,.7)] px-2.5 py-1 text-xs font-semibold text-white">
                   {p.tagLabel}
                 </span>
               )}
@@ -555,7 +555,7 @@ export const GallerySection: React.FC<{ block: GalleryBlock; baseType: BaseType 
                 {block.videoTitle}
               </p>
             )}
-            {block.videoText && <p className="m-0 text-[#C7C5BD]">{block.videoText}</p>}
+            {block.videoText && <p className="m-0 text-[#bfd0d2]">{block.videoText}</p>}
             {hasVideo && (
               <div className="flex flex-wrap gap-2.5">
                 {block.videoUrl && (
@@ -588,7 +588,7 @@ export const GallerySection: React.FC<{ block: GalleryBlock; baseType: BaseType 
         <div
           aria-label={t.photoViewer}
           aria-modal="true"
-          className="fixed inset-0 z-[99] flex flex-col items-center justify-center gap-4 bg-[rgba(8,11,28,.94)] p-6"
+          className="fixed inset-0 z-[99] flex flex-col items-center justify-center gap-4 bg-[rgba(4,24,30,.94)] p-6"
           role="dialog"
         >
           <button

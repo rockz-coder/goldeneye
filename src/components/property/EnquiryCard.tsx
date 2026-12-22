@@ -65,7 +65,7 @@ export const EnquiryCard: React.FC<{
   return (
     <aside
       aria-labelledby="eq-h"
-      className="flex scroll-mt-28 flex-col gap-4 rounded-[26px] border border-ge-line bg-white p-[26px] shadow-[0_30px_60px_-40px_rgba(13,19,48,.4)] lg:sticky lg:top-24"
+      className="flex scroll-mt-28 flex-col gap-4 rounded-[26px] border border-ge-line bg-white p-[26px] shadow-[0_30px_60px_-40px_rgba(7,48,59,.4)] lg:sticky lg:top-24"
       id="enquire"
     >
       <div>
@@ -150,7 +150,7 @@ export const EnquiryCard: React.FC<{
       <div className="grid grid-cols-2 gap-2">
         {phoneHref && (
           <a
-            className="ge-btn grid h-[46px] place-items-center rounded-full border border-[#CFC8B8] text-sm font-semibold text-ge-ink no-underline"
+            className="ge-btn grid h-[46px] place-items-center rounded-full border border-[#bcd0d2] text-sm font-semibold text-ge-ink no-underline"
             href={phoneHref}
           >
             {t.call}

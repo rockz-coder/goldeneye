@@ -261,6 +261,11 @@ Not checked by Claude in the browser: the admin Properties list (no admin login)
 - To get the old hero back with its own text and photo: Admin → Pages → Home → Versions → open the older version → Restore. Git tag of the code before the change: `hero-before-redesign`.
 - `npm run hero:new` saves the new hero as a draft, `npm run hero:new -- --publish` publishes it.
 
+## New colours + "Our other websites"
+- New GCL colours: petrol (dark blue-green) + coral, light page `#f3f8f8`, heading font **Outfit** (body stays Instrument Sans). Tokens keep their old names (`--color-ge-navy` = petrol, `--color-ge-gold` = coral). Admin, favicon and social image changed too. Git tag of the code before: `gcl-navy-gold`.
+- New page block **Our other websites** (`geSites`, front `src/components/pageBlocks/home/SitesBlock.tsx`): one photo panel per website with logo, short text and link; opens wider under the mouse. It replaces the "Flagship projects" slider on the Home page. Edit: Admin → Pages → Home → "Our other websites".
+- `npm run home:sites` saves the section as a draft, `-- --publish` publishes it. The slider block is still available ("Properties slider"); the old page is in Pages → Home → Versions.
+
 ## Not built yet (plan the next steps)
 - **Front end**: the Bangla front end and language switch; header over the home hero (transparent header); floating WhatsApp / back-to-top buttons; other pages (Services, NRB desk, Careers …) — they can be built from the page blocks.
 - **Forms and leads**: newsletter, site-visit booking, email notifications for the property forms (needs an email service).

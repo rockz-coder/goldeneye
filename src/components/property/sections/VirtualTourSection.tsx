@@ -75,14 +75,14 @@ export const VirtualTourSection: React.FC<{
                 size="(max-width: 1100px) 100vw, 800px"
               />
             )}
-            <span aria-hidden="true" className="absolute inset-0 bg-[rgba(13,19,48,.45)]" />
+            <span aria-hidden="true" className="absolute inset-0 bg-[rgba(7,48,59,.45)]" />
             <span className="relative flex flex-col items-center gap-4">
               <span className="grid size-[84px] place-items-center rounded-full bg-white text-ge-ink shadow-[0_20px_40px_-16px_rgba(0,0,0,.6)] transition-transform duration-300 group-hover:scale-105">
                 <svg aria-hidden="true" fill="currentColor" height="30" viewBox="0 0 24 24" width="30">
                   <path d="M8 5.5v13l10.5-6.5z" />
                 </svg>
               </span>
-              <span className="rounded-full bg-[rgba(13,19,48,.6)] px-5 py-2.5 text-[15px] font-semibold backdrop-blur-md">
+              <span className="rounded-full bg-[rgba(7,48,59,.6)] px-5 py-2.5 text-[15px] font-semibold backdrop-blur-md">
                 {block.buttonLabel || 'Start the 3D tour'}
               </span>
             </span>

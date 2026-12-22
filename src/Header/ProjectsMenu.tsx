@@ -34,7 +34,7 @@ export const ProjectsMenu: React.FC<Props> = ({ menu, projects = [] }) => {
 
   return (
     <div
-      className="absolute inset-x-0 top-full border-b border-ge-line bg-white text-ge-ink shadow-[0_40px_80px_-40px_rgba(13,19,48,.4)]"
+      className="absolute inset-x-0 top-full border-b border-ge-line bg-white text-ge-ink shadow-[0_40px_80px_-40px_rgba(7,48,59,.4)]"
       id="ge-projects-menu"
     >
       <div className="ge-wrap flex flex-wrap gap-10 pb-9 pt-8">

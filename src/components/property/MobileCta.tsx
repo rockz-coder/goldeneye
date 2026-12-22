@@ -17,7 +17,7 @@ export const MobileCta: React.FC<{
       <span className="flex-1 pl-2 text-white">
         {startingPrice && (
           <>
-            <span className="block text-[11.5px] text-[#C7C5BD]">{t.from}</span>
+            <span className="block text-[11.5px] text-[#bfd0d2]">{t.from}</span>
             <span className="font-bold tabular-nums">{startingPrice}</span>
           </>
         )}
