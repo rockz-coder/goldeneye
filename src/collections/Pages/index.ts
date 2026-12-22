@@ -77,7 +77,14 @@ export const Pages: CollectionConfig<'pages'> = {
               name: 'layout',
               type: 'blocks',
               // Goldeneye: our page blocks are added after the template's own blocks
-              blocks: [CallToAction, Content, MediaBlock, Archive, FormBlock, ...goldeneyePageBlocks],
+              blocks: [
+                CallToAction,
+                Content,
+                MediaBlock,
+                Archive,
+                FormBlock,
+                ...goldeneyePageBlocks,
+              ],
               required: true,
               admin: {
                 initCollapsed: true,
@@ -120,6 +127,23 @@ export const Pages: CollectionConfig<'pages'> = {
       type: 'date',
       admin: {
         position: 'sidebar',
+      },
+    },
+    {
+      // Goldeneye: two complete looks for a home page (src/components/pageBlocks/homeDesigns)
+      name: 'homeDesign',
+      type: 'select',
+      label: 'Home page design',
+      defaultValue: 'standard',
+      options: [
+        { label: 'Standard page', value: 'standard' },
+        { label: '1 · Logo window', value: 'logoWindow' },
+        { label: '2 · Red skyline', value: 'redSkyline' },
+      ],
+      admin: {
+        position: 'sidebar',
+        description:
+          'Only for home pages. The sections, texts and photos stay the same; this changes how they look.',
       },
     },
     slugField(),

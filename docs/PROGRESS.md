@@ -273,3 +273,15 @@ Not checked by Claude in the browser: the admin Properties list (no admin login)
 - **Wishlist, share, compare** buttons and the listing map view from the design (removed for now by the owner).
 - **Security packages / hardening**, backups, deployment and production database migrations (dev uses Payload's automatic schema push).
 - **Multi-site** (not planned: single website).
+
+## Red + gold, new logo, two home designs (22 Dec 2026)
+
+- New logo "Goldeneye Consortium LTD." (drawn in code), browser icon and share image. Texts still say "GCL Property".
+- Whole site and admin: red `#c23a3c`, gold `#d6a257` / `#c49043`, dark brown `#2b1614`. Heading font **Poppins**, small square corners. Code before: git tag `gcl-petrol-coral`.
+- **Home** (`/`) = design 1 "Logo window". **Home 2** (`/home-2`) = design 2 "Red skyline". Choose per page: Admin → Pages → (page) → right side → **Home page design**. Same sections as always, all texts and photos are editable.
+  - Hero photos: block "Big hero with search" → **Photos** (Logo window uses 2, Red skyline 3).
+  - The "Stats" section shows inside the hero (design 1) or inside "Who we are" (design 2). In design 2 the "Video" section shows inside the amenities.
+- Menu: Admin → Header → Navigation → Home → **Submenu** (Home 1, Home 2). Works for every menu item.
+- Services, Careers and NRB Desk were removed from the menu and footer (no pages yet). Footer: new column "Our websites".
+- `npm run home:designs -- --publish` wrote the content once. The older Home is in Pages → Home → Versions.
+- Menu and footer are read again on every new Vercel deploy (`getGlobals.ts`).

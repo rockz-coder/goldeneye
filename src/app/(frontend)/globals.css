@@ -229,36 +229,38 @@ html[data-theme='light'] {
    Use as Tailwind classes, e.g. bg-ge-ink, text-ge-gold, border-ge-line
 ------------------------------------------------------------------- */
 @theme {
-  --color-ge-ink: #07303b;
-  --color-ge-navy: #0b3f4d;
-  --color-ge-navy-2: #125a6b;
-  --color-ge-gold: #ff8066;
-  --color-ge-gold-soft: #ffd6cb;
-  --color-ge-gold-ink: #b93d25;
-  --color-ge-paper: #f3f8f8;
-  --color-ge-paper-2: #e3eeee;
-  --color-ge-line: #d0dfe0;
-  --color-ge-muted: #4f686e;
+  --color-ge-ink: #2b1614;
+  --color-ge-red: #c23a3c;
+  --color-ge-red-deep: #b02e31;
+  --color-ge-navy: #3d211e;
+  --color-ge-navy-2: #5a322d;
+  --color-ge-gold: #d6a257;
+  --color-ge-gold-soft: #f7e3c2;
+  --color-ge-gold-ink: #b02e31;
+  --color-ge-paper: #fdf8f5;
+  --color-ge-paper-2: #fbede6;
+  --color-ge-line: #ecd9ce;
+  --color-ge-muted: #66514d;
   --color-ge-ok: #1f6b4a;
   --color-ge-ok-bg: #e3f1e9;
   --color-ge-warn: #8f4e10;
   --color-ge-warn-bg: #f8ead9;
-  --color-ge-sold: #5f757a;
-  --color-ge-sold-bg: #e2e9ea;
-  --font-display: var(--font-outfit), var(--font-instrument), var(--font-hind), sans-serif;
-  --font-body: var(--font-instrument), system-ui, var(--font-hind), sans-serif;
+  --color-ge-sold: #75645f;
+  --color-ge-sold-bg: #efe6e1;
+  --font-display: var(--font-poppins), var(--font-instrument), var(--font-hind), sans-serif;
+  --font-body: var(--font-instrument), var(--font-hind), system-ui, sans-serif;
   --font-bangla: var(--font-hind), sans-serif;
   --ease-ge: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @layer components {
-  /* Display headings (Outfit) */
+  /* Display headings (Poppins) */
   .ge-disp {
     font-family: var(--font-display);
-    letter-spacing: -0.028em;
+    letter-spacing: -0.035em;
     font-optical-sizing: auto;
   }
-  /* Nav link with coral underline on hover / active */
+  /* Nav link with red underline on hover / active */
   .ge-navlink {
     position: relative;
     text-decoration: none;
@@ -270,7 +272,7 @@ html[data-theme='light'] {
     right: 0;
     bottom: -6px;
     height: 2px;
-    background: var(--color-ge-gold);
+    background: var(--color-ge-red);
     transform: scaleX(0);
     transform-origin: left;
     transition: transform 0.4s var(--ease-ge);
@@ -305,7 +307,7 @@ html[data-theme='light'] {
   }
   .ge-lift:hover {
     transform: translateY(-4px);
-    box-shadow: 0 28px 56px -30px rgba(7, 48, 59, 0.45);
+    box-shadow: 0 28px 56px -30px rgba(43, 22, 20, 0.45);
   }
   .ge-zoom {
     overflow: hidden;
@@ -375,10 +377,10 @@ html[data-theme='light'] {
 /* Goldeneye: pulsing ring (master plan hotspot, "only N remain" dot) — design: .pulse */
 @keyframes ge-pulse {
   0% {
-    box-shadow: 0 0 0 0 rgba(255, 128, 102, 0.55);
+    box-shadow: 0 0 0 0 rgba(214, 162, 87, 0.55);
   }
   100% {
-    box-shadow: 0 0 0 14px rgba(255, 128, 102, 0);
+    box-shadow: 0 0 0 14px rgba(214, 162, 87, 0);
   }
 }
 @layer components {
@@ -478,4 +480,14 @@ html[data-theme='light'] {
   .ge-site-more {
     transition: none !important;
   }
+}
+
+/* Goldeneye: red + gold look — buttons have small, square corners like the logo */
+.ge-btn:not(.size-28) {
+  border-radius: 4px;
+}
+h1.ge-disp,
+h2.ge-disp {
+  line-height: 1.08;
+  text-wrap: balance;
 }

@@ -4,11 +4,11 @@
   --ge-ok-bg: #e3f1e9;
   --ge-warn: #8f4e10;
   --ge-warn-bg: #f8ead9;
-  --ge-sold: #425a60;
-  --ge-sold-bg: #e2e9ea;
-  --ge-gold: #ff8066;
-  --ge-road: #dbe7e8;
-  --ge-road-fg: #4f686e;
+  --ge-sold: #5b4540;
+  --ge-sold-bg: #efe6e1;
+  --ge-gold: #d6a257;
+  --ge-road: #f0ddd2;
+  --ge-road-fg: #66514d;
   margin-bottom: calc(var(--base) * 2);
 
   &__layout {
@@ -140,7 +140,7 @@
     cursor: pointer;
   }
   &__tab.is-active {
-    background: #07303b;
+    background: #2b1614;
     color: #fff;
   }
   &__add {
@@ -243,8 +243,8 @@
     -45deg,
     var(--ge-road),
     var(--ge-road) 10px,
-    #cddcdd 10px,
-    #cddcdd 20px
+    #e6cfc2 10px,
+    #e6cfc2 20px
   );
   display: grid;
   place-items: center;
@@ -290,8 +290,8 @@
       -45deg,
       var(--ge-road),
       var(--ge-road) 8px,
-      #cddcdd 8px,
-      #cddcdd 16px
+      #e6cfc2 8px,
+      #e6cfc2 16px
     );
     color: var(--ge-road-fg);
   }
@@ -377,7 +377,7 @@
     height: 24px;
     border: 0;
     background: rgba(255, 255, 255, 0.55);
-    color: #07303b;
+    color: #2b1614;
     font: inherit;
     font-size: 11px;
     font-weight: 600;
@@ -485,13 +485,13 @@
   overflow: hidden;
 
   &--road {
-    border-color: #bcced0;
+    border-color: #d8bfb3;
     background: repeating-linear-gradient(
       -45deg,
       var(--ge-road),
       var(--ge-road) 8px,
-      #cddcdd 8px,
-      #cddcdd 16px
+      #e6cfc2 8px,
+      #e6cfc2 16px
     );
     color: var(--ge-road-fg);
   }
@@ -529,7 +529,7 @@
     height: 24px;
     border-radius: 99px;
     border: 0;
-    background: #07303b;
+    background: #2b1614;
     color: #fff;
     font-size: 16px;
     line-height: 1;
@@ -541,10 +541,10 @@
 .ge-psb-overlay {
   padding: 10px 16px;
   border-radius: 10px;
-  background: #07303b;
+  background: #2b1614;
   color: #fff;
   font-weight: 700;
-  box-shadow: 0 12px 30px -10px rgba(7, 48, 59, 0.5);
+  box-shadow: 0 12px 30px -10px rgba(43, 22, 20, 0.5);
   cursor: grabbing;
   width: max-content;
 }
@@ -554,7 +554,7 @@
   position: fixed;
   inset: 0;
   z-index: 1000;
-  background: rgba(7, 48, 59, 0.45);
+  background: rgba(43, 22, 20, 0.45);
   display: grid;
   place-items: center;
   padding: 20px;

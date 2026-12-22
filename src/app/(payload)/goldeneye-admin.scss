@@ -5,35 +5,35 @@
 :root,
 html[data-theme='light'] {
   --font-body: 'Instrument Sans', system-ui, 'Hind Siliguri', sans-serif;
-  --font-display: 'Outfit', 'Instrument Sans', 'Hind Siliguri', sans-serif;
+  --font-display: 'Poppins', 'Instrument Sans', 'Hind Siliguri', sans-serif;
 
   // Payload's grey scale → warm paper to navy
   --theme-elevation-0: #ffffff;
-  --theme-elevation-50: #f7fbfb;
-  --theme-elevation-100: #eaf2f3;
-  --theme-elevation-150: #d0dfe0;
-  --theme-elevation-200: #c2d3d5;
-  --theme-elevation-250: #b2c6c9;
-  --theme-elevation-300: #9db4b8;
-  --theme-elevation-350: #89a2a7;
-  --theme-elevation-400: #768f95;
-  --theme-elevation-450: #647e84;
-  --theme-elevation-500: #546e75;
-  --theme-elevation-550: #466069;
-  --theme-elevation-600: #38545d;
-  --theme-elevation-650: #2b4852;
-  --theme-elevation-700: #1f4752;
-  --theme-elevation-750: #185160;
-  --theme-elevation-800: #125a6b;
-  --theme-elevation-850: #0d4957;
-  --theme-elevation-900: #0a3b48;
-  --theme-elevation-950: #083541;
-  --theme-elevation-1000: #07303b;
+  --theme-elevation-50: #fef9f6;
+  --theme-elevation-100: #f7ebe4;
+  --theme-elevation-150: #ecd9ce;
+  --theme-elevation-200: #dcc3b7;
+  --theme-elevation-250: #d3b8ab;
+  --theme-elevation-300: #c4a99d;
+  --theme-elevation-350: #a98f85;
+  --theme-elevation-400: #8d746d;
+  --theme-elevation-450: #7c645e;
+  --theme-elevation-500: #6b544e;
+  --theme-elevation-550: #5b4540;
+  --theme-elevation-600: #4a302b;
+  --theme-elevation-650: #43221e;
+  --theme-elevation-700: #4a2622;
+  --theme-elevation-750: #5a322d;
+  --theme-elevation-800: #5a322d;
+  --theme-elevation-850: #45201d;
+  --theme-elevation-900: #35170f;
+  --theme-elevation-950: #301512;
+  --theme-elevation-1000: #2b1614;
 
-  --theme-bg: #f3f8f8;
+  --theme-bg: #fdf8f5;
   --theme-input-bg: #ffffff;
-  --theme-text: #07303b;
-  --theme-border-color: #d0dfe0;
+  --theme-text: #2b1614;
+  --theme-border-color: #ecd9ce;
   --style-radius-s: 8px;
   --style-radius-m: 12px;
   --style-radius-l: 16px;
@@ -57,18 +57,18 @@ h3,
 
 // ---------- Buttons ----------
 .btn--style-primary {
-  background: #07303b !important;
+  background: #2b1614 !important;
   color: #fff !important;
   border-radius: 12px !important;
   &:hover:not(:disabled) {
-    background: #125a6b !important;
+    background: #5a322d !important;
   }
 }
 .btn--style-secondary {
   border-radius: 12px !important;
   background: #fff !important;
-  box-shadow: inset 0 0 0 1px #c2d3d5 !important;
-  color: #07303b !important;
+  box-shadow: inset 0 0 0 1px #dcc3b7 !important;
+  color: #2b1614 !important;
 }
 .btn--style-pill,
 .pill {
@@ -85,9 +85,9 @@ h3,
 
 // ---------- Top bar (breadcrumb + locale) ----------
 .app-header {
-  background: rgba(243, 248, 248, 0.92);
+  background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(10px);
-  border-bottom: 1px solid #d0dfe0;
+  border-bottom: 1px solid #ecd9ce;
 }
 
 // ---------- List view (design A3) ----------
@@ -98,7 +98,7 @@ h3,
   }
   .table {
     background: #fff;
-    border: 1px solid #d0dfe0;
+    border: 1px solid #ecd9ce;
     border-radius: 18px;
     overflow: hidden;
   }
@@ -106,17 +106,17 @@ h3,
     background: #fff;
   }
   .table thead th {
-    background: #f7fbfb;
-    color: #4f686e;
+    background: #fef9f6;
+    color: #66514d;
     font-size: 12.5px;
     font-weight: 600;
   }
   .table tbody tr:hover td {
-    background: #f7fbfb;
+    background: #fef9f6;
   }
   .table td,
   .table th {
-    border-bottom: 1px solid #e3eeee;
+    border-bottom: 1px solid #fbede6;
   }
   .list-controls__wrap,
   .search-filter {
@@ -145,7 +145,7 @@ h3,
 // Main area as a white card
 .document-fields__main .document-fields__edit {
   background: #fff;
-  border: 1px solid #d0dfe0;
+  border: 1px solid #ecd9ce;
   border-radius: 20px;
   padding: 24px !important;
   margin: 20px 0;
@@ -154,7 +154,7 @@ h3,
 // Sidebar fields as white panels
 .document-fields__sidebar-fields {
   background: #fff;
-  border: 1px solid #d0dfe0;
+  border: 1px solid #ecd9ce;
   border-radius: 20px;
   padding: 18px !important;
   margin: 20px 0;
@@ -167,21 +167,21 @@ h3,
   gap: 4px;
   padding: 4px;
   border-radius: 14px;
-  background: #e3eeee;
+  background: #fbede6;
   border-bottom: 0 !important;
 }
 .tabs-field__tab-button {
   border-radius: 10px;
   padding: 8px 14px !important;
   font-weight: 600;
-  color: #4f686e;
+  color: #66514d;
   &::after {
     display: none !important;
   }
   &--active {
     background: #fff;
-    color: #07303b;
-    box-shadow: 0 2px 6px -3px rgba(7, 48, 59, 0.35);
+    color: #2b1614;
+    box-shadow: 0 2px 6px -3px rgba(43, 22, 20, 0.35);
   }
 }
 
@@ -195,13 +195,13 @@ h3,
 
 // Document header buttons area
 .doc-controls {
-  background: rgba(243, 248, 248, 0.92);
+  background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(10px);
 }
 
 // ---------- Login (design A1): navy story panel + light form ----------
 .template-minimal {
-  background: #f3f8f8;
+  background: #fdf8f5;
 }
 @media (min-width: 900px) {
   .template-minimal {
@@ -223,9 +223,9 @@ h3,
       align-items: flex-end;
       padding: 56px 56px 64px;
       background:
-        radial-gradient(circle at 70% 20%, rgba(255, 128, 102, 0.28), transparent 42%),
+        radial-gradient(circle at 70% 20%, rgba(214, 162, 87, 0.28), transparent 42%),
         repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 64px),
-        linear-gradient(165deg, #125a6b 0%, #07303b 65%);
+        linear-gradient(165deg, #5a322d 0%, #2b1614 65%);
       color: #fff;
       font-family: var(--font-display);
       font-size: clamp(36px, 3.6vw, 56px);
@@ -233,13 +233,13 @@ h3,
       font-weight: 600;
       letter-spacing: -0.035em;
     }
-    // Small gold label above the headline
+    // Small gold label at the top
     &::after {
       content: 'ONE DASHBOARD · ONE WEBSITE';
       position: fixed;
       left: 56px;
-      bottom: calc(64px + 2.1 * clamp(36px, 3.6vw, 56px) + 18px);
-      color: #ff8066;
+      top: 56px;
+      color: #d6a257;
       font-size: 12px;
       letter-spacing: 0.16em;
       font-weight: 700;
@@ -264,13 +264,13 @@ h3,
     font-size: 24px;
     font-weight: 700;
     letter-spacing: -0.03em;
-    color: #07303b;
+    color: #2b1614;
   }
   &__sub {
     font-size: 11px;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: #b93d25;
+    color: #b02e31;
     font-weight: 700;
   }
 }
@@ -283,7 +283,7 @@ h3,
   }
   p {
     margin: 6px 0 0;
-    color: #4f686e;
+    color: #66514d;
   }
 }
 .login__brand {

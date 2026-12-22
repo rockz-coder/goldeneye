@@ -125,7 +125,7 @@ export const Footer: GlobalConfig = {
               name: 'columns',
               type: 'array',
               label: 'Link columns',
-              maxRows: 3,
+              maxRows: 4,
               admin: { initCollapsed: true },
               defaultValue: [
                 {
@@ -288,7 +288,8 @@ export const Footer: GlobalConfig = {
               label: 'Big background word',
               defaultValue: 'GCL Property',
               admin: {
-                description: 'The very large faded word above the bottom bar. Leave empty to hide.',
+                description:
+                  'The very large word above the bottom bar. Shown with the home design "Red skyline". Leave empty to hide.',
               },
             },
             {

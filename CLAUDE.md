@@ -1,6 +1,6 @@
 # GCL Property — website
 
-Brand: **GCL Property** (rebranded from "Goldeneye Developers Limited" in Phase 10; `scripts/rebrand-gcl.ts`). "Goldeneye" stays only as the internal code name (`ge-` classes, `// Goldeneye:` markers, folder). Logo: `src/components/GoldeneyeLogo` (`GclMark`).
+Brand: **GCL Property** (rebranded from "Goldeneye Developers Limited" in Phase 10; `scripts/rebrand-gcl.ts`). "Goldeneye" stays only as the internal code name (`ge-` classes, `// Goldeneye:` markers, folder). Logo: "Goldeneye Consortium LTD." (red + gold, Dec 2026) in `src/components/GoldeneyeLogo` (`GclMark`); texts still say "GCL Property".
 
 Next.js 16 + Payload CMS 3 + PostgreSQL (Neon). Real estate, Dhaka. Built from the Payload **website** template.
 
@@ -31,5 +31,6 @@ Next.js 16 + Payload CMS 3 + PostgreSQL (Neon). Real estate, Dhaka. Built from t
 
 ## Design
 - Tokens live in `src/app/(frontend)/globals.css` (`--color-ge-*`, classes `ge-disp`, `ge-btn`, `ge-wrap`, …).
-- Colours: petrol + coral. Token names are old (`--color-ge-navy` = petrol, `--color-ge-gold` = coral).
-- Fonts: Outfit (display), Instrument Sans (body), Hind Siliguri (Bangla) via `next/font/google`.
+- Colours: red + gold + dark brown on white / blush. `--color-ge-red` = main buttons. Token names are old (`--color-ge-ink` / `--color-ge-navy` = dark brown, `--color-ge-gold-ink` = deep red text).
+- Two home designs, chosen per page (Pages → sidebar "Home page design"): `/` = Logo window, `/home-2` = Red skyline. Code `src/components/pageBlocks/homeDesigns`, styles `src/app/(frontend)/home-designs.css`, content script `npm run home:designs`. Same blocks as other pages; footer / top bar change by CSS `body:has(.hd-b)`.
+- Fonts: Poppins (display), Archivo wide (Red skyline only), Instrument Sans (body), Hind Siliguri (Bangla) via `next/font/google`.

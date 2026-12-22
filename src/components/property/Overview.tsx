@@ -29,7 +29,7 @@ export const Overview: React.FC<{ project: Project }> = ({ project }) => {
       {facts.length > 0 && (
         // Cells draw their own right/bottom lines; the wrapper hides the outer ones, so a
         // half-empty last row stays white (no grey filler box).
-        <div className="overflow-hidden rounded-[20px] border border-ge-line bg-white">
+        <div className="overflow-hidden rounded-md border border-ge-line bg-white">
           <div className="-mb-px -mr-px grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))]">
             {facts.map((fact, i) => (
               <div

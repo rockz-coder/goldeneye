@@ -35,7 +35,7 @@ export type LeadFormProps = {
 
 const inputCls = (bad: boolean) =>
   cn(
-    'h-[52px] w-full rounded-xl border-[1.5px] bg-white px-4 text-[15px] text-ge-ink',
+    'h-[52px] w-full rounded-md border-[1.5px] bg-white px-4 text-[15px] text-ge-ink',
     bad ? 'border-[#A33A2B]' : 'border-ge-line',
   )
 
@@ -186,7 +186,7 @@ export const LeadForm: React.FC<LeadFormProps> = ({
           {successText || 'We will contact you soon.'}
         </p>
         <button
-          className="cursor-pointer self-start border-0 bg-transparent p-0 font-semibold text-ge-navy underline"
+          className="cursor-pointer self-start border-0 bg-transparent p-0 font-semibold text-ge-gold-ink underline"
           onClick={reset}
           type="button"
         >
@@ -257,10 +257,7 @@ export const LeadForm: React.FC<LeadFormProps> = ({
             {days.map((d) => (
               <button
                 aria-pressed={value === d.value}
-                className={cn(
-                  chip(value === d.value),
-                  'w-[72px] rounded-[14px] py-2.5 text-center',
-                )}
+                className={cn(chip(value === d.value), 'w-[72px] rounded-md py-2.5 text-center')}
                 key={d.value}
                 onClick={() => set(f.name, d.value)}
                 type="button"
@@ -355,7 +352,7 @@ export const LeadForm: React.FC<LeadFormProps> = ({
                 <button
                   aria-pressed={on}
                   className={cn(
-                    'cursor-pointer rounded-[14px] border-[1.5px] px-3.5 py-3 text-left',
+                    'cursor-pointer rounded-md border-[1.5px] px-3.5 py-3 text-left',
                     on ? 'border-ge-ink bg-ge-paper' : 'border-ge-line bg-white',
                   )}
                   key={o.value}
@@ -428,12 +425,12 @@ export const LeadForm: React.FC<LeadFormProps> = ({
         ),
       )}
       {state === 'error' && (
-        <p className="m-0 rounded-xl bg-[#FBE9E6] px-4 py-3 text-sm text-[#A33A2B]" role="alert">
+        <p className="m-0 rounded-md bg-[#FBE9E6] px-4 py-3 text-sm text-[#A33A2B]" role="alert">
           Sorry, the message could not be sent. Please call or WhatsApp us instead.
         </p>
       )}
       <button
-        className="ge-btn inline-flex h-[58px] cursor-pointer items-center justify-center gap-2.5 rounded-full border-0 bg-ge-ink text-base font-bold text-white disabled:opacity-60"
+        className="ge-btn inline-flex h-[58px] cursor-pointer items-center justify-center gap-2.5 rounded-full border-0 bg-ge-red text-base font-bold text-white disabled:opacity-60"
         disabled={state === 'sending'}
         type="submit"
       >

@@ -50,7 +50,7 @@ export default async function PropertiesPage() {
                 <p className="ge-disp m-0 text-[44px] font-semibold tabular-nums text-ge-gold">
                   {item.value}
                 </p>
-                <p className="m-0 mt-1 text-[#bfd0d2]">{item.text}</p>
+                <p className="m-0 mt-1 text-[#e6d2c7]">{item.text}</p>
               </div>
             ))}
           </div>
@@ -74,23 +74,23 @@ export default async function PropertiesPage() {
               {settings?.seoLinks && settings.seoLinks.length > 0 && (
                 <p className="m-0 mt-[18px] flex flex-wrap gap-x-[18px] gap-y-2 font-semibold">
                   {settings.seoLinks.map((item, i) => (
-                    <CMSLink className="text-ge-navy underline" key={item.id || i} {...item.link} />
+                    <CMSLink className="text-ge-gold-ink underline" key={item.id || i} {...item.link} />
                   ))}
                 </p>
               )}
             </div>
           )}
           {showCta && (
-            <div className="flex flex-[1_1_320px] flex-col gap-3.5 self-start rounded-[24px] bg-ge-gold-soft p-8">
+            <div className="flex flex-[1_1_320px] flex-col gap-3.5 self-start rounded-md bg-ge-gold-soft p-8">
               {cta?.heading && (
                 <h2 className="ge-disp m-0 text-[28px] font-semibold leading-[1.1]">
                   {cta.heading}
                 </h2>
               )}
-              {cta?.text && <p className="m-0 text-[#2f4a50]">{cta.text}</p>}
+              {cta?.text && <p className="m-0 text-[#4a302b]">{cta.text}</p>}
               {cta?.link?.label && (
                 <CMSLink
-                  className="ge-btn inline-flex h-[50px] items-center self-start rounded-full bg-ge-ink px-[22px] font-semibold text-white no-underline"
+                  className="ge-btn inline-flex h-[50px] items-center self-start rounded-full bg-ge-red px-[22px] font-semibold text-white no-underline"
                   {...cta.link}
                 />
               )}

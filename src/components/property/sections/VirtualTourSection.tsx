@@ -43,7 +43,7 @@ export const VirtualTourSection: React.FC<{
           )}
         </div>
         <a
-          className="text-sm font-semibold text-ge-navy underline-offset-4 hover:underline"
+          className="text-sm font-semibold text-ge-gold-ink underline-offset-4 hover:underline"
           href={url}
           rel="noopener noreferrer"
           target="_blank"
@@ -52,7 +52,7 @@ export const VirtualTourSection: React.FC<{
         </a>
       </div>
 
-      <div className="relative aspect-[4/3] overflow-hidden rounded-[22px] bg-ge-ink sm:aspect-[16/9]">
+      <div className="relative aspect-[4/3] overflow-hidden rounded-md bg-ge-ink sm:aspect-[16/9]">
         {started ? (
           <iframe
             allow="autoplay; fullscreen; xr-spatial-tracking; accelerometer; gyroscope"
@@ -75,14 +75,20 @@ export const VirtualTourSection: React.FC<{
                 size="(max-width: 1100px) 100vw, 800px"
               />
             )}
-            <span aria-hidden="true" className="absolute inset-0 bg-[rgba(7,48,59,.45)]" />
+            <span aria-hidden="true" className="absolute inset-0 bg-[rgba(43,22,20,.45)]" />
             <span className="relative flex flex-col items-center gap-4">
               <span className="grid size-[84px] place-items-center rounded-full bg-white text-ge-ink shadow-[0_20px_40px_-16px_rgba(0,0,0,.6)] transition-transform duration-300 group-hover:scale-105">
-                <svg aria-hidden="true" fill="currentColor" height="30" viewBox="0 0 24 24" width="30">
+                <svg
+                  aria-hidden="true"
+                  fill="currentColor"
+                  height="30"
+                  viewBox="0 0 24 24"
+                  width="30"
+                >
                   <path d="M8 5.5v13l10.5-6.5z" />
                 </svg>
               </span>
-              <span className="rounded-full bg-[rgba(7,48,59,.6)] px-5 py-2.5 text-[15px] font-semibold backdrop-blur-md">
+              <span className="rounded-full bg-[rgba(43,22,20,.6)] px-5 py-2.5 text-[15px] font-semibold backdrop-blur-md">
                 {block.buttonLabel || 'Start the 3D tour'}
               </span>
             </span>

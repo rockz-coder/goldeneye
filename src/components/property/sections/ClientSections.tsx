@@ -23,7 +23,7 @@ import { asMedia, h2Class, mediaURL, sectionClass } from './shared'
 /* Goldeneye: property page sections with interaction (client components). */
 
 const inputClass =
-  'h-12 rounded-xl border border-ge-line bg-white px-3.5 text-[15px] font-normal text-ge-ink outline-none focus:border-ge-navy'
+  'h-12 rounded-md border border-ge-line bg-white px-3.5 text-[15px] font-normal text-ge-ink outline-none focus:border-ge-navy'
 
 /** Closes a pop-up with Escape and stops the page from scrolling behind it. */
 const useModal = (open: boolean, onClose: () => void) => {
@@ -67,14 +67,14 @@ const BrochureModal: React.FC<{
 
   return (
     <div
-      className="fixed inset-0 z-[99] grid place-items-center bg-[rgba(7,48,59,.6)] p-5"
+      className="fixed inset-0 z-[99] grid place-items-center bg-[rgba(43,22,20,.6)] p-5"
       onMouseDown={(e) => e.target === e.currentTarget && onClose()}
       role="presentation"
     >
       <div
         aria-labelledby="br-h"
         aria-modal="true"
-        className="flex w-full max-w-[460px] flex-col gap-3.5 rounded-[26px] bg-white p-[30px] text-ge-ink"
+        className="flex w-full max-w-[460px] flex-col gap-3.5 rounded-md bg-white p-[30px] text-ge-ink"
         role="dialog"
       >
         <div className="flex justify-between gap-3">
@@ -91,7 +91,7 @@ const BrochureModal: React.FC<{
           </button>
         </div>
         {state === 'sent' ? (
-          <p className="m-0 rounded-[14px] bg-ge-ok-bg p-4 font-semibold text-ge-ok" role="status">
+          <p className="m-0 rounded-md bg-ge-ok-bg p-4 font-semibold text-ge-ok" role="status">
             {file ? t.brochureThanks : t.brochureThanksNoFile}
           </p>
         ) : (
@@ -123,7 +123,7 @@ const BrochureModal: React.FC<{
               </p>
             )}
             <button
-              className="ge-btn h-[52px] rounded-full border-0 bg-ge-ink font-bold text-white disabled:opacity-60"
+              className="ge-btn h-[52px] rounded-full border-0 bg-ge-red font-bold text-white disabled:opacity-60"
               disabled={state === 'sending'}
               type="submit"
             >
@@ -186,7 +186,7 @@ export const MasterPlanSection: React.FC<{
           </button>
         )}
       </div>
-      <div className="relative aspect-[480/382] overflow-hidden rounded-[26px] border border-ge-line bg-white">
+      <div className="relative aspect-[480/382] overflow-hidden rounded-md border border-ge-line bg-white">
         <div
           className="absolute inset-0 transition-transform duration-700 [transition-timing-function:var(--ease-ge)]"
           style={{
@@ -225,7 +225,7 @@ export const MasterPlanSection: React.FC<{
         <div className="absolute right-4 top-4 flex flex-col gap-1.5">
           <button
             aria-label={t.zoomIn}
-            className="h-11 w-11 cursor-pointer rounded-xl border-0 bg-white text-xl text-ge-ink shadow-[0_6px_16px_-8px_rgba(0,0,0,.4)]"
+            className="h-11 w-11 cursor-pointer rounded-md border-0 bg-white text-xl text-ge-ink shadow-[0_6px_16px_-8px_rgba(0,0,0,.4)]"
             onClick={() => setZoom((z) => Math.min(2.4, z + 0.4))}
             type="button"
           >
@@ -233,7 +233,7 @@ export const MasterPlanSection: React.FC<{
           </button>
           <button
             aria-label={t.zoomOut}
-            className="h-11 w-11 cursor-pointer rounded-xl border-0 bg-white text-xl text-ge-ink shadow-[0_6px_16px_-8px_rgba(0,0,0,.4)]"
+            className="h-11 w-11 cursor-pointer rounded-md border-0 bg-white text-xl text-ge-ink shadow-[0_6px_16px_-8px_rgba(0,0,0,.4)]"
             onClick={() => setZoom((z) => Math.max(1, z - 0.4))}
             type="button"
           >
@@ -242,11 +242,11 @@ export const MasterPlanSection: React.FC<{
         </div>
         {spot && (
           <div
-            className="absolute bottom-4 left-4 max-w-[300px] rounded-2xl bg-ge-ink px-[18px] py-4 text-white"
+            className="absolute bottom-4 left-4 max-w-[300px] rounded-md bg-ge-ink px-[18px] py-4 text-white"
             aria-live="polite"
           >
             <p className="ge-disp m-0 text-[19px] font-semibold">{spot.label}</p>
-            {spot.note && <p className="m-0 mt-1 text-[13.5px] text-[#bfd0d2]">{spot.note}</p>}
+            {spot.note && <p className="m-0 mt-1 text-[13.5px] text-[#e6d2c7]">{spot.note}</p>}
           </div>
         )}
       </div>
@@ -328,7 +328,7 @@ export const PlotLayoutsSection: React.FC<{
         )}
       </div>
       <div className="flex flex-wrap gap-5">
-        <div className="relative grid min-h-[300px] flex-[2_1_380px] place-items-center overflow-hidden rounded-3xl border border-ge-line bg-white p-9 md:min-h-[360px]">
+        <div className="relative grid min-h-[300px] flex-[2_1_380px] place-items-center overflow-hidden rounded-md border border-ge-line bg-white p-9 md:min-h-[360px]">
           {image ? (
             <Media
               fill
@@ -338,7 +338,7 @@ export const PlotLayoutsSection: React.FC<{
             />
           ) : item.frontFt && item.depthFt ? (
             <div
-              className="relative rounded border-2 border-dashed border-ge-ink bg-[#fff1ec]"
+              className="relative rounded border-2 border-dashed border-ge-ink bg-[#fbefe0]"
               style={{ width: `${width}%`, aspectRatio: `${item.frontFt} / ${item.depthFt}` }}
             >
               <span className="absolute -top-[26px] left-1/2 -translate-x-1/2 text-[13px] font-bold tabular-nums">
@@ -478,7 +478,7 @@ export const GallerySection: React.FC<{ block: GalleryBlock; baseType: BaseType 
                   'h-[38px] cursor-pointer rounded-full border px-3.5 text-[13.5px] font-semibold transition-colors',
                   filter === c
                     ? 'border-ge-ink bg-ge-ink text-white'
-                    : 'border-[#bcd0d2] bg-transparent text-ge-ink',
+                    : 'border-[#dcbfb2] bg-transparent text-ge-ink',
                 )}
                 key={c ?? 'all'}
                 onClick={() => setFilter(c)}
@@ -497,7 +497,7 @@ export const GallerySection: React.FC<{ block: GalleryBlock; baseType: BaseType 
             <button
               aria-label={t.openPhoto(p.caption || p.media.alt || '')}
               className={cn(
-                'ge-zoom relative cursor-zoom-in overflow-hidden rounded-[18px] border-0 bg-ge-navy p-0',
+                'ge-zoom relative cursor-zoom-in overflow-hidden rounded-md border-0 bg-ge-navy p-0',
                 SPAN[p.size || 'normal'],
               )}
               key={p.id || i}
@@ -511,7 +511,7 @@ export const GallerySection: React.FC<{ block: GalleryBlock; baseType: BaseType 
                 size="(max-width: 860px) 50vw, 400px"
               />
               {p.tagLabel && (
-                <span className="absolute bottom-2.5 left-2.5 rounded-full bg-[rgba(7,48,59,.7)] px-2.5 py-1 text-xs font-semibold text-white">
+                <span className="absolute bottom-2.5 left-2.5 rounded-full bg-[rgba(43,22,20,.7)] px-2.5 py-1 text-xs font-semibold text-white">
                   {p.tagLabel}
                 </span>
               )}
@@ -521,7 +521,7 @@ export const GallerySection: React.FC<{ block: GalleryBlock; baseType: BaseType 
       )}
 
       {(hasVideo || block.videoTitle) && poster && (
-        <div className="flex flex-col overflow-hidden rounded-3xl bg-ge-ink text-white md:flex-row">
+        <div className="flex flex-col overflow-hidden rounded-md bg-ge-ink text-white md:flex-row">
           <div className="relative min-h-[260px] flex-1">
             <Media
               fill
@@ -555,7 +555,7 @@ export const GallerySection: React.FC<{ block: GalleryBlock; baseType: BaseType 
                 {block.videoTitle}
               </p>
             )}
-            {block.videoText && <p className="m-0 text-[#bfd0d2]">{block.videoText}</p>}
+            {block.videoText && <p className="m-0 text-[#e6d2c7]">{block.videoText}</p>}
             {hasVideo && (
               <div className="flex flex-wrap gap-2.5">
                 {block.videoUrl && (
@@ -665,7 +665,7 @@ export const HoldPlotSection: React.FC<{
   return (
     <section
       aria-labelledby="rs-h"
-      className="flex flex-wrap items-center justify-between gap-7 rounded-[28px] bg-ge-gold p-6 text-ge-ink md:p-10"
+      className="flex flex-wrap items-center justify-between gap-7 rounded-md bg-ge-gold p-6 text-ge-ink md:p-10"
       id="hold"
     >
       <div className="max-w-[440px]">
@@ -692,7 +692,7 @@ export const HoldPlotSection: React.FC<{
           <label className="flex flex-[1_1_160px] flex-col gap-1 text-[13px] font-semibold">
             {t.name}
             <input
-              className="h-[52px] rounded-[14px] border-0 bg-white px-4 text-[15px] font-normal text-ge-ink"
+              className="h-[52px] rounded-md border-0 bg-white px-4 text-[15px] font-normal text-ge-ink"
               onChange={(e) => setName(e.target.value)}
               placeholder={t.yourName}
               value={name}
@@ -701,7 +701,7 @@ export const HoldPlotSection: React.FC<{
           <label className="flex flex-[1_1_160px] flex-col gap-1 text-[13px] font-semibold">
             {t.phone}
             <input
-              className="h-[52px] rounded-[14px] border-0 bg-white px-4 text-[15px] font-normal text-ge-ink"
+              className="h-[52px] rounded-md border-0 bg-white px-4 text-[15px] font-normal text-ge-ink"
               inputMode="tel"
               onChange={(e) => setPhone(e.target.value)}
               placeholder={t.phonePlaceholder}
@@ -710,7 +710,7 @@ export const HoldPlotSection: React.FC<{
             />
           </label>
           <button
-            className="ge-btn h-[52px] self-end rounded-[14px] border-0 bg-ge-ink px-6 font-bold text-white disabled:opacity-60"
+            className="ge-btn h-[52px] self-end rounded-md border-0 bg-ge-red px-6 font-bold text-white disabled:opacity-60"
             disabled={state === 'sending'}
             type="submit"
           >

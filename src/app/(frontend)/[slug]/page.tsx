@@ -8,6 +8,7 @@ import React, { cache } from 'react'
 import { homeStatic } from '@/endpoints/seed/home-static'
 
 import { RenderBlocks } from '@/blocks/RenderBlocks'
+import { HomeDesign } from '@/components/pageBlocks/homeDesigns'
 import { RenderHero } from '@/heros/RenderHero'
 import { generateMeta } from '@/utilities/generateMeta'
 import PageClient from './page.client'
@@ -80,7 +81,13 @@ export default async function Page({ params: paramsPromise }: Args) {
       {draft && <LivePreviewListener />}
 
       <RenderHero {...hero} />
-      <RenderBlocks blocks={layout} />
+      {/* Goldeneye: a home page can use one of the two complete designs */}
+      {'homeDesign' in page &&
+      (page.homeDesign === 'logoWindow' || page.homeDesign === 'redSkyline') ? (
+        <HomeDesign blocks={layout} design={page.homeDesign} />
+      ) : (
+        <RenderBlocks blocks={layout} />
+      )}
     </article>
   )
 }

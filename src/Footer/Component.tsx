@@ -6,7 +6,7 @@ import type { Footer as FooterType } from '@/payload-types'
 
 import { ThemeSelector } from '@/providers/Theme/ThemeSelector'
 import { CMSLink } from '@/components/Link'
-import { GoldeneyeLogo } from '@/components/GoldeneyeLogo'
+import { GclMark, GoldeneyeLogo } from '@/components/GoldeneyeLogo'
 import { FacebookIcon, InstagramIcon, LinkedInIcon, YouTubeIcon } from '@/Header/icons'
 import { linkHref, telHref } from '@/utilities/linkHref'
 import { cn } from '@/utilities/ui'
@@ -27,7 +27,11 @@ const socialNames: Record<Platform, string> = {
   linkedin: 'LinkedIn',
 }
 
-/** Goldeneye footer (design: project-sources Footer.dc.html). Content: Admin → Globals → Footer. */
+/**
+ * Goldeneye footer: red with the large white logo mark. On a page with the home design
+ * "Red skyline" it turns light with a very large word (colours in home-designs.css).
+ * Content: Admin → Globals → Footer.
+ */
 export async function Footer() {
   const footerData = await getCachedGlobal('footer', 1)()
 
@@ -35,36 +39,37 @@ export async function Footer() {
   const navItems = footerData?.navItems || []
 
   return (
-    <footer className="relative mt-auto overflow-hidden bg-ge-ink font-body text-[#d3e0e1]">
-      <div className="ge-wrap pt-[88px]">
-        {/* ---------- Newsletter band ---------- */}
+    <footer className="ge-foot relative mt-auto overflow-hidden font-body">
+      <GclMark
+        className="ge-foot-mark pointer-events-none absolute -bottom-16 -right-16 h-[420px] w-auto opacity-[.09] md:h-[620px]"
+        gold="#fff"
+        red="#fff"
+      />
+      <div className="ge-wrap relative pt-16 md:pt-[72px]">
+        {/* ---------- Newsletter ---------- */}
         {newsletter?.enabled !== false && (
-          <div className="flex flex-wrap items-end justify-between gap-8 border-b border-[rgba(211,224,225,.16)] pb-14">
-            <div className="max-w-[560px]">
-              {newsletter?.eyebrow && (
-                <p className="mb-3.5 mt-0 text-xs font-bold uppercase tracking-[.16em] text-ge-gold">
-                  {newsletter.eyebrow}
-                </p>
-              )}
-              {newsletter?.heading && (
-                <p className="ge-disp m-0 text-[28px] font-semibold leading-[1.08] text-white md:text-[36px]">
-                  {newsletter.heading}
-                </p>
-              )}
-            </div>
+          <div className="ge-foot-news flex flex-wrap items-center justify-between gap-x-14 gap-y-7 pb-12 md:pb-14">
+            {newsletter?.heading && (
+              <p className="ge-disp m-0 max-w-[560px] text-[24px] font-bold leading-[1.2] md:text-[30px]">
+                {newsletter.heading}
+              </p>
+            )}
             {/* The form is not connected yet (newsletter service comes later). */}
-            <form aria-label="Newsletter" className="flex flex-[0_1_460px] flex-wrap gap-2.5">
+            <form
+              aria-label="Newsletter"
+              className="flex w-full max-w-[520px] bg-white p-1.5 text-ge-ink"
+            >
               <label className="sr-only" htmlFor="ge-nl-email">
                 Email address
               </label>
               <input
-                className="h-[54px] flex-[1_1_240px] rounded-full border border-[rgba(211,224,225,.28)] bg-white/[.04] px-[22px] text-[15px] text-white placeholder:text-[#9db3b6]"
+                className="h-[52px] min-w-0 flex-1 border-0 bg-transparent px-4 text-base placeholder:text-[#7a625d]"
                 id="ge-nl-email"
                 placeholder={newsletter?.placeholder || ''}
                 type="email"
               />
               <button
-                className="ge-btn h-[54px] rounded-full border-0 bg-ge-gold px-[26px] text-[15px] font-bold text-ge-ink"
+                className="ge-foot-btn ge-btn h-[52px] border-0 px-5 font-semibold text-white sm:px-7"
                 type="button"
               >
                 {newsletter?.buttonLabel || 'Subscribe'}
@@ -73,21 +78,21 @@ export async function Footer() {
           </div>
         )}
 
-        {/* ---------- Columns ---------- */}
-        <div className="grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-10 py-14">
-          <div className="flex flex-col gap-[18px]">
-            <Link className="text-white no-underline" href="/">
-              <GoldeneyeLogo markBg="#125a6b" showTagline={false} size={40} />
-            </Link>
-            {about && <p className="m-0 max-w-[280px] text-[14.5px] leading-[1.65]">{about}</p>}
+        {/* ---------- Logo, short text, social ---------- */}
+        <div className="flex flex-wrap items-center justify-between gap-x-14 gap-y-6 pt-11">
+          <Link aria-label="Goldeneye Consortium LTD., home" className="no-underline" href="/">
+            <GoldeneyeLogo className="ge-foot-logo" mono />
+          </Link>
+          <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
+            {about && <p className="m-0 max-w-[440px] text-[15px] leading-[1.55]">{about}</p>}
             {social && social.length > 0 && (
-              <div className="flex gap-2.5">
+              <div className="flex gap-2">
                 {social.map((item, i) => {
                   const Icon = socialIcons[item.platform]
                   return (
                     <a
                       aria-label={socialNames[item.platform]}
-                      className="grid h-10 w-10 place-items-center rounded-full border border-[rgba(211,224,225,.25)] transition-colors hover:border-ge-gold hover:text-ge-gold"
+                      className="ge-foot-social grid h-11 w-11 place-items-center border transition-colors"
                       href={item.url}
                       key={item.id || i}
                       rel="noopener noreferrer"
@@ -100,22 +105,21 @@ export async function Footer() {
               </div>
             )}
           </div>
+        </div>
 
+        {/* ---------- Columns ---------- */}
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 py-12 text-[15.5px] md:grid-cols-3 lg:flex lg:justify-between lg:gap-8 lg:pb-16">
           {(columns || []).map((column, i) => (
-            <nav
-              aria-label={column.title}
-              className="flex flex-col gap-3 text-[14.5px]"
-              key={column.id || i}
-            >
-              <p className="m-0 mb-1.5 font-semibold text-white">{column.title}</p>
+            <nav aria-label={column.title} className="flex flex-col gap-2.5" key={column.id || i}>
+              <p className="m-0 mb-1.5 text-[17px] font-semibold">{column.title}</p>
               {(column.links || []).map((item, j) => {
                 const href = linkHref(item.link)
                 if (!href) return null
                 return (
                   <Link
                     className={cn(
-                      'no-underline transition-colors hover:text-white',
-                      item.highlight && 'text-ge-gold hover:text-ge-gold-soft',
+                      'no-underline underline-offset-4 hover:underline',
+                      item.highlight && 'font-semibold',
                     )}
                     href={href}
                     key={item.id || j}
@@ -129,48 +133,43 @@ export async function Footer() {
           ))}
 
           {headOffice && (
-            <div className="flex flex-col gap-3 text-[14.5px]">
+            <div className="col-span-2 flex flex-col gap-2.5 md:col-span-1">
               {headOffice.title && (
-                <p className="m-0 mb-1.5 font-semibold text-white">{headOffice.title}</p>
+                <p className="m-0 mb-1.5 text-[17px] font-semibold">{headOffice.title}</p>
               )}
               {headOffice.address && (
                 <p className="m-0 whitespace-pre-line leading-[1.6]">{headOffice.address}</p>
               )}
               {headOffice.phone && (
-                <a className="no-underline hover:text-white" href={telHref(headOffice.phone)}>
+                <a className="no-underline hover:underline" href={telHref(headOffice.phone)}>
                   {headOffice.phone}
                 </a>
               )}
               {headOffice.email && (
-                <a className="no-underline hover:text-white" href={`mailto:${headOffice.email}`}>
+                <a className="no-underline hover:underline" href={`mailto:${headOffice.email}`}>
                   {headOffice.email}
                 </a>
               )}
-              {headOffice.hours && (
-                <p className="m-0 text-[13.5px] text-[#9db3b6]">{headOffice.hours}</p>
-              )}
+              {headOffice.hours && <p className="m-0">{headOffice.hours}</p>}
             </div>
           )}
         </div>
       </div>
 
-      {/* ---------- Big faded word ---------- */}
+      {/* ---------- Very large word (only with the "Red skyline" home design) ---------- */}
       {wordmark && (
-        <p
-          aria-hidden="true"
-          className="ge-disp m-0 mb-[-0.2em] select-none whitespace-nowrap text-center text-[17.4vw] font-bold leading-[.8] tracking-[-0.06em] text-ge-navy"
-        >
+        <p aria-hidden="true" className="ge-foot-word">
           {wordmark}
         </p>
       )}
 
       {/* ---------- Bottom bar ---------- */}
-      <div className="relative border-t border-[rgba(211,224,225,.16)] bg-ge-ink">
-        <div className="ge-wrap flex flex-wrap items-center justify-between gap-3 py-[22px] text-[13px] text-[#9db3b6]">
+      <div className="ge-foot-bar relative">
+        <div className="ge-wrap flex flex-wrap items-center justify-between gap-3 py-5 text-[14px]">
           {copyright && <p className="m-0">{copyright}</p>}
-          <div className="flex flex-wrap items-center gap-[22px]">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
             {navItems.map(({ link }, i) => (
-              <CMSLink className="no-underline hover:text-white" key={i} {...link} />
+              <CMSLink className="no-underline hover:underline" key={i} {...link} />
             ))}
             {/* Template's light/dark theme switch (kept from the default template) */}
             <ThemeSelector />

@@ -34,7 +34,7 @@ export const ProjectsMenu: React.FC<Props> = ({ menu, projects = [] }) => {
 
   return (
     <div
-      className="absolute inset-x-0 top-full border-b border-ge-line bg-white text-ge-ink shadow-[0_40px_80px_-40px_rgba(7,48,59,.4)]"
+      className="absolute inset-x-0 top-full border-b border-ge-line bg-white text-ge-ink shadow-[0_40px_80px_-40px_rgba(43,22,20,.4)]"
       id="ge-projects-menu"
     >
       <div className="ge-wrap flex flex-wrap gap-10 pb-9 pt-8">
@@ -48,7 +48,7 @@ export const ProjectsMenu: React.FC<Props> = ({ menu, projects = [] }) => {
             <p className="ge-disp m-0 text-[30px] font-semibold leading-[1.05]">{menu.heading}</p>
           )}
           {menu.linkLabel && menu.linkUrl && (
-            <Link className="mt-1.5 font-semibold text-ge-navy" href={menu.linkUrl}>
+            <Link className="mt-1.5 font-semibold text-ge-gold-ink" href={menu.linkUrl}>
               {menu.linkLabel} →
             </Link>
           )}
@@ -68,8 +68,8 @@ export const ProjectsMenu: React.FC<Props> = ({ menu, projects = [] }) => {
                 className={cn(
                   'no-underline',
                   compact
-                    ? 'flex items-center gap-3.5 rounded-xl p-2 transition-colors hover:bg-ge-paper'
-                    : 'ge-lift flex flex-col gap-2.5 rounded-[14px]',
+                    ? 'flex items-center gap-3.5 rounded-md p-2 transition-colors hover:bg-ge-paper'
+                    : 'ge-lift flex flex-col gap-2.5 rounded-md',
                 )}
                 href={item.url}
                 key={item.id}
@@ -77,7 +77,7 @@ export const ProjectsMenu: React.FC<Props> = ({ menu, projects = [] }) => {
                 <span
                   className={cn(
                     'ge-zoom block overflow-hidden bg-ge-navy',
-                    compact ? 'h-[60px] w-20 shrink-0 rounded-lg' : 'aspect-[4/3] rounded-xl',
+                    compact ? 'h-[60px] w-20 shrink-0 rounded-lg' : 'aspect-[4/3] rounded-md',
                   )}
                 >
                   {item.image && (

@@ -66,7 +66,7 @@ export const TimelineBlock: React.FC<Pick<GeTimelineBlock, 'eyebrow' | 'heading'
                       {m.title}
                     </span>
                     {m.text && (
-                      <span className="mt-2 block text-[15.5px] leading-[1.6] text-[#bfd0d2]">
+                      <span className="mt-2 block text-[15.5px] leading-[1.6] text-[#e6d2c7]">
                         {m.text}
                       </span>
                     )}
@@ -187,7 +187,7 @@ export const PortfolioGrid: React.FC<{
             </>
           )
           const cls =
-            'ge-lift flex flex-col overflow-hidden rounded-[22px] border border-ge-line bg-white text-ge-ink no-underline'
+            'ge-lift flex flex-col overflow-hidden rounded-md border border-ge-line bg-white text-ge-ink no-underline'
           return p.url ? (
             <Link className={cls} href={p.url} key={p.id}>
               {body}
@@ -230,7 +230,7 @@ export const ContactFormSection: React.FC<ContactFormProps> = ({ offices, ...for
 
   return (
     <section className="ge-wrap flex flex-wrap items-start gap-8 pb-20 md:pb-[112px]">
-      <div className="min-w-0 flex-[3_1_560px] rounded-[28px] border border-ge-line bg-white p-6 md:p-11">
+      <div className="min-w-0 flex-[3_1_560px] rounded-md border border-ge-line bg-white p-6 md:p-11">
         <LeadForm {...form} />
       </div>
 
@@ -258,7 +258,7 @@ export const ContactFormSection: React.FC<ContactFormProps> = ({ offices, ...for
               ))}
             </div>
           )}
-          <div className="relative h-[280px] overflow-hidden rounded-[24px] border border-ge-line bg-[#dbe7e8]">
+          <div className="relative h-[280px] overflow-hidden rounded-md border border-ge-line bg-[#f0ddd2]">
             {embed ? (
               <iframe
                 allowFullScreen
@@ -274,10 +274,10 @@ export const ContactFormSection: React.FC<ContactFormProps> = ({ offices, ...for
                 <div aria-hidden="true" className="absolute inset-y-0 left-[36%] w-2.5 bg-white" />
                 <div
                   aria-hidden="true"
-                  className="absolute left-[62%] top-[10%] h-[30%] w-[26%] rounded-[14px] bg-[#D6E2CF]"
+                  className="absolute left-[62%] top-[10%] h-[30%] w-[26%] rounded-md bg-[#D6E2CF]"
                 />
                 <span className="absolute left-[48%] top-1/2 flex -translate-x-1/2 -translate-y-full flex-col items-center">
-                  <span className="whitespace-nowrap rounded-xl bg-ge-ink px-3 py-2 text-[13px] font-bold text-white">
+                  <span className="whitespace-nowrap rounded-md bg-ge-ink px-3 py-2 text-[13px] font-bold text-white">
                     {o.tab}
                   </span>
                   <span className="h-3.5 w-0.5 bg-ge-ink" />
@@ -285,7 +285,7 @@ export const ContactFormSection: React.FC<ContactFormProps> = ({ offices, ...for
               </>
             )}
           </div>
-          <div className="flex flex-col gap-3.5 rounded-[24px] border border-ge-line bg-white p-[26px]">
+          <div className="flex flex-col gap-3.5 rounded-md border border-ge-line bg-white p-[26px]">
             {(o.name || o.tab) && (
               <h2 className="ge-disp m-0 text-[26px] font-semibold">{o.name || o.tab}</h2>
             )}
@@ -312,7 +312,7 @@ export const ContactFormSection: React.FC<ContactFormProps> = ({ offices, ...for
             )}
             {o.directionsUrl && (
               <a
-                className="ge-btn inline-flex h-[46px] items-center self-start rounded-full bg-ge-ink px-5 text-sm font-semibold text-white no-underline"
+                className="ge-btn inline-flex h-[46px] items-center self-start rounded-full bg-ge-red px-5 text-sm font-semibold text-white no-underline"
                 href={o.directionsUrl}
                 rel="noopener noreferrer"
                 target="_blank"

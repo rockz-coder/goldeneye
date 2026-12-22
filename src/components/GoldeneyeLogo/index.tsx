@@ -3,66 +3,59 @@ import React from 'react'
 import { cn } from '@/utilities/ui'
 
 /*
- * Goldeneye: brand logo — GCL Property (rebrand Nov 2026).
- * A gold house outline on a navy rounded square + the "GCL / PROPERTY" wordmark.
- * Drawn in code (no image file). Swap for the client's real logo when it arrives.
+ * Goldeneye: brand logo — Goldeneye Consortium LTD. (red + gold, Dec 2026).
+ * Two 45° arrow shapes + the name. Drawn in code (no image file).
  */
 
 type MarkProps = {
+  /** Height in px */
   size?: number
-  /** Background colour of the square */
-  bg?: string
+  red?: string
+  gold?: string
+  className?: string
 }
 
-/** The square mark alone (header, footer, admin, favicon use the same shape). */
-export const GclMark: React.FC<MarkProps> = ({ size = 42, bg = '#0b3f4d' }) => (
-  <svg aria-hidden="true" height={size} viewBox="0 0 42 42" width={size}>
-    <rect fill={bg} height="42" rx="11" width="42" />
-    <path
-      d="M9.5 20.5 21 11l11.5 9.5"
-      fill="none"
-      stroke="#ff8066"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      strokeWidth="2.6"
-    />
-    <path
-      d="M13.5 18.5V31h15V18.5"
-      fill="none"
-      stroke="#ff8066"
-      strokeLinejoin="round"
-      strokeWidth="2.2"
-    />
-    <path d="M18.5 31v-6.5h5V31" fill="#ff8066" />
+/** The mark alone (header, footer, admin; the favicon uses the same shape). */
+export const GclMark: React.FC<MarkProps> = ({
+  size = 38,
+  red = '#d34849',
+  gold = '#c49043',
+  className,
+}) => (
+  <svg
+    aria-hidden="true"
+    className={cn('shrink-0', className)}
+    height={size}
+    viewBox="0 0 144 114"
+    width={(size * 144) / 114}
+  >
+    <path d="M56 .5h34L34 56l37 37-17 18L.5 56.5zM81 31l18 16.5-8 8.5H57z" fill={red} />
+    <path d="M85 30l33-1 26 27-54 58H57l56-57.5z" fill={gold} />
   </svg>
 )
 
 type Props = {
   className?: string
-  /** Background colour of the square mark */
-  markBg?: string
-  /** Show "GCL" with a small "PROPERTY" line (true) or "GCL Property" on one line (false) */
-  showTagline?: boolean
+  /** White version for red and dark backgrounds */
+  mono?: boolean
   size?: number
 }
 
-export const GoldeneyeLogo: React.FC<Props> = ({
-  className,
-  markBg = '#0b3f4d',
-  showTagline = true,
-  size = 42,
-}) => (
-  <span className={cn('flex items-center gap-3', className)}>
-    <GclMark bg={markBg} size={size} />
-    {showTagline ? (
-      <span className="flex flex-col leading-none">
-        <span className="ge-disp text-[24px] font-bold tracking-[.02em]">GCL</span>
-        <span className="mt-1 text-[10.5px] uppercase tracking-[0.32em] opacity-[.78]">
-          Property
-        </span>
-      </span>
-    ) : (
-      <span className="ge-disp text-[22px] font-bold leading-none">GCL Property</span>
-    )}
+export const GoldeneyeLogo: React.FC<Props> = ({ className, mono, size = 36 }) => (
+  <span className={cn('flex items-center gap-2.5 sm:gap-3', className)}>
+    <GclMark
+      className="h-7 w-auto sm:h-auto"
+      gold={mono ? '#edbe73' : undefined}
+      red={mono ? '#ffffff' : undefined}
+      size={size}
+    />
+    <span
+      className={cn(
+        'whitespace-nowrap font-display text-[16px] font-bold leading-none tracking-[-0.01em] sm:text-[20px]',
+        !mono && 'text-[#c49043]',
+      )}
+    >
+      Goldeneye Consortium LTD.
+    </span>
   </span>
 )

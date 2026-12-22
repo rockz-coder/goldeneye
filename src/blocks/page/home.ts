@@ -50,6 +50,33 @@ export const GeHomeHeroBlock: Block = {
     eyebrowField('Since 2009 · 12 projects handed over'),
     headingField('Homes built\non *proof*,\nnot promises.', true),
     textField('text', 'Text', undefined, 3),
+    {
+      name: 'photos',
+      type: 'array',
+      label: 'Photos (Logo window: first 2 · Red skyline: all 3)',
+      maxRows: 3,
+      admin: {
+        initCollapsed: true,
+        description:
+          'Used by the home page designs "Logo window" and "Red skyline". The label, small text and link show on the Red skyline houses.',
+      },
+      fields: [
+        { name: 'image', type: 'upload', relationTo: 'media', required: true },
+        {
+          type: 'row',
+          fields: [
+            plainText('label', 'Label', { width: '30%', placeholder: 'Flats' }),
+            plainText('note', 'Small text', { width: '40%', placeholder: 'Banani, Purbachal' }),
+            {
+              name: 'url',
+              type: 'text',
+              label: 'Link URL',
+              admin: { width: '30%', placeholder: '/projects' },
+            },
+          ],
+        },
+      ],
+    },
     // Goldeneye: used by the new hero design
     buttonsField('buttons', 'Buttons under the text (new design)'),
     {
@@ -498,7 +525,10 @@ export const GeCompareBlock: Block = {
           width: '50%',
           placeholder: 'Typical market practice',
         }),
-        plainText('colB', 'Highlighted column title', { width: '50%', placeholder: 'GCL Property' }),
+        plainText('colB', 'Highlighted column title', {
+          width: '50%',
+          placeholder: 'GCL Property',
+        }),
       ],
     },
     {
@@ -580,7 +610,7 @@ export const GeMarqueeBlock: Block = {
             {
               name: 'star',
               type: 'checkbox',
-              label: 'Coral star',
+              label: 'Gold star',
               defaultValue: false,
               admin: { width: '20%', style: { alignSelf: 'flex-end' } },
             },

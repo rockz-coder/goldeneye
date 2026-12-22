@@ -5,7 +5,7 @@ import { cn } from '@/utilities/ui'
 
 import { isExternal } from './text'
 
-/* Goldeneye: buttons used by the page blocks (Petrol / Outline / Coral / White / Green). */
+/* Goldeneye: buttons used by the page blocks (Red / Outline / Gold / White / Green). */
 
 export type ButtonItem = {
   id?: string | null
@@ -15,8 +15,8 @@ export type ButtonItem = {
 }
 
 const LOOK: Record<string, string> = {
-  solid: 'bg-ge-ink text-white',
-  outline: 'border-[1.5px] border-ge-ink text-ge-ink',
+  solid: 'bg-ge-red text-white',
+  outline: 'border-2 border-[#c49043] text-ge-ink',
   gold: 'bg-ge-gold font-bold text-ge-ink',
   white: 'bg-white text-ge-ink',
   green: 'bg-ge-ok text-white',

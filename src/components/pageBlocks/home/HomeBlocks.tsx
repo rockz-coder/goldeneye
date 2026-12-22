@@ -61,7 +61,7 @@ const dayMonth = (iso?: string | null) =>
     : null
 
 /** The resolved section of a property page (template + property's own version). */
-const sectionOf = async (slug: string | null, type: string) => {
+export const sectionOf = async (slug: string | null, type: string) => {
   if (!slug) return null
   const data = await getProjectPageData(slug, false)
   if (!data) return null
@@ -98,9 +98,9 @@ const HomeHeroClassic: React.FC<GeHomeHeroBlock> = async (block) => {
             resource={img}
             size="100vw"
           />
-          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(7,48,59,.55)_0%,rgba(7,48,59,.15)_35%,rgba(7,48,59,.78)_100%)]" />
+          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(43,22,20,.55)_0%,rgba(43,22,20,.15)_35%,rgba(43,22,20,.78)_100%)]" />
           {/* phones: a bit darker so the text stays readable */}
-          <div className="absolute inset-0 bg-[rgba(7,48,59,.3)] md:hidden" />
+          <div className="absolute inset-0 bg-[rgba(43,22,20,.3)] md:hidden" />
         </div>
       )}
       <div className="ge-wrap relative z-[2] flex w-full flex-1 flex-wrap items-end justify-between gap-10 pt-16 md:pt-[72px]">
@@ -125,7 +125,7 @@ const HomeHeroClassic: React.FC<GeHomeHeroBlock> = async (block) => {
         </div>
         {featured && featuredSlug && (
           <Link
-            className="ge-lift mb-10 hidden w-[300px] flex-[0_0_300px] flex-col gap-3.5 rounded-[18px] border border-white/20 bg-[rgba(7,48,59,.55)] p-[18px] text-white no-underline backdrop-blur-[14px] md:mb-[140px] md:flex"
+            className="ge-lift mb-10 hidden w-[300px] flex-[0_0_300px] flex-col gap-3.5 rounded-md border border-white/20 bg-[rgba(43,22,20,.55)] p-[18px] text-white no-underline backdrop-blur-[14px] md:mb-[140px] md:flex"
             href={`/projects/${featuredSlug}`}
           >
             <span className="flex justify-between text-xs font-semibold uppercase tracking-[.12em] text-ge-gold-soft">
@@ -253,9 +253,9 @@ const TILE_SIZE: Record<string, string> = {
   big: 'sm:col-span-2 row-span-2',
 }
 const TILE_COLOR: Record<string, { box: string; text: string; icon: string }> = {
-  white: { box: 'border border-ge-line bg-white', text: 'text-ge-muted', icon: '#b93d25' },
-  sand: { box: 'bg-ge-gold-soft', text: 'text-[#2f4a50]', icon: '#07303b' },
-  navy: { box: 'bg-ge-ink text-white', text: 'text-[#bfd0d2]', icon: '#ff8066' },
+  white: { box: 'border border-ge-line bg-white', text: 'text-ge-muted', icon: '#b02e31' },
+  sand: { box: 'bg-ge-gold-soft', text: 'text-[#4a302b]', icon: '#2b1614' },
+  navy: { box: 'bg-ge-ink text-white', text: 'text-[#e6d2c7]', icon: '#d6a257' },
 }
 
 export const BentoBlock: React.FC<GeBentoBlock> = ({ heading, text, tiles }) => {
@@ -283,7 +283,7 @@ export const BentoBlock: React.FC<GeBentoBlock> = ({ heading, text, tiles }) => 
             return (
               <article
                 className={cn(
-                  'ge-zoom group relative overflow-hidden rounded-[24px] bg-ge-navy text-white',
+                  'ge-zoom group relative overflow-hidden rounded-md bg-ge-navy text-white',
                   size,
                 )}
                 key={t.id || i}
@@ -294,7 +294,7 @@ export const BentoBlock: React.FC<GeBentoBlock> = ({ heading, text, tiles }) => 
                   resource={img}
                   size="(max-width: 860px) 100vw, 50vw"
                 />
-                <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(7,48,59,0)_40%,rgba(7,48,59,.85))]" />
+                <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(43,22,20,0)_40%,rgba(43,22,20,.85))]" />
                 <div className="absolute inset-x-6 bottom-6">
                   <h3
                     className={cn(
@@ -314,7 +314,7 @@ export const BentoBlock: React.FC<GeBentoBlock> = ({ heading, text, tiles }) => 
           const c = TILE_COLOR[t.color || 'white'] || TILE_COLOR.white
           return (
             <article
-              className={cn('flex flex-col justify-between rounded-[24px] p-[26px]', c.box, size)}
+              className={cn('flex flex-col justify-between rounded-md p-[26px]', c.box, size)}
               key={t.id || i}
             >
               <svg
@@ -384,7 +384,7 @@ export const MasterPlanTeaserBlock: React.FC<GeMasterPlanBlock> = async (block) 
             </div>
           )}
           <dl
-            className="m-0 grid border-t border-[#bcd0d2]"
+            className="m-0 grid border-t border-[#dcbfb2]"
             style={{ gridTemplateColumns: `repeat(${stats.length}, minmax(0, 1fr))` }}
           >
             {stats.map((s) => (
@@ -422,7 +422,7 @@ export const VideoBannerBlock: React.FC<GeVideoBlock> = (block) => {
   return (
     <section className="relative flex min-h-[560px] items-end overflow-hidden bg-ge-ink text-white md:min-h-[680px]">
       {img && <Media fill imgClassName="object-cover" resource={img} size="100vw" />}
-      <div className="absolute inset-0 bg-[rgba(7,48,59,.55)]" />
+      <div className="absolute inset-0 bg-[rgba(43,22,20,.55)]" />
       {block.videoUrl && <VideoPlay title={block.heading || 'Video'} url={block.videoUrl} />}
       <div className="ge-wrap relative flex w-full flex-wrap items-end justify-between gap-7 pb-12 md:pb-16">
         <div className="max-w-[640px]">
@@ -566,7 +566,7 @@ export const CompareBlock: React.FC<GeCompareBlock> = (block) => {
           )}
         </div>
         <div className="min-w-0 flex-[2_1_640px] overflow-x-auto">
-          <table className="w-full min-w-[560px] border-collapse overflow-hidden rounded-[22px] bg-white">
+          <table className="w-full min-w-[560px] border-collapse overflow-hidden rounded-md bg-white">
             <thead>
               <tr className="text-left text-[13px] text-ge-muted">
                 <th className="px-6 py-5 font-semibold" scope="col" />
@@ -585,7 +585,7 @@ export const CompareBlock: React.FC<GeCompareBlock> = (block) => {
                     {r.label}
                   </th>
                   <td className="px-6 py-[18px] text-ge-muted">{r.a}</td>
-                  <td className="bg-[#fff1ec] px-6 py-[18px] font-semibold">{r.b}</td>
+                  <td className="bg-[#fbefe0] px-6 py-[18px] font-semibold">{r.b}</td>
                 </tr>
               ))}
             </tbody>
@@ -643,7 +643,7 @@ export const MarqueeBlock: React.FC<GeMarqueeBlock> = ({ items }) => {
 
 /* ------------------------------ Enquiry form (site visit) ------------------------------ */
 
-const getPropertyTitles = cache(async () => (await getListingCards()).map((c) => c.title))
+export const getPropertyTitles = cache(async () => (await getListingCards()).map((c) => c.title))
 
 const FIELD_TYPES = ['text', 'email', 'textarea', 'select', 'number', 'checkbox']
 
@@ -679,7 +679,7 @@ export const VisitFormBlock: React.FC<GeVisitFormBlock> = async (block) => {
   const phoneHref = block.phone ? `tel:${block.phone.replace(/[^\d+]/g, '')}` : null
   return (
     <section className="ge-wrap scroll-mt-6 py-16 md:py-[120px]" id={block.anchor || 'visit'}>
-      <div className="flex flex-col overflow-hidden rounded-[32px] border border-ge-line bg-white md:flex-row">
+      <div className="flex flex-col overflow-hidden rounded-md border border-ge-line bg-white md:flex-row">
         <div className="flex flex-[0_1_440px] flex-col gap-7 bg-ge-ink px-8 py-10 text-white md:px-11 md:py-[52px]">
           <Eyebrow className="mb-0 text-ge-gold" text={block.eyebrow} />
           {block.heading && (
@@ -696,7 +696,7 @@ export const VisitFormBlock: React.FC<GeVisitFormBlock> = async (block) => {
                     className="shrink-0"
                     fill="none"
                     height="22"
-                    stroke="#ff8066"
+                    stroke="#d6a257"
                     strokeWidth="2"
                     viewBox="0 0 24 24"
                     width="22"
@@ -705,16 +705,16 @@ export const VisitFormBlock: React.FC<GeVisitFormBlock> = async (block) => {
                   </svg>
                   <span>
                     <strong className="block font-semibold">{p.title}</strong>
-                    {p.text && <span className="text-sm text-[#bfd0d2]">{p.text}</span>}
+                    {p.text && <span className="text-sm text-[#e6d2c7]">{p.text}</span>}
                   </span>
                 </li>
               ))}
             </ul>
           )}
           {block.phone && phoneHref && (
-            <div className="mt-auto rounded-[18px] bg-ge-navy p-5">
+            <div className="mt-auto rounded-md bg-ge-navy p-5">
               {block.phoneLabel && (
-                <p className="m-0 text-[13px] text-[#bfd0d2]">{block.phoneLabel}</p>
+                <p className="m-0 text-[13px] text-[#e6d2c7]">{block.phoneLabel}</p>
               )}
               <a
                 className="ge-disp mt-1 block text-[26px] font-semibold text-white no-underline"
@@ -723,7 +723,7 @@ export const VisitFormBlock: React.FC<GeVisitFormBlock> = async (block) => {
                 {block.phone}
               </a>
               {block.phoneNote && (
-                <p className="m-0 mt-1 text-[13px] text-[#bfd0d2]">{block.phoneNote}</p>
+                <p className="m-0 mt-1 text-[13px] text-[#e6d2c7]">{block.phoneNote}</p>
               )}
             </div>
           )}
@@ -775,7 +775,7 @@ export const NewsBlock: React.FC<GeNewsBlock> = async (block) => {
         )}
         {block.link?.label && block.link.url && (
           <Link
-            className="font-semibold text-ge-navy"
+            className="font-semibold text-ge-gold-ink"
             href={block.link.url}
             {...linkProps(block.link.url)}
           >
@@ -795,11 +795,11 @@ export const NewsBlock: React.FC<GeNewsBlock> = async (block) => {
             .join(' · ')
           return (
             <Link
-              className="ge-lift flex flex-col gap-4 rounded-[20px] text-ge-ink no-underline"
+              className="ge-lift flex flex-col gap-4 rounded-md text-ge-ink no-underline"
               href={`/posts/${post.slug}`}
               key={post.id}
             >
-              <span className="ge-zoom relative block aspect-[16/10] overflow-hidden rounded-[20px] bg-ge-navy">
+              <span className="ge-zoom relative block aspect-[16/10] overflow-hidden rounded-md bg-ge-navy">
                 {img && (
                   <Media
                     fill

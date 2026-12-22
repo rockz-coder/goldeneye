@@ -13,7 +13,7 @@ import { usePlotSelection } from './PlotSelection'
 import { getPropertyStrings } from './strings'
 
 const inputClass =
-  'h-12 rounded-xl border border-ge-line bg-white px-3.5 text-[15px] font-normal text-ge-ink outline-none focus:border-ge-navy'
+  'h-12 rounded-md border border-ge-line bg-white px-3.5 text-[15px] font-normal text-ge-ink outline-none focus:border-ge-navy'
 
 /**
  * Goldeneye: sticky "Interested in a plot?" card (design: STICKY ENQUIRY CARD).
@@ -65,7 +65,7 @@ export const EnquiryCard: React.FC<{
   return (
     <aside
       aria-labelledby="eq-h"
-      className="flex scroll-mt-28 flex-col gap-4 rounded-[26px] border border-ge-line bg-white p-[26px] shadow-[0_30px_60px_-40px_rgba(7,48,59,.4)] lg:sticky lg:top-24"
+      className="flex scroll-mt-28 flex-col gap-4 rounded-md border border-ge-line bg-white p-[26px] shadow-[0_30px_60px_-40px_rgba(43,22,20,.4)] lg:sticky lg:top-24"
       id="enquire"
     >
       <div>
@@ -90,7 +90,7 @@ export const EnquiryCard: React.FC<{
       )}
 
       {state === 'sent' ? (
-        <p className="m-0 rounded-[14px] bg-ge-ok-bg p-4 font-semibold text-ge-ok" role="status">
+        <p className="m-0 rounded-md bg-ge-ok-bg p-4 font-semibold text-ge-ok" role="status">
           {t.enquiryThanks(sentFor)}
         </p>
       ) : (
@@ -125,7 +125,7 @@ export const EnquiryCard: React.FC<{
                 {t.message} <span className="font-normal text-ge-muted">{t.optional}</span>
               </span>
               <textarea
-                className="resize-y rounded-xl border border-ge-line bg-white px-3.5 py-3 text-[15px] font-normal text-ge-ink outline-none focus:border-ge-navy"
+                className="resize-y rounded-md border border-ge-line bg-white px-3.5 py-3 text-[15px] font-normal text-ge-ink outline-none focus:border-ge-navy"
                 onChange={(e) => setMessage(e.target.value)}
                 rows={3}
                 value={message ?? autoMessage}
@@ -137,7 +137,7 @@ export const EnquiryCard: React.FC<{
               </p>
             )}
             <button
-              className="ge-btn h-[52px] rounded-full border-0 bg-ge-ink text-[15px] font-bold text-white disabled:opacity-60"
+              className="ge-btn h-[52px] rounded-full border-0 bg-ge-red text-[15px] font-bold text-white disabled:opacity-60"
               disabled={state === 'sending'}
               type="submit"
             >
@@ -150,7 +150,7 @@ export const EnquiryCard: React.FC<{
       <div className="grid grid-cols-2 gap-2">
         {phoneHref && (
           <a
-            className="ge-btn grid h-[46px] place-items-center rounded-full border border-[#bcd0d2] text-sm font-semibold text-ge-ink no-underline"
+            className="ge-btn grid h-[46px] place-items-center rounded-full border border-[#dcbfb2] text-sm font-semibold text-ge-ink no-underline"
             href={phoneHref}
           >
             {t.call}
@@ -168,7 +168,7 @@ export const EnquiryCard: React.FC<{
         )}
       </div>
       {cta?.url && (
-        <Link className="text-center text-sm font-semibold text-ge-navy" href={cta.url}>
+        <Link className="text-center text-sm font-semibold text-ge-gold-ink" href={cta.url}>
           {t.bookVisit}
         </Link>
       )}

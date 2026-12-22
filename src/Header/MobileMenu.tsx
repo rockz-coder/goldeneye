@@ -5,6 +5,7 @@ import React, { useEffect } from 'react'
 
 import type { Header } from '@/payload-types'
 
+import { GoldeneyeLogo } from '@/components/GoldeneyeLogo'
 import { linkHref } from '@/utilities/linkHref'
 
 type Props = {
@@ -41,14 +42,14 @@ export const MobileMenu: React.FC<Props> = ({
     <div
       aria-label="Menu"
       aria-modal="true"
-      className="fixed inset-0 z-100 flex flex-col overflow-auto bg-ge-ink px-6 pb-8 pt-5 text-ge-paper"
+      className="fixed inset-0 z-100 flex flex-col overflow-auto bg-ge-red-deep px-6 pb-8 pt-5 text-ge-paper"
       role="dialog"
     >
       <div className="flex items-center justify-between">
-        <span className="ge-disp text-[22px] font-bold">GCL Property</span>
+        <GoldeneyeLogo mono />
         <button
           aria-label="Close menu"
-          className="h-11 w-11 cursor-pointer rounded-full border border-[rgba(243,248,248,.25)] bg-transparent text-[22px] text-ge-paper"
+          className="h-11 w-11 cursor-pointer rounded border border-white/40 bg-transparent text-[22px] text-ge-paper"
           onClick={onClose}
           type="button"
         >
@@ -57,18 +58,33 @@ export const MobileMenu: React.FC<Props> = ({
       </div>
 
       <nav aria-label="Mobile" className="mt-10 flex flex-col gap-1.5">
-        {(navItems || []).map(({ link, opensProjectsMenu, id }, i) => {
+        {(navItems || []).map(({ link, opensProjectsMenu, children, id }, i) => {
           const href = opensProjectsMenu ? projectsHref || linkHref(link) : linkHref(link)
           if (!href) return null
           return (
-            <Link
-              className="ge-disp text-[44px] font-semibold leading-tight no-underline"
-              href={href}
-              key={id || i}
-              onClick={onClose}
-            >
-              {link.label}
-            </Link>
+            <div key={id || i}>
+              <Link
+                className="ge-disp text-[38px] font-semibold leading-tight no-underline"
+                href={href}
+                onClick={onClose}
+              >
+                {link.label}
+              </Link>
+              {children && children.length > 0 && (
+                <div className="mb-2 mt-1 flex flex-wrap gap-x-6 text-[17px] text-white/80">
+                  {children.map((c, j) => (
+                    <Link
+                      className="py-1.5 no-underline"
+                      href={c.url}
+                      key={c.id || j}
+                      onClick={onClose}
+                    >
+                      {c.label}
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
           )
         })}
       </nav>
@@ -76,7 +92,7 @@ export const MobileMenu: React.FC<Props> = ({
       <div className="mt-auto grid grid-cols-2 gap-2.5 pt-8">
         {phoneHref && (
           <a
-            className="grid h-[52px] place-items-center rounded-full border border-[rgba(243,248,248,.3)] font-semibold no-underline"
+            className="grid h-[52px] place-items-center rounded border border-white/50 font-semibold no-underline"
             href={phoneHref}
           >
             Call
@@ -84,7 +100,7 @@ export const MobileMenu: React.FC<Props> = ({
         )}
         {whatsappHref && (
           <a
-            className="grid h-[52px] place-items-center rounded-full bg-ge-ok font-semibold no-underline"
+            className="grid h-[52px] place-items-center rounded bg-ge-ok font-semibold no-underline"
             href={whatsappHref}
             rel="noopener noreferrer"
             target="_blank"
@@ -94,7 +110,7 @@ export const MobileMenu: React.FC<Props> = ({
         )}
         {cta?.label && cta?.url && (
           <Link
-            className="col-span-full grid h-[52px] place-items-center rounded-full bg-ge-gold font-bold text-ge-ink no-underline"
+            className="col-span-full grid h-[52px] place-items-center rounded bg-ge-gold font-bold text-ge-ink no-underline"
             href={cta.url}
             onClick={onClose}
           >

@@ -12,12 +12,12 @@ export const MobileCta: React.FC<{
   return (
     <nav
       aria-label="Quick actions"
-      className="fixed inset-x-3 bottom-3 z-50 flex items-center gap-2 rounded-[22px] bg-ge-ink p-2 shadow-[0_20px_40px_-16px_rgba(0,0,0,.5)] min-[861px]:hidden"
+      className="fixed inset-x-3 bottom-3 z-50 flex items-center gap-2 rounded-md bg-ge-ink p-2 shadow-[0_20px_40px_-16px_rgba(0,0,0,.5)] min-[861px]:hidden"
     >
       <span className="flex-1 pl-2 text-white">
         {startingPrice && (
           <>
-            <span className="block text-[11.5px] text-[#bfd0d2]">{t.from}</span>
+            <span className="block text-[11.5px] text-[#e6d2c7]">{t.from}</span>
             <span className="font-bold tabular-nums">{startingPrice}</span>
           </>
         )}
@@ -25,7 +25,7 @@ export const MobileCta: React.FC<{
       {wa && (
         <a
           aria-label={t.whatsapp}
-          className="grid h-12 w-12 place-items-center rounded-2xl bg-ge-ok text-white no-underline"
+          className="grid h-12 w-12 place-items-center rounded-md bg-ge-ok text-white no-underline"
           href={wa}
           rel="noopener noreferrer"
           target="_blank"
@@ -44,7 +44,7 @@ export const MobileCta: React.FC<{
         </a>
       )}
       <a
-        className="grid h-12 place-items-center rounded-2xl bg-ge-gold px-[18px] text-sm font-bold text-ge-ink no-underline"
+        className="grid h-12 place-items-center rounded-md bg-ge-gold px-[18px] text-sm font-bold text-ge-ink no-underline"
         href="#enquire"
       >
         {t.enquire}

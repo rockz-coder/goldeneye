@@ -44,8 +44,7 @@ export const Header: GlobalConfig = {
                       type: 'text',
                       label: 'Offer text',
                       localized: true,
-                      defaultValue:
-                        'Book a GCL Riviera apartment before 31 Dec and save up to 10%',
+                      defaultValue: 'Book a GCL Riviera apartment before 31 Dec and save up to 10%',
                       admin: { width: '80%' },
                     },
                   ],
@@ -129,6 +128,36 @@ export const Header: GlobalConfig = {
                   label: 'Open the Projects dropdown (instead of going to the link)',
                   defaultValue: false,
                 },
+                // Goldeneye: small submenu under an item (e.g. Home 1 / Home 2)
+                {
+                  name: 'children',
+                  type: 'array',
+                  label: 'Submenu',
+                  maxRows: 8,
+                  admin: { initCollapsed: true },
+                  fields: [
+                    {
+                      type: 'row',
+                      fields: [
+                        {
+                          name: 'label',
+                          type: 'text',
+                          label: 'Text',
+                          localized: true,
+                          required: true,
+                          admin: { width: '50%' },
+                        },
+                        {
+                          name: 'url',
+                          type: 'text',
+                          label: 'Link URL',
+                          required: true,
+                          admin: { width: '50%', placeholder: '/home-2' },
+                        },
+                      ],
+                    },
+                  ],
+                },
               ],
               maxRows: 8,
               // Goldeneye: starting menu from the design (edit freely in the admin).
@@ -139,9 +168,7 @@ export const Header: GlobalConfig = {
                   opensProjectsMenu: true,
                 },
                 { link: { type: 'custom', url: '/about', label: 'About' } },
-                { link: { type: 'custom', url: '/services', label: 'Services' } },
                 { link: { type: 'custom', url: '/posts', label: 'News' } },
-                { link: { type: 'custom', url: '/careers', label: 'Careers' } },
                 { link: { type: 'custom', url: '/contact', label: 'Contact' } },
               ],
               admin: {

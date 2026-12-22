@@ -33,7 +33,7 @@ import {
 const STAGE_DOT: Record<string, string> = {
   inProgress: 'bg-ge-gold',
   done: 'bg-ge-ink',
-  upcoming: 'bg-white border-[#bcd0d2]',
+  upcoming: 'bg-white border-[#dcbfb2]',
 }
 
 export const ProgressSection: React.FC<{
@@ -98,7 +98,7 @@ export const ProgressSection: React.FC<{
                   {stage.text && <p className="m-0 text-[15px] text-ge-muted">{stage.text}</p>}
                 </div>
                 {photo && (
-                  <div className="relative h-[130px] w-[200px] overflow-hidden rounded-[14px]">
+                  <div className="relative h-[130px] w-[200px] overflow-hidden rounded-md">
                     <Media fill imgClassName="object-cover" resource={photo} size="200px" />
                   </div>
                 )}
@@ -115,7 +115,7 @@ export const ProgressSection: React.FC<{
             const photos = (update.photos || []).map(asMedia).filter(Boolean)
             return (
               <div
-                className="flex flex-wrap items-center gap-4 rounded-2xl border border-ge-line bg-white p-4"
+                className="flex flex-wrap items-center gap-4 rounded-md border border-ge-line bg-white p-4"
                 key={update.id || i}
               >
                 <div className="flex-[1_1_240px]">
@@ -167,7 +167,7 @@ export const LocationSection: React.FC<{
       </h2>
       {block.address && <p className="m-0 whitespace-pre-line text-ge-muted">{block.address}</p>}
       <div className="flex flex-wrap gap-5">
-        <div className="relative min-h-[320px] flex-[3_1_380px] overflow-hidden rounded-3xl border border-ge-line bg-[#dbe7e8] md:min-h-[380px]">
+        <div className="relative min-h-[320px] flex-[3_1_380px] overflow-hidden rounded-md border border-ge-line bg-[#f0ddd2] md:min-h-[380px]">
           {map ? (
             <Media
               fill
@@ -182,14 +182,14 @@ export const LocationSection: React.FC<{
               <div aria-hidden="true" className="absolute inset-y-0 left-[30%] w-2.5 bg-white" />
               <div
                 aria-hidden="true"
-                className="absolute left-[55%] top-[12%] h-[26%] w-[30%] rounded-[45%] bg-[#CFDDE3]"
+                className="absolute left-[55%] top-[12%] h-[26%] w-[30%] rounded-[45%] bg-[#ebd8cd]"
               />
               <div
                 aria-hidden="true"
-                className="absolute left-[8%] top-[62%] h-[22%] w-[18%] rounded-[14px] bg-[#D6E2CF]"
+                className="absolute left-[8%] top-[62%] h-[22%] w-[18%] rounded-md bg-[#D6E2CF]"
               />
               <span className="absolute left-[62%] top-[52%] flex -translate-x-1/2 -translate-y-full flex-col items-center">
-                <span className="whitespace-nowrap rounded-xl bg-ge-ink px-3 py-2 text-[13px] font-bold text-white">
+                <span className="whitespace-nowrap rounded-md bg-ge-ink px-3 py-2 text-[13px] font-bold text-white">
                   {projectTitle}
                 </span>
                 <span className="h-3.5 w-0.5 bg-ge-ink" />
@@ -248,7 +248,7 @@ export const PaperworkSection: React.FC<{ block: PaperworkBlock; t: PropertyStri
   return (
     <section
       aria-labelledby="dc-h"
-      className="flex scroll-mt-28 flex-col gap-6 rounded-[28px] bg-ge-ink p-6 text-white md:p-10"
+      className="flex scroll-mt-28 flex-col gap-6 rounded-md bg-ge-ink p-6 text-white md:p-10"
       id="documents"
     >
       <div className="flex flex-wrap items-end justify-between gap-4">
@@ -277,7 +277,7 @@ export const PaperworkSection: React.FC<{ block: PaperworkBlock; t: PropertyStri
           const file = asMedia(item.file)
           return (
             <li
-              className="flex items-center justify-between gap-3 rounded-2xl bg-ge-navy px-[18px] py-4"
+              className="flex items-center justify-between gap-3 rounded-md bg-ge-navy px-[18px] py-4"
               key={item.id || i}
             >
               <span>
@@ -327,8 +327,8 @@ export const PaymentPlansSection: React.FC<{ block: PaymentPlansBlock }> = ({ bl
         {plans.map((plan, i) => (
           <article
             className={cn(
-              'rounded-[22px] border p-[26px]',
-              plan.highlighted ? 'border-[#ffc4b5] bg-ge-gold-soft' : 'border-ge-line bg-white',
+              'rounded-md border p-[26px]',
+              plan.highlighted ? 'border-[#f7d9a6] bg-ge-gold-soft' : 'border-ge-line bg-white',
             )}
             key={plan.id || i}
           >
@@ -336,7 +336,7 @@ export const PaymentPlansSection: React.FC<{ block: PaymentPlansBlock }> = ({ bl
               <p
                 className={cn(
                   'm-0 text-[13px]',
-                  plan.highlighted ? 'text-[#2f4a50]' : 'text-ge-muted',
+                  plan.highlighted ? 'text-[#4a302b]' : 'text-ge-muted',
                 )}
               >
                 {plan.label}
@@ -347,7 +347,7 @@ export const PaymentPlansSection: React.FC<{ block: PaymentPlansBlock }> = ({ bl
               <p
                 className={cn(
                   'm-0 mt-2.5 text-[14.5px]',
-                  plan.highlighted ? 'text-[#2f4a50]' : 'text-ge-muted',
+                  plan.highlighted ? 'text-[#4a302b]' : 'text-ge-muted',
                 )}
               >
                 {plan.description}
@@ -373,7 +373,7 @@ export const WhyBuySection: React.FC<{ block: WhyBuyBlock }> = ({ block }) => {
   return (
     <section aria-labelledby="wb-h" className="flex flex-wrap gap-5" id="why-buy">
       {points.length > 0 && (
-        <div className="flex flex-[1_1_340px] flex-col gap-4 rounded-3xl border border-ge-line bg-white p-8">
+        <div className="flex flex-[1_1_340px] flex-col gap-4 rounded-md border border-ge-line bg-white p-8">
           <h2 className="ge-disp m-0 text-[32px] font-semibold leading-[1.05]" id="wb-h">
             {block.heading}
           </h2>
@@ -390,7 +390,7 @@ export const WhyBuySection: React.FC<{ block: WhyBuyBlock }> = ({ block }) => {
         </div>
       )}
       {quote && (
-        <div className="flex flex-[1_1_340px] flex-col gap-[18px] rounded-3xl bg-ge-navy p-8 text-white">
+        <div className="flex flex-[1_1_340px] flex-col gap-[18px] rounded-md bg-ge-navy p-8 text-white">
           {block.testimonial?.label && (
             <p className={cn(eyebrowClass, 'm-0 text-ge-gold')}>{block.testimonial.label}</p>
           )}
@@ -398,7 +398,7 @@ export const WhyBuySection: React.FC<{ block: WhyBuyBlock }> = ({ block }) => {
             “{quote}”
           </blockquote>
           {(block.testimonial?.name || block.testimonial?.role) && (
-            <p className="m-0 text-sm text-[#bfd0d2]">
+            <p className="m-0 text-sm text-[#e6d2c7]">
               {[block.testimonial?.name, block.testimonial?.role].filter(Boolean).join(' · ')}
             </p>
           )}
@@ -409,7 +409,7 @@ export const WhyBuySection: React.FC<{ block: WhyBuyBlock }> = ({ block }) => {
                   <p className="ge-disp m-0 text-[28px] font-semibold tabular-nums text-ge-gold">
                     {s.value}
                   </p>
-                  <p className="m-0 text-[12.5px] text-[#bfd0d2]">{s.label}</p>
+                  <p className="m-0 text-[12.5px] text-[#e6d2c7]">{s.label}</p>
                 </div>
               ))}
             </div>
@@ -486,7 +486,7 @@ export const RelatedSection: React.FC<{
           const image = asMedia(card.image)
           return (
             <Link
-              className="ge-lift block overflow-hidden rounded-[22px] border border-ge-line bg-white text-ge-ink no-underline"
+              className="ge-lift block overflow-hidden rounded-md border border-ge-line bg-white text-ge-ink no-underline"
               href={`/projects/${card.slug}`}
               key={card.id}
             >

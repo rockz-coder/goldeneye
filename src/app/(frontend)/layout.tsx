@@ -3,7 +3,7 @@ import type { Metadata } from 'next'
 import { cn } from '@/utilities/ui'
 import { GeistMono } from 'geist/font/mono'
 import { GeistSans } from 'geist/font/sans'
-import { Hind_Siliguri, Instrument_Sans, Outfit } from 'next/font/google'
+import { Archivo, Hind_Siliguri, Instrument_Sans, Poppins } from 'next/font/google'
 import React from 'react'
 
 import { AdminBar } from '@/components/AdminBar'
@@ -15,14 +15,24 @@ import { mergeOpenGraph } from '@/utilities/mergeOpenGraph'
 import { draftMode } from 'next/headers'
 
 import './globals.css'
+import './home-designs.css'
 import { getServerSideURL } from '@/utilities/getURL'
 
 // Goldeneye brand fonts (from the design). Loaded by Next.js itself, no extra package.
-const outfit = Outfit({
+const poppins = Poppins({
+  subsets: ['latin'],
+  weight: ['500', '600', '700'],
+  variable: '--font-poppins',
+  display: 'swap',
+})
+// Only for the "Red skyline" home design, so it is not preloaded on the other pages
+const archivo = Archivo({
   subsets: ['latin'],
   weight: 'variable',
-  variable: '--font-outfit',
+  axes: ['wdth'],
+  variable: '--font-archivo',
   display: 'swap',
+  preload: false,
 })
 const instrument = Instrument_Sans({
   subsets: ['latin'],
@@ -32,7 +42,7 @@ const instrument = Instrument_Sans({
 })
 const hind = Hind_Siliguri({
   subsets: ['bengali', 'latin'],
-  weight: ['400', '600'],
+  weight: ['400', '600', '700'],
   variable: '--font-hind',
   display: 'swap',
 })
@@ -45,7 +55,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       className={cn(
         GeistSans.variable,
         GeistMono.variable,
-        outfit.variable,
+        poppins.variable,
+        archivo.variable,
         instrument.variable,
         hind.variable,
       )}

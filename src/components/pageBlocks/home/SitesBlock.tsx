@@ -55,9 +55,9 @@ export const SitesBlock: React.FC<GeSitesBlock> = ({ eyebrow, heading, text, ite
             return (
               <li className="ge-site min-w-0" key={site.id || i}>
                 <a
-                  className="relative flex h-full min-h-[440px] flex-col justify-between overflow-hidden rounded-[22px] p-5 text-white no-underline outline-offset-4 focus-visible:outline-2 focus-visible:outline-ge-gold"
+                  className="relative flex h-full min-h-[440px] flex-col justify-between overflow-hidden rounded-md p-5 text-white no-underline outline-offset-4 focus-visible:outline-2 focus-visible:outline-ge-gold"
                   href={site.url}
-                  style={{ '--site': site.color || '#07303b' } as React.CSSProperties}
+                  style={{ '--site': site.color || '#2b1614' } as React.CSSProperties}
                   {...linkProps(site.url)}
                 >
                   <span className="absolute inset-0 bg-(--site)">
@@ -72,7 +72,7 @@ export const SitesBlock: React.FC<GeSitesBlock> = ({ eyebrow, heading, text, ite
                     )}
                     <span className="ge-site-tint absolute inset-0" />
                   </span>
-                  <span className="relative flex h-[76px] w-[176px] max-w-full items-center justify-center self-start rounded-[14px] bg-white px-4 py-2.5">
+                  <span className="relative flex h-[76px] w-[176px] max-w-full items-center justify-center self-start rounded-md bg-white px-4 py-2.5">
                     {logo?.url ? (
                       <Media
                         htmlElement={null}

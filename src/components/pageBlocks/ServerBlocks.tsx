@@ -80,7 +80,7 @@ export const HeroBlock: React.FC<GeHeroBlock> = ({
         <HeadingText text={heading} />
       </h1>
       <div className="mt-10 flex flex-wrap items-end gap-6 md:mt-14">
-        <div className="ge-zoom relative h-[320px] flex-[3_1_560px] overflow-hidden rounded-[28px] bg-ge-navy md:h-[520px]">
+        <div className="ge-zoom relative h-[320px] flex-[3_1_560px] overflow-hidden rounded-md bg-ge-navy md:h-[520px]">
           <Media
             fill
             imgClassName="object-cover object-[center_40%]"
@@ -96,7 +96,7 @@ export const HeroBlock: React.FC<GeHeroBlock> = ({
             </div>
           )}
           {side && (
-            <div className="ge-zoom relative h-[220px] overflow-hidden rounded-[22px] bg-ge-navy">
+            <div className="ge-zoom relative h-[220px] overflow-hidden rounded-md bg-ge-navy">
               <Media
                 fill
                 imgClassName="object-cover"
@@ -114,14 +114,14 @@ export const HeroBlock: React.FC<GeHeroBlock> = ({
 /* ------------------------------ Contact cards ------------------------------ */
 
 const CARD_STYLE: Record<string, { box: string; label: string; icon: string }> = {
-  navy: { box: 'bg-ge-ink text-white', label: 'text-[#bfd0d2]', icon: '#ff8066' },
+  navy: { box: 'bg-ge-ink text-white', label: 'text-[#e6d2c7]', icon: '#d6a257' },
   green: { box: 'bg-ge-ok text-white', label: 'text-[#CDEBD9]', icon: 'currentColor' },
   white: {
     box: 'border border-ge-line bg-white text-ge-ink',
     label: 'text-ge-muted',
-    icon: '#b93d25',
+    icon: '#b02e31',
   },
-  sand: { box: 'bg-ge-gold-soft text-ge-ink', label: 'text-[#2f4a50]', icon: '#07303b' },
+  sand: { box: 'bg-ge-gold-soft text-ge-ink', label: 'text-[#4a302b]', icon: '#2b1614' },
 }
 
 const ICONS: Record<string, React.ReactNode> = {
@@ -162,7 +162,7 @@ export const ContactCardsBlock: React.FC<GeContactCardsBlock> = ({ cards, mobile
           return (
             <a
               className={cn(
-                'ge-lift flex min-h-[190px] flex-col gap-7 rounded-[22px] p-[26px] no-underline',
+                'ge-lift flex min-h-[190px] flex-col gap-7 rounded-md p-[26px] no-underline',
                 s.box,
               )}
               href={card.url}
@@ -200,12 +200,12 @@ export const ContactCardsBlock: React.FC<GeContactCardsBlock> = ({ cards, mobile
           <div aria-hidden="true" className="h-20 md:hidden" />
           <nav
             aria-label="Quick actions"
-            className="fixed inset-x-3 bottom-3 z-50 flex gap-2 rounded-[22px] bg-ge-ink p-2 md:hidden"
+            className="fixed inset-x-3 bottom-3 z-50 flex gap-2 rounded-md bg-ge-ink p-2 md:hidden"
           >
             {bar.map((card, i) => (
               <a
                 className={cn(
-                  'grid h-12 flex-1 place-items-center rounded-2xl text-sm font-semibold no-underline',
+                  'grid h-12 flex-1 place-items-center rounded-md text-sm font-semibold no-underline',
                   card.style === 'green'
                     ? 'bg-ge-ok text-white'
                     : card.style === 'sand' || i === bar.length - 1
@@ -249,7 +249,7 @@ export const DesksBlock: React.FC<GeDesksBlock> = ({ heading, desks }) => {
               key={d.id || i}
             >
               <p className="ge-disp m-0 text-[22px] font-semibold">{d.name}</p>
-              {d.text && <p className="m-0 mb-3.5 mt-1.5 text-sm text-[#bfd0d2]">{d.text}</p>}
+              {d.text && <p className="m-0 mb-3.5 mt-1.5 text-sm text-[#e6d2c7]">{d.text}</p>}
               {d.phone && (
                 <a
                   className="block tabular-nums text-ge-gold-soft no-underline hover:underline"
@@ -294,7 +294,7 @@ export const CardsBlock: React.FC<GeCardsBlock> = ({ cards }) => {
           return (
             <div
               className={cn(
-                'flex min-h-[280px] flex-col gap-[18px] rounded-[28px] p-8 md:min-h-[340px] md:p-11',
+                'flex min-h-[280px] flex-col gap-[18px] rounded-md p-8 md:min-h-[340px] md:p-11',
                 s.box,
               )}
               key={c.id || i}
@@ -342,7 +342,7 @@ export const AccordionBlock: React.FC<GeAccordionBlock> = ({
               </h2>
             )}
             {intro && (
-              <div className="mt-5 text-base leading-[1.6] text-ge-muted [&_a]:font-semibold [&_a]:text-ge-navy">
+              <div className="mt-5 text-base leading-[1.6] text-ge-muted [&_a]:font-semibold [&_a]:text-ge-gold-ink">
                 <Paragraphs text={intro} />
               </div>
             )}
@@ -426,7 +426,7 @@ export const StatsBlock: React.FC<GeStatsBlock> = ({ items, style }) => {
                   </span>
                 )}
               </p>
-              <p className="m-0 mt-[18px] text-[15px] text-[#bfd0d2]">{s.label}</p>
+              <p className="m-0 mt-[18px] text-[15px] text-[#e6d2c7]">{s.label}</p>
             </div>
           ))}
         </div>
@@ -460,7 +460,7 @@ export const StatsBlock: React.FC<GeStatsBlock> = ({ items, style }) => {
               {s.value}
               {s.suffix && <span className="text-ge-gold">{s.suffix}</span>}
             </p>
-            <p className={cn('m-0', dark ? 'mt-1 text-[#bfd0d2]' : 'mt-3 text-ge-muted')}>
+            <p className={cn('m-0', dark ? 'mt-1 text-[#e6d2c7]' : 'mt-3 text-ge-muted')}>
               {s.label}
             </p>
           </div>
@@ -509,7 +509,7 @@ export const TeamBlock: React.FC<GeTeamBlock> = ({ eyebrow, leader, members }) =
       <Eyebrow text={eyebrow} />
       {hasLeader && (
         <div className="flex flex-wrap items-center gap-10 md:gap-14">
-          <figure className="relative m-0 grid aspect-[4/5] w-full max-w-[480px] flex-[1_1_380px] place-items-center overflow-hidden rounded-[28px] bg-ge-navy">
+          <figure className="relative m-0 grid aspect-[4/5] w-full max-w-[480px] flex-[1_1_380px] place-items-center overflow-hidden rounded-md bg-ge-navy">
             {photo ? (
               <Media
                 fill
@@ -520,7 +520,7 @@ export const TeamBlock: React.FC<GeTeamBlock> = ({ eyebrow, leader, members }) =
             ) : (
               <span
                 aria-hidden="true"
-                className="ge-disp text-[140px] font-semibold text-ge-navy-2 md:text-[180px]"
+                className="ge-disp text-[140px] font-semibold text-ge-gold-ink-2 md:text-[180px]"
               >
                 {initials(leader?.name)}
               </span>
@@ -544,7 +544,7 @@ export const TeamBlock: React.FC<GeTeamBlock> = ({ eyebrow, leader, members }) =
                     <path
                       d="M6 40c10-22 22-30 26-24s-8 26-2 24 14-28 22-26-6 22 2 22 10-14 16-14 2 12 8 12 12-18 20-18 4 16 12 14 16-10 22-12 10 4 16 2"
                       fill="none"
-                      stroke="#07303b"
+                      stroke="#2b1614"
                       strokeLinecap="round"
                       strokeWidth="2.2"
                     />
@@ -577,7 +577,7 @@ export const TeamBlock: React.FC<GeTeamBlock> = ({ eyebrow, leader, members }) =
             const tile = TILE[i % TILE.length]
             return (
               <article
-                className="ge-lift group relative overflow-hidden rounded-[22px] border border-ge-line bg-white"
+                className="ge-lift group relative overflow-hidden rounded-md border border-ge-line bg-white"
                 key={p.id || i}
                 tabIndex={p.bio ? 0 : undefined}
               >
@@ -598,7 +598,7 @@ export const TeamBlock: React.FC<GeTeamBlock> = ({ eyebrow, leader, members }) =
                     </span>
                   )}
                   {p.bio && (
-                    <div className="absolute inset-x-3 bottom-3 translate-y-2 rounded-[14px] bg-[rgba(7,48,59,.92)] p-3.5 text-[13.5px] leading-normal text-white opacity-0 transition duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-focus:translate-y-0 group-focus:opacity-100">
+                    <div className="absolute inset-x-3 bottom-3 translate-y-2 rounded-md bg-[rgba(43,22,20,.92)] p-3.5 text-[13.5px] leading-normal text-white opacity-0 transition duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-focus:translate-y-0 group-focus:opacity-100">
                       {p.bio}
                     </div>
                   )}
@@ -648,7 +648,7 @@ export const StepsBlock: React.FC<GeStepsBlock> = ({
         </div>
       )}
       {link?.label && link.url && (
-        <Link className="font-semibold text-ge-navy" href={link.url} {...ext(link.url)}>
+        <Link className="font-semibold text-ge-gold-ink" href={link.url} {...ext(link.url)}>
           {link.label}
         </Link>
       )}
@@ -736,7 +736,7 @@ export const StepsBlock: React.FC<GeStepsBlock> = ({
           <ol className="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(min(260px,100%),1fr))] gap-5 p-0">
             {list.map((s, i) => (
               <li
-                className="flex flex-col gap-3 rounded-[24px] border border-ge-line bg-white p-8"
+                className="flex flex-col gap-3 rounded-md border border-ge-line bg-white p-8"
                 key={s.id || i}
               >
                 <span className="ge-disp text-[56px] font-medium leading-none tabular-nums text-ge-gold">
@@ -791,7 +791,7 @@ export const FeaturePanelBlock: React.FC<GeFeaturePanelBlock> = ({
     <section className="ge-wrap py-16 md:py-[120px]">
       <div
         className={cn(
-          'flex flex-col overflow-hidden rounded-[32px] text-white md:flex-row',
+          'flex flex-col overflow-hidden rounded-md text-white md:flex-row',
           grid ? 'bg-ge-navy' : 'bg-ge-ink',
           imagePosition === 'left' && 'md:flex-row-reverse',
         )}
@@ -809,7 +809,7 @@ export const FeaturePanelBlock: React.FC<GeFeaturePanelBlock> = ({
                 <li key={f.id || i}>
                   <p className="m-0 font-semibold text-ge-gold-soft">{f.title}</p>
                   {f.text && (
-                    <p className="m-0 mt-1 text-[14.5px] leading-[1.55] text-[#bfd0d2]">{f.text}</p>
+                    <p className="m-0 mt-1 text-[14.5px] leading-[1.55] text-[#e6d2c7]">{f.text}</p>
                   )}
                 </li>
               ))}
@@ -841,7 +841,7 @@ export const FeaturePanelBlock: React.FC<GeFeaturePanelBlock> = ({
               size="(max-width: 860px) 100vw, 50vw"
             />
             {imageBadge && (
-              <span className="absolute left-6 top-6 rounded-full bg-[rgba(7,48,59,.7)] px-3.5 py-2 text-[13px] font-semibold backdrop-blur-md">
+              <span className="absolute left-6 top-6 rounded-full bg-[rgba(43,22,20,.7)] px-3.5 py-2 text-[13px] font-semibold backdrop-blur-md">
                 {imageBadge}
               </span>
             )}
@@ -878,7 +878,7 @@ export const ImageTextBlock: React.FC<GeImageTextBlock> = ({
       )}
     >
       {img && !collage && (
-        <div className="ge-zoom relative h-[320px] flex-[1_1_460px] overflow-hidden rounded-[28px] bg-ge-navy md:h-[460px]">
+        <div className="ge-zoom relative h-[320px] flex-[1_1_460px] overflow-hidden rounded-md bg-ge-navy md:h-[460px]">
           <Media
             fill
             imgClassName="object-cover"
@@ -889,7 +889,7 @@ export const ImageTextBlock: React.FC<GeImageTextBlock> = ({
       )}
       {img && collage && (
         <div className="relative min-h-[420px] flex-[1_1_520px] md:min-h-[560px]">
-          <div className="ge-zoom absolute left-0 top-0 h-[340px] w-[78%] overflow-hidden rounded-[26px] bg-ge-navy md:h-[480px]">
+          <div className="ge-zoom absolute left-0 top-0 h-[340px] w-[78%] overflow-hidden rounded-md bg-ge-navy md:h-[480px]">
             <Media
               fill
               imgClassName="object-cover"
@@ -898,7 +898,7 @@ export const ImageTextBlock: React.FC<GeImageTextBlock> = ({
             />
           </div>
           {img2 && (
-            <div className="ge-zoom absolute bottom-0 right-0 h-[200px] w-[46%] overflow-hidden rounded-[22px] border-8 border-ge-paper bg-ge-navy md:h-[300px]">
+            <div className="ge-zoom absolute bottom-0 right-0 h-[200px] w-[46%] overflow-hidden rounded-md border-8 border-ge-paper bg-ge-navy md:h-[300px]">
               <Media
                 fill
                 imgClassName="object-cover"
@@ -908,7 +908,7 @@ export const ImageTextBlock: React.FC<GeImageTextBlock> = ({
             </div>
           )}
           {badgeValue && (
-            <div className="absolute bottom-8 left-6 flex items-center gap-3.5 rounded-2xl bg-ge-ink px-5 py-4 text-white">
+            <div className="absolute bottom-8 left-6 flex items-center gap-3.5 rounded-md bg-ge-ink px-5 py-4 text-white">
               <span className="ge-disp text-[40px] font-semibold tabular-nums text-ge-gold">
                 {badgeValue}
               </span>
@@ -940,7 +940,7 @@ export const ImageTextBlock: React.FC<GeImageTextBlock> = ({
                   className="mt-px shrink-0"
                   fill="none"
                   height="20"
-                  stroke="#b93d25"
+                  stroke="#b02e31"
                   strokeWidth="2.2"
                   viewBox="0 0 24 24"
                   width="20"
@@ -956,7 +956,9 @@ export const ImageTextBlock: React.FC<GeImageTextBlock> = ({
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
             {stats.map((s, i) => (
               <div key={s.id || i}>
-                <p className="ge-disp m-0 text-[40px] font-semibold tabular-nums">{s.value}</p>
+                <p className="ge-disp m-0 text-[40px] font-semibold tabular-nums leading-[1.08]">
+                  {s.value}
+                </p>
                 <p className="m-0 mt-1 text-[14.5px] text-ge-muted">{s.label}</p>
               </div>
             ))}
@@ -1021,7 +1023,7 @@ export const RecognitionBlock: React.FC<GeRecognitionBlock> = ({
               const logo = asMedia(p.logo)
               return (
                 <div
-                  className="ge-disp relative grid h-[88px] place-items-center rounded-2xl border border-ge-line px-4 text-center text-[19px] font-semibold text-ge-muted"
+                  className="ge-disp relative grid h-[88px] place-items-center rounded-md border border-ge-line px-4 text-center text-[19px] font-semibold text-ge-muted"
                   key={p.id || i}
                 >
                   {logo ? (
@@ -1038,7 +1040,7 @@ export const RecognitionBlock: React.FC<GeRecognitionBlock> = ({
       {quotes && quotes.length > 0 && (
         <div className="grid grid-cols-[repeat(auto-fit,minmax(min(280px,100%),1fr))] gap-5">
           {quotes.map((q, i) => (
-            <blockquote className="m-0 rounded-[22px] bg-ge-paper p-7" key={q.id || i}>
+            <blockquote className="m-0 rounded-md bg-ge-paper p-7" key={q.id || i}>
               <p className="ge-disp m-0 text-[22px] font-medium leading-[1.25]">“{q.quote}”</p>
               {q.source && <footer className="mt-3.5 text-sm text-ge-muted">{q.source}</footer>}
             </blockquote>
@@ -1079,7 +1081,7 @@ export const CtaBandBlock: React.FC<GeCtaBandBlock> = ({
             </h2>
           )}
           {text && (
-            <div className="max-w-[520px] text-lg text-[#d3e0e1]">
+            <div className="max-w-[520px] text-lg text-[#f0e0d8]">
               <Paragraphs text={text} />
             </div>
           )}
@@ -1096,7 +1098,7 @@ export const CtaBandBlock: React.FC<GeCtaBandBlock> = ({
       <div
         className={cn(
           'flex flex-wrap items-end justify-between gap-7',
-          plain ? 'items-center gap-8' : 'rounded-[32px] p-8 md:p-14',
+          plain ? 'items-center gap-8' : 'rounded-md p-8 md:p-14',
           style === 'gold' && 'bg-ge-gold',
           navy && 'bg-ge-ink text-white',
         )}
@@ -1112,7 +1114,7 @@ export const CtaBandBlock: React.FC<GeCtaBandBlock> = ({
             <div
               className={cn(
                 'mt-3.5 text-[17px]',
-                navy ? 'text-[#bfd0d2]' : plain ? 'text-ge-muted' : 'text-[#26353a]',
+                navy ? 'text-[#e6d2c7]' : plain ? 'text-ge-muted' : 'text-[#33201d]',
               )}
             >
               <Paragraphs text={text} />
@@ -1139,9 +1141,9 @@ export const TextBlock: React.FC<GeTextBlock> = ({ note, content }) => {
             'text-[16.5px] leading-[1.75] text-ge-ink',
             '[&_h2]:[font-family:var(--font-display)] [&_h2]:tracking-[-0.03em] [&_h2]:mb-3 [&_h2]:mt-12 [&_h2]:text-[28px] [&_h2]:font-semibold [&_h2]:leading-tight',
             '[&_h3]:mb-2 [&_h3]:mt-8 [&_h3]:text-xl [&_h3]:font-semibold',
-            '[&_p]:my-3 [&_p]:text-[#33505a] [&_li]:my-1.5 [&_li]:text-[#33505a]',
+            '[&_p]:my-3 [&_p]:text-[#4a302b] [&_li]:my-1.5 [&_li]:text-[#4a302b]',
             '[&_ul]:list-disc [&_ul]:pl-6 [&_ol]:list-decimal [&_ol]:pl-6',
-            '[&_a]:font-semibold [&_a]:text-ge-navy [&_a]:underline [&_strong]:text-ge-ink',
+            '[&_a]:font-semibold [&_a]:text-ge-gold-ink [&_a]:underline [&_strong]:text-ge-ink',
           )}
           data={content as never}
           enableGutter={false}

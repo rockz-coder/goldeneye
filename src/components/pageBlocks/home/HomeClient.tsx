@@ -52,7 +52,7 @@ export const HomeSearch: React.FC<{
   return (
     <form
       aria-label="Find a property"
-      className="flex flex-col items-stretch gap-1 rounded-[22px] bg-white p-2.5 text-ge-ink shadow-[0_30px_60px_-30px_rgba(0,0,0,.5)] md:flex-row"
+      className="flex flex-col items-stretch gap-1 rounded-md bg-white p-2.5 text-ge-ink shadow-[0_30px_60px_-30px_rgba(0,0,0,.5)] md:flex-row"
       onSubmit={go}
     >
       {locations.length > 0 && (
@@ -93,7 +93,7 @@ export const HomeSearch: React.FC<{
         </label>
       )}
       <button
-        className="ge-btn inline-flex min-h-[60px] shrink-0 cursor-pointer items-center justify-center gap-2.5 rounded-2xl border-0 bg-ge-ink px-[30px] text-[15.5px] font-semibold text-white"
+        className="ge-btn inline-flex min-h-[60px] shrink-0 cursor-pointer items-center justify-center gap-2.5 rounded-md border-0 bg-ge-red px-[30px] text-[15.5px] font-semibold text-white"
         type="submit"
       >
         <svg
@@ -268,7 +268,7 @@ export const ProjectsSlider: React.FC<{
       </div>
       {link?.label && link.url && (
         <div className="ge-wrap mt-4">
-          <Link className="font-semibold text-ge-navy" href={link.url}>
+          <Link className="font-semibold text-ge-gold-ink" href={link.url}>
             {link.label}
           </Link>
         </div>
@@ -283,7 +283,7 @@ const SliderCard: React.FC<{ card: ListingCard }> = ({ card }) => {
     ? projectStatusOptions.find((o) => o.value === card.status)?.label
     : null
   return (
-    <article className="ge-lift flex w-[400px] max-w-[82vw] snap-start flex-col overflow-hidden rounded-[22px] border border-ge-line bg-white">
+    <article className="ge-lift flex w-[400px] max-w-[82vw] snap-start flex-col overflow-hidden rounded-md border border-ge-line bg-white">
       <Link
         className="ge-zoom relative block aspect-[5/4] bg-ge-navy"
         draggable={false}
@@ -356,7 +356,7 @@ const SliderCard: React.FC<{ card: ListingCard }> = ({ card }) => {
             </span>
           </div>
           <Link
-            className="ge-btn inline-flex h-11 items-center gap-2 rounded-full bg-ge-ink px-[18px] text-sm font-semibold text-white no-underline"
+            className="ge-btn inline-flex h-11 items-center gap-2 rounded-full bg-ge-red px-[18px] text-sm font-semibold text-white no-underline"
             draggable={false}
             href={href}
           >
@@ -388,7 +388,7 @@ export const MasterPlanViewer: React.FC<{
   const [active, setActive] = useState(0)
   const spot = spots[active]
   return (
-    <div className="relative aspect-[480/382] min-w-0 flex-[1_1_640px] overflow-hidden rounded-[28px] bg-white">
+    <div className="relative aspect-[480/382] min-w-0 flex-[1_1_640px] overflow-hidden rounded-md bg-white">
       <Media
         fill
         imgClassName="object-cover"
@@ -412,12 +412,12 @@ export const MasterPlanViewer: React.FC<{
         </button>
       ))}
       {spot && (
-        <div className="absolute bottom-5 left-5 hidden max-w-[300px] rounded-2xl bg-ge-ink px-5 py-[18px] text-white sm:block">
+        <div className="absolute bottom-5 left-5 hidden max-w-[300px] rounded-md bg-ge-ink px-5 py-[18px] text-white sm:block">
           {tag && (
             <p className="m-0 text-xs font-bold uppercase tracking-[.12em] text-ge-gold">{tag}</p>
           )}
           <p className="ge-disp m-0 mb-1.5 mt-1 text-[22px] font-semibold">{spot.label}</p>
-          {spot.note && <p className="m-0 text-sm leading-normal text-[#bfd0d2]">{spot.note}</p>}
+          {spot.note && <p className="m-0 text-sm leading-normal text-[#e6d2c7]">{spot.note}</p>}
         </div>
       )}
     </div>
@@ -444,7 +444,7 @@ export const VideoPlay: React.FC<{ url: string; title: string }> = ({ url, title
 
   const button = (
     <span className="ge-btn ge-pulse absolute left-1/2 top-[42%] -ml-14 -mt-14 grid size-28 place-items-center rounded-full bg-white">
-      <svg aria-hidden="true" fill="#07303b" height="34" viewBox="0 0 24 24" width="34">
+      <svg aria-hidden="true" fill="#2b1614" height="34" viewBox="0 0 24 24" width="34">
         <path d="M8 5v14l11-7z" />
       </svg>
     </span>
@@ -471,7 +471,7 @@ export const VideoPlay: React.FC<{ url: string; title: string }> = ({ url, title
         <div
           aria-label={title}
           aria-modal="true"
-          className="fixed inset-0 z-[95] grid place-items-center bg-[rgba(7,48,59,.85)] p-4"
+          className="fixed inset-0 z-[95] grid place-items-center bg-[rgba(43,22,20,.85)] p-4"
           onClick={() => setOpen(false)}
           role="dialog"
         >
@@ -482,7 +482,7 @@ export const VideoPlay: React.FC<{ url: string; title: string }> = ({ url, title
             <iframe
               allow="autoplay; encrypted-media; picture-in-picture"
               allowFullScreen
-              className="absolute inset-0 size-full rounded-2xl border-0"
+              className="absolute inset-0 size-full rounded-md border-0"
               src={embed}
               title={title}
             />
@@ -549,7 +549,7 @@ export const TrackerTabs: React.FC<{ projects: TrackerProject[]; note?: string |
         </div>
       )}
       <div className="flex flex-wrap gap-6">
-        <div className="flex min-w-0 flex-[1_1_560px] flex-col gap-9 rounded-[26px] border border-ge-line bg-white p-6 md:p-9">
+        <div className="flex min-w-0 flex-[1_1_560px] flex-col gap-9 rounded-md border border-ge-line bg-white p-6 md:p-9">
           <div className="flex flex-wrap items-center gap-8">
             <div className="relative size-40 shrink-0">
               <svg
@@ -559,13 +559,13 @@ export const TrackerTabs: React.FC<{ projects: TrackerProject[]; note?: string |
                 viewBox="0 0 120 120"
                 width="160"
               >
-                <circle cx="60" cy="60" fill="none" r={R} stroke="#e3eeee" strokeWidth="8" />
+                <circle cx="60" cy="60" fill="none" r={R} stroke="#fbede6" strokeWidth="8" />
                 <circle
                   cx="60"
                   cy="60"
                   fill="none"
                   r={R}
-                  stroke="#ff8066"
+                  stroke="#d6a257"
                   strokeDasharray={dash}
                   strokeLinecap="round"
                   strokeWidth="8"
@@ -641,10 +641,10 @@ export const TrackerTabs: React.FC<{ projects: TrackerProject[]; note?: string |
             <p className="m-0 font-semibold">Latest photo updates</p>
             {p.photos.map((ph) => (
               <figure
-                className="ge-lift ge-zoom m-0 flex items-center gap-4 rounded-[18px] border border-ge-line bg-white p-2.5"
+                className="ge-lift ge-zoom m-0 flex items-center gap-4 rounded-md border border-ge-line bg-white p-2.5"
                 key={ph.id}
               >
-                <span className="relative block h-[88px] w-[120px] shrink-0 overflow-hidden rounded-xl bg-ge-navy">
+                <span className="relative block h-[88px] w-[120px] shrink-0 overflow-hidden rounded-md bg-ge-navy">
                   <Media fill imgClassName="object-cover" resource={ph.image} size="120px" />
                 </span>
                 <figcaption>
@@ -771,9 +771,9 @@ export const EmiCalculator: React.FC<{
         </div>
         {note && <p className="m-0 text-[13.5px] text-ge-muted">{note}</p>}
       </div>
-      <div className="flex flex-[1_1_420px] flex-col gap-7 rounded-[28px] bg-ge-ink p-8 text-white md:p-10">
+      <div className="flex flex-[1_1_420px] flex-col gap-7 rounded-md bg-ge-red p-8 text-white md:p-10">
         <div>
-          <p className="m-0 text-sm text-[#bfd0d2]">Estimated monthly instalment</p>
+          <p className="m-0 text-sm text-white/85">Estimated monthly instalment</p>
           <p
             aria-live="polite"
             className="ge-disp m-0 mt-1.5 text-[52px] font-semibold leading-none tabular-nums md:text-[76px]"
@@ -782,17 +782,17 @@ export const EmiCalculator: React.FC<{
           </p>
         </div>
         <div>
-          <div className="flex h-2.5 overflow-hidden rounded-full bg-ge-navy-2">
-            <span className="bg-ge-gold" style={{ width: `${pPct}%` }} />
-            <span className="flex-1 bg-[#7fb6c2]" />
+          <div className="flex h-2.5 overflow-hidden rounded-full bg-white/25">
+            <span className="bg-[#edbe73]" style={{ width: `${pPct}%` }} />
+            <span className="flex-1 bg-[#f0ddd2]" />
           </div>
-          <div className="mt-2.5 flex gap-5 text-[13px] text-[#bfd0d2]">
+          <div className="mt-2.5 flex gap-5 text-[13px] text-white/85">
             <span className="inline-flex items-center gap-1.5">
-              <span className="size-2.5 rounded-[3px] bg-ge-gold" />
+              <span className="size-2.5 rounded-[3px] bg-[#edbe73]" />
               Principal
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <span className="size-2.5 rounded-[3px] bg-[#7fb6c2]" />
+              <span className="size-2.5 rounded-[3px] bg-[#f0ddd2]" />
               Interest
             </span>
           </div>
@@ -803,9 +803,9 @@ export const EmiCalculator: React.FC<{
             ['Total interest', formatTaka(interest)],
             ['Total payable', formatTaka(total)],
           ].map(([k, v], i) => (
-            <div className="flex justify-between border-t border-white/10 py-3.5" key={k}>
-              <dt className="text-[#bfd0d2]">{k}</dt>
-              <dd className={cn('m-0 font-semibold tabular-nums', i === 2 && 'text-ge-gold-soft')}>
+            <div className="flex justify-between border-t border-white/25 py-3.5" key={k}>
+              <dt className="text-white/85">{k}</dt>
+              <dd className={cn('m-0 font-semibold tabular-nums', i === 2 && 'text-[#f7e3c2]')}>
                 {v}
               </dd>
             </div>
@@ -813,7 +813,7 @@ export const EmiCalculator: React.FC<{
         </dl>
         {link?.label && link.url && (
           <Link
-            className="ge-btn mt-auto inline-flex h-14 items-center justify-center gap-2.5 rounded-full bg-ge-gold font-bold text-ge-ink no-underline"
+            className="ge-btn mt-auto inline-flex h-14 items-center justify-center gap-2.5 rounded-full bg-[#edbe73] font-bold text-ge-ink no-underline"
             href={link.url}
           >
             {link.label}
@@ -883,7 +883,7 @@ export const TestimonialsSwitcher: React.FC<{ heading?: string | null; items: Te
           <svg aria-hidden="true" height="44" viewBox="0 0 56 44" width="56">
             <path
               d="M0 44V26C0 11 8 2 22 0l2 6c-8 2-12 8-12 16h10v22zm32 0V26c0-15 8-24 22-26l2 6c-8 2-12 8-12 16h10v22z"
-              fill="#ff8066"
+              fill="#d6a257"
             />
           </svg>
           <blockquote
@@ -910,7 +910,7 @@ export const TestimonialsSwitcher: React.FC<{ heading?: string | null; items: Te
               <button
                 aria-selected={i === active}
                 className={cn(
-                  'flex cursor-pointer items-center gap-3.5 rounded-[18px] border px-5 py-[18px] text-left',
+                  'flex cursor-pointer items-center gap-3.5 rounded-md border px-5 py-[18px] text-left',
                   i === active ? 'border-ge-ink bg-white' : 'border-ge-line bg-transparent',
                 )}
                 key={x.id}

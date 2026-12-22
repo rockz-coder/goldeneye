@@ -257,6 +257,10 @@ export interface Page {
   };
   publishedAt?: string | null;
   /**
+   * Only for home pages. The sections, texts and photos stay the same; this changes how they look.
+   */
+  homeDesign?: ('standard' | 'logoWindow' | 'redSkyline') | null;
+  /**
    * When enabled, the slug will auto-generate from the title field on save and autosave.
    */
   generateSlug?: boolean | null;
@@ -1818,6 +1822,18 @@ export interface GeHomeHeroBlock {
    * Put words between **two stars** to make them bold.
    */
   text?: string | null;
+  /**
+   * Used by the home page designs "Logo window" and "Red skyline". The label, small text and link show on the Red skyline houses.
+   */
+  photos?:
+    | {
+        image: number | Media;
+        label?: string | null;
+        note?: string | null;
+        url?: string | null;
+        id?: string | null;
+      }[]
+    | null;
   buttons?:
     | {
         label: string;
@@ -2528,6 +2544,7 @@ export interface PagesSelect<T extends boolean = true> {
         description?: T;
       };
   publishedAt?: T;
+  homeDesign?: T;
   generateSlug?: T;
   slug?: T;
   demo?: T;
@@ -2985,6 +3002,15 @@ export interface GeHomeHeroBlockSelect<T extends boolean = true> {
   eyebrow?: T;
   heading?: T;
   text?: T;
+  photos?:
+    | T
+    | {
+        image?: T;
+        label?: T;
+        note?: T;
+        url?: T;
+        id?: T;
+      };
   buttons?:
     | T
     | {
@@ -4140,6 +4166,13 @@ export interface Header {
           label: string;
         };
         opensProjectsMenu?: boolean | null;
+        children?:
+          | {
+              label: string;
+              url: string;
+              id?: string | null;
+            }[]
+          | null;
         id?: string | null;
       }[]
     | null;
@@ -4232,7 +4265,7 @@ export interface Footer {
   };
   copyright?: string | null;
   /**
-   * The very large faded word above the bottom bar. Leave empty to hide.
+   * The very large word above the bottom bar. Shown with the home design "Red skyline". Leave empty to hide.
    */
   wordmark?: string | null;
   navItems?:
@@ -4372,6 +4405,13 @@ export interface HeaderSelect<T extends boolean = true> {
               label?: T;
             };
         opensProjectsMenu?: T;
+        children?:
+          | T
+          | {
+              label?: T;
+              url?: T;
+              id?: T;
+            };
         id?: T;
       };
   projectsMenu?:

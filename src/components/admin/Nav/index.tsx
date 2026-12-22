@@ -120,7 +120,7 @@ export const GoldeneyeNav = async (props: ServerProps) => {
     <NavWrapper baseClass="nav">
       <nav className="nav__wrap ge-nav">
         <a aria-label="Dashboard" className="ge-nav__brand" href={admin}>
-          <GclMark bg="#125a6b" size={38} />
+          <GclMark size={30} />
           <span>
             <span className="ge-nav__brand-name">GCL Property</span>
             <span className="ge-nav__brand-sub">Admin</span>

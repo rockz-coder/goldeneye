@@ -60,7 +60,7 @@ export const backgroundField = (
   defaultValue,
   options: options.map((value) => ({
     value,
-    label: { paper: 'Light (page)', white: 'White', grey: 'Light grey', navy: 'Petrol (dark)' }[value],
+    label: { paper: 'Light (page)', white: 'White', grey: 'Light grey', navy: 'Dark brown' }[value],
   })),
 })
 
@@ -87,9 +87,9 @@ export const simpleLink = (name = 'link', label = 'Button'): Field => ({
 
 /** Button looks used by every "Buttons" list. */
 export const BUTTON_LOOKS = [
-  { label: 'Petrol (dark)', value: 'solid' },
+  { label: 'Red', value: 'solid' },
   { label: 'Outline', value: 'outline' },
-  { label: 'Coral', value: 'gold' },
+  { label: 'Gold', value: 'gold' },
   { label: 'White', value: 'white' },
   { label: 'Green (WhatsApp)', value: 'green' },
 ]

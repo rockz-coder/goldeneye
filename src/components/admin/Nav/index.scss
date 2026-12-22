@@ -1,8 +1,8 @@
 // Goldeneye: admin sidebar (navy, grouped) — design A2 AdminSidebar
 .nav.nav {
-  background: #07303b;
+  background: #2b1614;
   border-right: 0;
-  color: #bfd0d2;
+  color: #e6d2c7;
 }
 
 .nav .nav__scroll {
@@ -40,7 +40,7 @@
     font-size: 11px;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: #ff8066;
+    color: #d6a257;
     font-weight: 700;
   }
 
@@ -60,7 +60,7 @@
     font-size: 11px;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: #7f9ba0;
+    color: #9a8079;
     font-weight: 700;
   }
 
@@ -75,7 +75,7 @@
     text-decoration: none;
     font-size: 14.5px;
     font-weight: 500;
-    color: #bfd0d2;
+    color: #e6d2c7;
     transition:
       background-color 0.2s,
       color 0.2s;
@@ -85,11 +85,11 @@
       color: #fff;
     }
     &.is-active {
-      background: #125a6b;
+      background: #5a322d;
       color: #fff;
       font-weight: 700;
       .ge-nav__dot {
-        background: #ff8066;
+        background: #d6a257;
       }
     }
   }
@@ -109,15 +109,15 @@
     height: 20px;
     padding: 0 6px;
     border-radius: 99px;
-    background: #125a6b;
+    background: #5a322d;
     color: #fff;
     font-size: 11.5px;
     font-weight: 700;
     display: grid;
     place-items: center;
     &.is-gold {
-      background: #ff8066;
-      color: #07303b;
+      background: #d6a257;
+      color: #2b1614;
     }
   }
 
@@ -135,10 +135,10 @@
     // Payload's logout button
     a,
     button {
-      color: #bfd0d2 !important;
+      color: #e6d2c7 !important;
     }
     svg {
-      color: #bfd0d2;
+      color: #e6d2c7;
     }
   }
   &__avatar {
@@ -146,8 +146,8 @@
     height: 38px;
     flex-shrink: 0;
     border-radius: 99px;
-    background: #ff8066;
-    color: #07303b;
+    background: #d6a257;
+    color: #2b1614;
     display: grid;
     place-items: center;
     font-family: var(--font-display);
